@@ -1115,6 +1115,25 @@
     }
 
     /* ===== 4. Application State ===== */
+    function toSafeList(val) {
+      if (Array.isArray(val)) return val.slice();
+      if (val && typeof val === 'object') {
+        const keys = Object.keys(val);
+        const allNum = keys.length > 0 && keys.every(k => /^\d+$/.test(k));
+        if (allNum) {
+          const sorted = keys.map(Number).sort((a, b) => a - b);
+          const max = sorted[sorted.length - 1];
+          if (max < 100) {
+            const arr = new Array(max + 1).fill(null);
+            sorted.forEach(k => { arr[k] = val[String(k)]; });
+            return arr;
+          }
+        }
+        return Object.values(val);
+      }
+      return [];
+    }
+
     function makeDefaultData() {
       const mics = {};
       DEFAULT_HOSTS.forEach(h => { mics[h.id] = ''; });
@@ -1132,28 +1151,58 @@
 
     function sanitizeData(raw) {
       const def = makeDefaultData();
+      const defScenes = def.scenes;
       if (!raw || typeof raw !== 'object') return def;
-      if (Array.isArray(raw.hosts) && raw.hosts.length) {
-        def.hosts = raw.hosts.map((h, i) => ({
-          id: String(h.id || DEFAULT_HOSTS[i]?.id || `mc_${i}`),
-          emoji: String(h.emoji || '🎙️'),
-          name: String(h.name || DEFAULT_HOSTS[i]?.name || `司儀${i + 1}`),
-          half: Number(h.half) === 2 ? 2 : 1,
-        }));
+
+      let rawHosts = toSafeList(raw.hosts);
+      while (rawHosts.length && (!rawHosts[rawHosts.length - 1] || typeof rawHosts[rawHosts.length - 1] !== 'object')) {
+        rawHosts.pop();
       }
-      if (Array.isArray(raw.scenes) && raw.scenes.length) {
-        def.scenes = raw.scenes.map((s, i) => ({
-          id: String(s.id || `s${String(i + 1).padStart(2, '0')}`),
-          num: String(s.num || '#' + String(i + 1).padStart(2, '0')),
-          cat: String(s.cat || '節目'),
-          title: String(s.title || `第 ${i + 1} 場`),
-          active: Array.isArray(s.active) ? s.active.map(String) : [],
-          warn: String(s.warn || ''),
-          extraNote: String(s.extraNote || ''),
-        }));
+      if (rawHosts.length === DEFAULT_HOSTS.length + 1 && (!rawHosts[0] || typeof rawHosts[0] !== 'object')) {
+        rawHosts = rawHosts.slice(1);
       }
+      if (rawHosts.some(h => h && typeof h === 'object')) {
+        def.hosts = rawHosts.map((h, i) => {
+          if (!h || typeof h !== 'object') {
+            return DEFAULT_HOSTS[i] ? { ...DEFAULT_HOSTS[i] } : null;
+          }
+          return {
+            id: String(h.id || (DEFAULT_HOSTS[i] && DEFAULT_HOSTS[i].id) || `mc_${i}`),
+            emoji: String(h.emoji || (DEFAULT_HOSTS[i] && DEFAULT_HOSTS[i].emoji) || '🎙️'),
+            name: String(h.name || (DEFAULT_HOSTS[i] && DEFAULT_HOSTS[i].name) || `司儀${i + 1}`),
+            half: Number(h.half) === 2 ? 2 : 1,
+          };
+        }).filter(Boolean);
+      }
+
+      let rawScenes = toSafeList(raw.scenes);
+      while (rawScenes.length && (!rawScenes[rawScenes.length - 1] || typeof rawScenes[rawScenes.length - 1] !== 'object')) {
+        rawScenes.pop();
+      }
+      if (rawScenes.length === 37 && (!rawScenes[0] || typeof rawScenes[0] !== 'object')) {
+        rawScenes = rawScenes.slice(1);
+      }
+      if (rawScenes.some(s => s && typeof s === 'object')) {
+        def.scenes = rawScenes.map((s, i) => {
+          if (!s || typeof s !== 'object') {
+            return defScenes[i] ? { ...defScenes[i] } : null;
+          }
+          return {
+            id: String(s.id || `s${String(i + 1).padStart(2, '0')}`),
+            num: String(s.num || '#' + String(i + 1).padStart(2, '0')),
+            cat: String(s.cat || '節目'),
+            title: String(s.title || `第 ${i + 1} 場`),
+            active: toSafeList(s.active).filter(x => x != null && x !== '').map(String),
+            warn: String(s.warn || ''),
+            extraNote: String(s.extraNote || ''),
+          };
+        }).filter(Boolean);
+      }
+
       if (raw.mics && typeof raw.mics === 'object') {
-        def.hosts.forEach(h => { if (typeof raw.mics[h.id] === 'string') def.mics[h.id] = raw.mics[h.id]; });
+        def.hosts.forEach(h => {
+          if (h && typeof raw.mics[h.id] === 'string') def.mics[h.id] = raw.mics[h.id];
+        });
       }
       const b = raw.bindings || raw.sym;
       if (b && typeof b === 'object') {
@@ -1163,11 +1212,15 @@
               target: typeof b[k].target === 'string' ? b[k].target : '',
               ch: typeof b[k].ch === 'string' ? b[k].ch : '',
             };
+          } else {
+            def.bindings[k] = { target: '', ch: '' };
           }
         });
       }
       if (raw.notes && typeof raw.notes === 'object') {
-        Object.keys(raw.notes).forEach(k => { if (typeof raw.notes[k] === 'string') def.notes[k] = raw.notes[k]; });
+        Object.keys(raw.notes).forEach(k => {
+          if (typeof raw.notes[k] === 'string') def.notes[k] = raw.notes[k];
+        });
       }
       if (raw.checklist && typeof raw.checklist === 'object') {
         DEFAULT_CHECKLIST.forEach(c => { def.checklist[c.id] = !!raw.checklist[c.id]; });
@@ -1588,6 +1641,7 @@
       const clean = sanitizeData(dataSrc);
       data.hosts = clean.hosts;
       data.scenes = clean.scenes;
+      if (ui.idx >= data.scenes.length) ui.idx = Math.max(0, data.scenes.length - 1);
       clean.hosts.forEach(h => {
         if (!isPathProtected(`mics/${h.id}`, clean.mics[h.id])) data.mics[h.id] = clean.mics[h.id];
       });
@@ -1659,7 +1713,20 @@
           cur = cur[subParts[i]];
         }
         const last = subParts[subParts.length - 1];
-        if (val === null) delete cur[last]; else cur[last] = val;
+        if (subParts[0] === 'scenes' && subParts.length === 3 && subParts[2] === 'active') {
+          cur[last] = toSafeList(val).filter(x => x != null && x !== '').map(String);
+        } else if (val === null) {
+          delete cur[last];
+        } else {
+          cur[last] = val;
+        }
+        if (subParts[0] === 'hosts' || subParts[0] === 'scenes' || subParts[0] === 'bindings') {
+          const san = sanitizeData(data);
+          data.hosts = san.hosts;
+          data.scenes = san.scenes;
+          data.bindings = san.bindings;
+          ui.idx = Math.max(0, Math.min(ui.idx, data.scenes.length - 1));
+        }
         saveLocal();
         const ae = document.activeElement;
         if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) { renderTransBar(); renderTabs(); return; }
@@ -1668,6 +1735,7 @@
     }
 
     function onRemoteScene(cs) {
+      if (!cs || typeof cs !== 'object') return;
       const idx = Number(cs.idx);
       if (!Number.isFinite(idx) || !data.scenes[idx]) return;
       const b = document.getElementById('banner-live-jump');
@@ -1803,7 +1871,7 @@
     }
 
     /* ===== 9. Helpers & Rendering ===== */
-    function getHost(id) { return data.hosts.find(h => h.id === id) || null; }
+    function getHost(id) { return data.hosts.find(h => h && h.id === id) || null; }
     function getCh(id) {
       if (id === 'sym_x' || id === 'sym_mouse') {
         const b = data.bindings[id];
@@ -1813,7 +1881,7 @@
     }
     function chSortKey(id) {
       const ch = getCh(id);
-      if (!ch) return [1, 9999, data.hosts.findIndex(h => h.id === id)];
+      if (!ch) return [1, 9999, data.hosts.findIndex(h => h && h.id === id)];
       const m = ch.match(/\d+/);
       return [0, m ? Number(m[0]) : 999, ch];
     }
@@ -1851,7 +1919,7 @@
       const mc = document.getElementById('btn-master-chip');
       mc.className = 'chip-btn';
       if (isMeMaster()) { mc.classList.add('master-me'); mc.textContent = window.innerWidth >= 1024 ? '👑 我是主控' : '👑 我'; }
-      else if (hasMaster()) { mc.classList.add('master-other'); mc.textContent = `👑 ${masterControl.name.slice(0, 6)}`; }
+      else if (hasMaster()) { mc.classList.add('master-other'); mc.textContent = `👑 ${String(masterControl.name || '主控').slice(0, 6)}`; }
       else { mc.textContent = '👑 主控'; }
 
       document.getElementById('ro-chip').classList.toggle('hidden', !cfg.ro);
@@ -1932,13 +2000,16 @@
 
     function getFilteredScenes(qStr) {
       const q = String(qStr || '').trim().toLowerCase();
-      return data.scenes.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+      return data.scenes.map((s, idx) => ({ s, idx })).filter(({ s, idx }) => {
+        if (!s || typeof s !== 'object') return false;
         if (ui.warnOnly && !s.warn) {
-          const prev = s.id !== 's01' ? data.scenes[Number(s.id.slice(1)) - 2] : null;
-          const changed = prev && prev.active.some(id => !s.active.includes(id));
+          const prev = idx > 0 ? data.scenes[idx - 1] : null;
+          const curAct = Array.isArray(s.active) ? s.active : [];
+          const prevAct = prev && Array.isArray(prev.active) ? prev.active : [];
+          const changed = prev && prevAct.some(id => !curAct.includes(id));
           if (!changed) return false;
         }
-        if (ui.mcFilter && !s.active.includes(ui.mcFilter)) return false;
+        if (ui.mcFilter && !(Array.isArray(s.active) && s.active.includes(ui.mcFilter))) return false;
         if (q && !`${s.num} ${s.cat} ${s.title} ${s.warn} ${data.notes[s.id] || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
@@ -1975,10 +2046,11 @@
     }
 
     function renderCuePanel() {
-      const sc = data.scenes[ui.idx];
+      const sc = data.scenes[ui.idx] || data.scenes[0];
+      if (!sc) return;
       const prevSc = ui.idx > 0 ? data.scenes[ui.idx - 1] : null;
-      const curSet = new Set(sc.active);
-      const prevSet = prevSc ? new Set(prevSc.active) : new Set();
+      const curSet = new Set(Array.isArray(sc.active) ? sc.active : []);
+      const prevSet = prevSc && Array.isArray(prevSc.active) ? new Set(prevSc.active) : new Set();
 
       const stripIds = sortIds(data.hosts.map(h => h.id));
       const onIds = sortIds(data.hosts.map(h => h.id).filter(id => curSet.has(id)));
@@ -1989,7 +2061,8 @@
       const fChecks = ui.faderChecks[sc.id] || {};
 
       const stripsHtml = stripIds.map(id => {
-        const h = getHost(id); const ch = getCh(id);
+        const h = getHost(id); if (!h) return '';
+        const ch = getCh(id);
         const isOn = curSet.has(id); const wasOn = prevSet.has(id);
         const trCls = isOn && !wasOn ? 'tr-up' : (!isOn && wasOn ? 'tr-down' : '');
         const trTxt = isOn && !wasOn ? '<span class="strip-tr up">▲ 新開</span>' : (!isOn && wasOn ? '<span class="strip-tr down">▼ 快關</span>' : '<span class="strip-tr">&nbsp;</span>');
@@ -2003,7 +2076,8 @@
       }).join('');
 
       const onHtml = onIds.length ? onIds.map(id => {
-        const h = getHost(id); const ch = getCh(id); const isNew = !prevSet.has(id); const ck = !!fChecks[id];
+        const h = getHost(id); if (!h) return '';
+        const ch = getCh(id); const isNew = !prevSet.has(id); const ck = !!fChecks[id];
         return `
           <div class="big-mic-card on ${ck ? 'checked-fader' : ''}">
             <div class="bmc-left">
@@ -2021,7 +2095,8 @@
       }).join('') : '<div style="font-size:13px;color:var(--dim);padding:10px;">本場尚無設定開咪司儀，可點擊上方通道燈排切換 ON/MUTE。</div>';
 
       const muteHtml = orderedMute.length ? orderedMute.map(id => {
-        const h = getHost(id); const ch = getCh(id); const jm = prevSet.has(id); const ck = !!fChecks[id];
+        const h = getHost(id); if (!h) return '';
+        const ch = getCh(id); const jm = prevSet.has(id); const ck = !!fChecks[id];
         return `
           <div class="big-mic-card mute ${jm ? 'just-muted' : ''} ${ck ? 'checked-fader' : ''}">
             <div class="bmc-left">
@@ -2085,13 +2160,16 @@
     }
 
     function renderTransBar() {
-      const cur = data.scenes[ui.idx];
+      const cur = data.scenes[ui.idx] || data.scenes[0];
+      if (!cur) return;
       const prev = ui.idx > 0 ? data.scenes[ui.idx - 1] : null;
-      const curS = new Set(cur.active);
-      const prevS = prev ? new Set(prev.active) : new Set();
+      const curAct = Array.isArray(cur.active) ? cur.active : [];
+      const prevAct = prev && Array.isArray(prev.active) ? prev.active : [];
+      const curS = new Set(curAct);
+      const prevS = new Set(prevAct);
       const up = [], dn = [];
-      sortIds(cur.active).forEach(id => { if (!prevS.has(id)) { const h = getHost(id); if (h) up.push((getCh(id) ? getCh(id) + ' ' : '') + h.name); } });
-      if (prev) sortIds(prev.active).forEach(id => { if (!curS.has(id)) { const h = getHost(id); if (h) dn.push((getCh(id) ? getCh(id) + ' ' : '') + h.name); } });
+      sortIds(curAct).forEach(id => { if (!prevS.has(id)) { const h = getHost(id); if (h) up.push((getCh(id) ? getCh(id) + ' ' : '') + h.name); } });
+      if (prev) sortIds(prevAct).forEach(id => { if (!curS.has(id)) { const h = getHost(id); if (h) dn.push((getCh(id) ? getCh(id) + ' ' : '') + h.name); } });
       document.getElementById('trans-diff').innerHTML = `
         <span class="diff-chip diff-up">▲ 新開 ${up.length ? escapeHtml(up.join(' ')) : '無'}</span>
         <span class="diff-chip diff-dn">▼ 需關 ${dn.length ? escapeHtml(dn.join(' ')) : '無'}</span>
@@ -2117,7 +2195,7 @@
       const tb = `<tbody>${data.scenes.map((s, idx) => `
         <tr>
           <td class="scol" style="cursor:pointer;" data-mjump="${idx}"><strong class="mono" style="color:var(--green);">${escapeHtml(s.num)}</strong> ${escapeHtml(s.title)}</td>
-          ${data.hosts.map(h => s.active.includes(h.id) ? `<td class="c-on" data-mjump="${idx}">●</td>` : `<td class="c-mute" data-mjump="${idx}">—</td>`).join('')}
+          ${data.hosts.map(h => (Array.isArray(s.active) && s.active.includes(h.id)) ? `<td class="c-on" data-mjump="${idx}">●</td>` : `<td class="c-mute" data-mjump="${idx}">—</td>`).join('')}
         </tr>`).join('')}</tbody>`;
       document.getElementById('matrix-table').innerHTML = th + tb;
     }
@@ -2333,7 +2411,8 @@
       document.getElementById('btn-sync-pull').addEventListener('click', () => {
         if (!readCfg() || !cfg.dbUrl) return;
         fetch(rtdbUrl('')).then(r => (r.status === 401 || r.status === 403 ? (handlePermDenied(), null) : (r.ok ? r.json() : null)))
-          .then(v => { if (v) { mergeRoom(v); toast('已重新拉取雲端最新資料'); } });
+          .then(v => { if (v) { mergeRoom(v); toast('已重新拉取雲端最新資料'); } })
+          .catch(err => { logDiag('syncPull: ' + err.message); toast('拉取失敗：' + err.message, 'err'); });
       });
       document.getElementById('btn-sync-off').addEventListener('click', () => {
         openConfirm('中斷連線', '確定要切回單機離線模式嗎？本機資料會保留。', () => {
@@ -2442,7 +2521,9 @@
       // Audit search & CSV
       document.getElementById('audit-search').addEventListener('input', e => { ui.auditSearch = e.target.value; renderAudit(); });
       document.getElementById('btn-export-audit').addEventListener('click', () => {
-        const rows = Object.values(auditLogMap).sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+        const rows = Object.values(auditLogMap)
+          .filter(r => r && typeof r === 'object')
+          .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
         const csv = '\uFEFF' + [['時間', '姓名', '崗位', '裝置碼', '裝置', '約略IP', '操作內容'],
           ...rows.map(r => [new Date(r.ts).toLocaleString('zh-Hant'), r.name, r.role, r.deviceCode, r.device, r.maskedIp, r.action])
         ].map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
@@ -2546,7 +2627,7 @@
       document.getElementById('btn-print').addEventListener('click', () => window.print());
       document.getElementById('btn-export-csv').addEventListener('click', () => {
         const csv = '\uFEFF' + [['場次', '分類', '標題', ...data.hosts.map(h => h.name)],
-          ...data.scenes.map(s => [s.num, s.cat, s.title, ...data.hosts.map(h => s.active.includes(h.id) ? 'ON' : 'MUTE')])
+          ...data.scenes.map(s => [s.num, s.cat, s.title, ...data.hosts.map(h => (Array.isArray(s.active) && s.active.includes(h.id)) ? 'ON' : 'MUTE')])
         ].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
         a.download = '青蔓啟航_ON_MUTE總表.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
@@ -2561,6 +2642,7 @@
         r.onload = () => {
           try {
             const p = JSON.parse(String(r.result || ''));
+            if (!p || typeof p !== 'object') throw new Error('JSON 根節點無效');
             data = sanitizeData(p.data || p); saveLocal(); cloudPut('data', data);
             addAudit('匯入/上傳全站資料（JSON）'); renderAll(); toast('JSON 匯入成功');
           } catch (err) { logDiag('import: ' + err.message); toast('匯入失敗：JSON 格式錯誤', 'err'); }
