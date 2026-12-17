@@ -6,30 +6,36 @@
   <title>青蔓啟航 Verdant Odyssey｜2026–2027 音響控制師（Mixer）即時同步控制台</title>
   <style>
     :root {
-      --bg: #0b1117;
-      --card: #121a24;
-      --card-2: #182230;
-      --card-3: #1e2a3b;
-      --border: #243242;
-      --text: #e6edf5;
+      --bg: #0a1017;
+      --card: #111923;
+      --card-2: #172230;
+      --card-3: #1e2b3d;
+      --border: #243346;
+      --text: #e8eef6;
       --dim: #94a3b8;
       --mute: #64748b;
+
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.16);
-      --green-border: rgba(34, 197, 94, 0.45);
+      --green-border: rgba(34, 197, 94, 0.5);
+
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.46);
+
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.16);
-      --amber-border: rgba(245, 158, 11, 0.45);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --red-border: rgba(239, 68, 68, 0.45);
+      --amber-border: rgba(245, 158, 11, 0.5);
+
       --cyan: #38bdf8;
       --cyan-soft: rgba(56, 189, 248, 0.14);
-      --cyan-border: rgba(56, 189, 248, 0.42);
+      --cyan-border: rgba(56, 189, 248, 0.44);
+
       --radius: 14px;
       --radius-sm: 10px;
       --font: "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
       --header-h: 52px;
       --bnav-h: 60px;
       --trans-h: 92px;
@@ -38,82 +44,85 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
       font-family: var(--font);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.42;
+      min-height: 100vh; overflow-x: hidden; line-height: 1.4;
     }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; }
     button:disabled, input:disabled, select:disabled, textarea:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+      opacity: 0.55; cursor: not-allowed;
     }
     input[type="text"], input[type="password"], input[type="search"], select, textarea {
-      font-size: 16px;
+      font-size: 16px; /* 防止 iOS Safari 自動放大 */
     }
     .mono { font-family: var(--mono); }
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
 
-    /* ===== Header ===== */
+    /* ===== Top Header ===== */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       height: var(--header-h);
-      background: rgba(11, 17, 23, 0.96);
+      background: rgba(10, 16, 23, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; gap: 8px;
     }
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .brand-dot {
+    .brand-icon {
       width: 30px; height: 30px; border-radius: 9px;
       background: linear-gradient(135deg, #22c55e, #0ea5e9);
       display: flex; align-items: center; justify-content: center;
       font-size: 15px; flex-shrink: 0;
     }
-    .brand-title { font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { display: none; font-size: 11px; color: var(--dim); }
-    .desktop-tabs { display: none; gap: 6px; align-items: center; }
-    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .desktop-tabs { display: none; gap: 4px; align-items: center; }
+    .topbar-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
-    .sync-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 11px; border-radius: 999px;
+    .name-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      max-width: 120px; padding: 5px 9px; border-radius: 999px;
       border: 1px solid var(--border); background: var(--card);
-      font-size: 12px; font-weight: 800; white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .name-chip.unset {
+      border-color: var(--amber-border); background: var(--amber-soft); color: #fde68a;
+    }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card);
+      font-size: 11.5px; font-weight: 800; white-space: nowrap;
     }
     .sync-pill.live { background: var(--green-soft); border-color: var(--green-border); color: #86efac; }
     .sync-pill.warn { background: var(--amber-soft); border-color: var(--amber-border); color: #fcd34d; }
     .sync-pill.err { background: var(--red-soft); border-color: var(--red-border); color: #fca5a5; }
     .lock-chip {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 28px; height: 28px; border-radius: 999px;
-      background: var(--amber-soft); border: 1px solid var(--amber-border); font-size: 13px;
+      width: 26px; height: 26px; border-radius: 999px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border); font-size: 12px;
     }
 
-    @media (min-width: 769px) {
+    @media (min-width: 1024px) {
       .topbar { height: 60px; padding: 0 20px; }
       .brand-sub { display: block; }
       .desktop-tabs { display: flex; }
       .bottom-nav { display: none !important; }
+      .name-chip { max-width: 180px; font-size: 12.5px; padding: 6px 11px; }
+      .sync-pill { font-size: 12.5px; padding: 6px 12px; }
       :root { --bnav-h: 0px; }
     }
 
     .dtab {
-      padding: 7px 13px; border-radius: 10px; border: 1px solid transparent;
+      padding: 7px 12px; border-radius: 10px; border: 1px solid transparent;
       background: transparent; color: var(--dim);
-      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+      font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap;
     }
     .dtab:hover { background: var(--card); color: var(--text); }
     .dtab.active { background: var(--green); color: #052e16; }
@@ -130,10 +139,10 @@
 
     /* ===== Main ===== */
     main {
-      max-width: 1400px; margin: 0 auto;
+      max-width: 1460px; margin: 0 auto;
       padding: 10px 12px calc(var(--bnav-h) + var(--trans-h) + var(--safe-b) + 22px);
     }
-    @media (min-width: 769px) {
+    @media (min-width: 1024px) {
       main { padding: 14px 20px calc(var(--trans-h) + 28px); }
     }
 
@@ -145,7 +154,7 @@
       border: 1px solid var(--border); background: var(--card-2); color: var(--text);
       font-size: 13px; font-weight: 700;
     }
-    .btn:hover:not(:disabled) { background: var(--card-3); border-color: #364a63; }
+    .btn:hover:not(:disabled) { background: var(--card-3); border-color: #3a4f6b; }
     .btn-green { background: var(--green); border-color: var(--green); color: #052e16; }
     .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: #fcd34d; }
     .btn-red { background: var(--red-soft); border-color: var(--red-border); color: #fca5a5; }
@@ -159,15 +168,25 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--green); }
 
     /* ===== Live Toolbar ===== */
-    .cue-toolbar { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px; }
+    .cue-toolbar {
+      display: flex; gap: 6px; align-items: center; margin-bottom: 10px;
+      overflow-x: auto; padding-bottom: 2px;
+    }
     .cue-toolbar::-webkit-scrollbar { height: 0; }
     .tb-btn {
       flex-shrink: 0; height: 38px; padding: 0 11px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--card);
-      font-size: 12.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .tb-btn.primary { background: var(--card-2); border-color: var(--green-border); color: #86efac; }
     .tb-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: #7dd3fc; }
+    .help-q {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--dim);
+      font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .help-q:hover { border-color: var(--cyan); color: #7dd3fc; }
 
     .filter-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 12px;
@@ -183,17 +202,24 @@
     .pill.active { background: var(--green-soft); border-color: var(--green); color: #86efac; }
     .pill.warn { background: var(--red-soft); border-color: var(--red); color: #fca5a5; }
 
-    /* ===== Live Layout ===== */
+    /* ===== Live Desktop Layout ===== */
     .live-layout { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start; }
     .desk-sidebar { display: none; }
-    @media (min-width: 960px) {
-      .live-layout { grid-template-columns: 300px 1fr; }
+    @media (min-width: 1024px) {
+      .live-layout { grid-template-columns: 310px 1fr; }
+      .live-layout.sb-collapsed { grid-template-columns: 1fr; }
+      .live-layout.sb-collapsed .desk-sidebar { display: none; }
       .desk-sidebar {
         display: flex; flex-direction: column; gap: 6px;
-        max-height: calc(100vh - 230px); overflow-y: auto; padding-right: 4px;
+        max-height: calc(100vh - 220px); overflow-y: auto; padding-right: 4px;
       }
       .btn-sheet-trigger { display: none; }
+      .btn-sb-toggle { display: inline-flex; }
     }
+    @media (max-width: 1023px) {
+      .btn-sb-toggle { display: none; }
+    }
+
     .scene-row-btn {
       text-align: left; width: 100%; background: var(--card); border: 1px solid var(--border);
       border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 3px;
@@ -203,11 +229,18 @@
       background: linear-gradient(135deg, rgba(34, 197, 94, 0.16), var(--card));
       border-color: var(--green);
     }
+    .on-count-chip {
+      font-family: var(--mono); font-size: 10.5px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px;
+      background: var(--green-soft); border: 1px solid var(--green-border); color: #86efac;
+    }
 
-    /* ===== Main Cue Card ===== */
-    .cue-card {
+    /* ===== Main Cue Panel ===== */
+    .cue-panel { display: flex; flex-direction: column; gap: 12px; }
+
+    .cue-header-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; display: flex; flex-direction: column; gap: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .cue-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .scene-num {
@@ -216,77 +249,167 @@
     }
     .cat-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--cyan-soft); border: 1px solid var(--cyan-border); color: #7dd3fc; }
     .warn-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); border: 1px solid var(--amber-border); color: #fcd34d; }
-    .all-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.16); border: 1px solid #475569; color: #e2e8f0; }
-    .cue-title { margin: 4px 0 0; font-size: 19px; font-weight: 900; line-height: 1.28; }
-    @media (min-width: 769px) { .cue-title { font-size: 22px; } }
+    .all-tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(148,163,184,0.16); border: 1px solid #475569; color: #e2e8f0; }
+    .cue-title { margin: 2px 0 0; font-size: 19px; font-weight: 900; line-height: 1.25; }
+    @media (min-width: 1024px) { .cue-title { font-size: 22px; } }
 
-    .sec-title { font-size: 12px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
-
-    .active-mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; }
-    @media (max-width: 420px) { .active-mc-grid { grid-template-columns: repeat(2, 1fr); } }
-    .mc-pill {
-      min-height: 48px; padding: 8px 10px; border-radius: 12px;
-      border: 1px solid var(--green-border); background: var(--green-soft);
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; text-align: left; width: 100%;
-    }
-    .mc-pill.sym { border-color: var(--amber-border); background: var(--amber-soft); }
-    .mc-name { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ch-badge {
-      font-family: var(--mono); font-size: 12.5px; font-weight: 900;
-      padding: 3px 6px; border-radius: 6px; background: var(--amber); color: #0b1117; flex-shrink: 0;
-    }
-    .ch-badge.empty { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px dashed var(--amber); font-size: 11px; }
-
-    .mute-line {
-      font-size: 12px; color: var(--mute); background: rgba(15, 23, 42, 0.45);
-      border: 1px solid #1c2838; border-radius: 9px; padding: 7px 10px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .stat-summary-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 6px 11px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 800;
     }
 
-    .teacher-cue-bar {
+    /* ===== Mixer Channel Strips Overview ===== */
+    .mixer-overview {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .mixer-overview-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-      padding: 10px 12px; border-radius: 12px;
-      background: var(--amber-soft); border: 1px solid var(--amber-border); color: #fde68a;
-      font-size: 13px; font-weight: 800;
     }
-    .teacher-check {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px;
-      background: rgba(0, 0, 0, 0.25); border: 1px solid var(--amber-border); font-size: 12px; cursor: pointer;
+    .mixer-overview-title { font-size: 13px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr); /* 手機版固定 5×2 一眼全覽不需滑動 */
+      gap: 6px;
     }
-    .teacher-check input { width: 17px; height: 17px; accent-color: var(--green); }
+    @media (min-width: 1024px) {
+      .strip-grid { grid-template-columns: repeat(10, 1fr); gap: 8px; }
+    }
+    .ch-strip {
+      position: relative; border-radius: 11px; padding: 8px 4px;
+      border: 1.5px solid var(--border); background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 4px; text-align: center; min-height: 98px; transition: transform 0.12s ease;
+    }
+    .ch-strip:active { transform: scale(0.97); }
+    .ch-strip.is-on {
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.08));
+      border-color: var(--green);
+    }
+    .ch-strip.is-mute {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.13), rgba(15, 23, 42, 0.65));
+      border-color: rgba(239, 68, 68, 0.42);
+    }
+    .ch-strip.tr-up { box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55); border-color: var(--cyan); }
+    .ch-strip.tr-down { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.65); border-color: var(--amber); }
 
+    .strip-ch { font-family: var(--mono); font-size: 14px; font-weight: 900; letter-spacing: -0.02em; }
+    .ch-strip.is-on .strip-ch { color: #86efac; }
+    .ch-strip.is-mute .strip-ch { color: #fca5a5; }
+    .strip-name { font-size: 11px; font-weight: 800; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .strip-lamp {
+      font-family: var(--mono); font-size: 10px; font-weight: 900;
+      padding: 2px 6px; border-radius: 999px; letter-spacing: 0.04em;
+    }
+    .lamp-on { background: var(--green); color: #052e16; }
+    .lamp-mute { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
+    .strip-tr { font-size: 9.5px; font-weight: 900; line-height: 1; }
+    .strip-tr.up { color: #7dd3fc; }
+    .strip-tr.down { color: #fcd34d; }
+    .strip-tr.hold { color: var(--dim); }
+
+    /* ===== Dual ON vs MUTE Columns ===== */
+    .on-mute-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px; align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .on-mute-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .zone-card {
+      border-radius: 16px; padding: 12px; border: 1.5px solid var(--border);
+      background: var(--card); display: flex; flex-direction: column; gap: 10px;
+    }
+    .zone-on { border-color: var(--green-border); background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--card)); }
+    .zone-mute { border-color: var(--red-border); background: linear-gradient(180deg, rgba(239,68,68,0.08), var(--card)); }
+
+    .zone-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      font-size: 14px; font-weight: 900;
+    }
+    .zone-on .zone-head { color: #86efac; }
+    .zone-mute .zone-head { color: #fca5a5; }
+
+    .mic-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .big-mic-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--bg); transition: opacity 0.15s ease;
+    }
+    .big-mic-card.on { border-color: var(--green-border); background: var(--green-soft); }
+    .big-mic-card.mute { border-color: rgba(239, 68, 68, 0.38); background: rgba(239, 68, 68, 0.09); }
+    .big-mic-card.just-muted {
+      border-color: var(--amber); background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .big-mic-card.checked-fader { opacity: 0.62; }
+
+    .bmc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ch-big {
+      font-family: var(--mono); font-size: 14px; font-weight: 900; min-width: 56px; text-align: center;
+      padding: 5px 7px; border-radius: 8px; flex-shrink: 0;
+    }
+    .ch-big.on { background: var(--green); color: #052e16; }
+    .ch-big.mute { background: rgba(239, 68, 68, 0.25); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.55); }
+    .ch-big.empty { background: var(--amber-soft); color: #fcd34d; border: 1px dashed var(--amber); font-size: 12px; }
+
+    .bmc-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .bmc-name { font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .bmc-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .tag-tr { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 6px; }
+    .tag-up { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid var(--cyan-border); }
+    .tag-down { background: var(--amber); color: #0b1117; }
+    .tag-hold { background: rgba(148,163,184,0.16); color: #cbd5e1; border: 1px solid #475569; }
+    .tag-mute { background: var(--red); color: #fff; font-family: var(--mono); font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 6px; }
+    .tag-sym { background: var(--amber-soft); color: #fcd34d; border: 1px solid var(--amber-border); }
+
+    .bmc-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .fader-check-btn {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(0,0,0,0.3); font-size: 11.5px; font-weight: 800; color: var(--dim);
+    }
+    .fader-check-btn.done { background: var(--green); border-color: var(--green); color: #052e16; }
+
+    /* ===== Collapsible Script / Mixer Note ===== */
+    .note-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    }
     .note-toggle {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
-      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--dim); font-size: 12.5px; font-weight: 700; text-align: left;
+      background: none; border: none; padding: 2px 0; color: var(--dim);
+      font-size: 12.5px; font-weight: 800; text-align: left;
     }
 
-    /* ===== Fixed Bottom Transition Bar ===== */
+    /* ===== Bottom Fixed Transition Bar ===== */
     .trans-bar {
       position: fixed; left: 0; right: 0; bottom: calc(var(--bnav-h) + var(--safe-b)); z-index: 36;
-      background: rgba(11, 17, 23, 0.97); backdrop-filter: blur(12px);
+      background: rgba(10, 16, 23, 0.97); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border); padding: 8px 10px;
       display: flex; flex-direction: column; gap: 6px;
     }
-    @media (min-width: 769px) {
+    @media (min-width: 1024px) {
       .trans-bar { flex-direction: row; align-items: center; justify-content: space-between; padding: 10px 20px; bottom: 0; }
     }
     .trans-diff { display: flex; gap: 6px; overflow-x: auto; font-size: 11.5px; font-weight: 800; align-items: center; }
     .trans-diff::-webkit-scrollbar { height: 0; }
     .diff-chip { flex-shrink: 0; padding: 3px 8px; border-radius: 7px; white-space: nowrap; border: 1px solid var(--border); }
-    .diff-up { background: var(--green-soft); border-color: var(--green-border); color: #86efac; }
-    .diff-dn { background: var(--red-soft); border-color: var(--red-border); color: #fca5a5; }
+    .diff-up { background: var(--cyan-soft); border-color: var(--cyan-border); color: #7dd3fc; }
+    .diff-dn { background: var(--amber-soft); border-color: var(--amber-border); color: #fcd34d; }
     .diff-hd { background: var(--card); color: var(--dim); }
     .trans-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    @media (min-width: 769px) { .trans-btns { display: flex; gap: 8px; } .trans-btns button { min-width: 120px; } }
-    .nav-big { min-height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px; font-weight: 900; }
+    @media (min-width: 1024px) { .trans-btns { display: flex; gap: 8px; } .trans-btns button { min-width: 125px; } }
+    .nav-big { min-height: 44px; border-radius: 11px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px; font-weight: 900; }
     .nav-big.next { background: var(--green); border-color: var(--green); color: #052e16; }
 
     /* ===== Mobile Bottom Nav ===== */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 38;
       height: calc(var(--bnav-h) + var(--safe-b)); padding-bottom: var(--safe-b);
-      background: #0e151f; border-top: 1px solid var(--border);
+      background: #0d141e; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(4, 1fr);
     }
     .bnav-btn {
@@ -307,25 +430,25 @@
     table.matrix { width: 100%; border-collapse: collapse; font-size: 11.5px; }
     table.matrix th, table.matrix td { border: 1px solid var(--border); padding: 6px 5px; text-align: center; }
     table.matrix thead th { position: sticky; top: 0; z-index: 10; background: var(--card-2); }
-    table.matrix th.scol, table.matrix td.scol { position: sticky; left: 0; z-index: 8; background: var(--card); text-align: left; min-width: 160px; max-width: 220px; }
+    table.matrix th.scol, table.matrix td.scol { position: sticky; left: 0; z-index: 8; background: var(--card); text-align: left; min-width: 170px; max-width: 240px; }
     table.matrix thead th.scol { z-index: 15; background: var(--card-2); }
     table.matrix td.c-on { background: var(--green-soft); color: #86efac; font-weight: 900; cursor: pointer; }
     table.matrix td.c-sym { background: var(--amber-soft); color: #fcd34d; font-weight: 900; cursor: pointer; }
-    table.matrix td.c-off { color: #334155; }
+    table.matrix td.c-mute { color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.03); }
 
-    /* ===== Mic Setup ===== */
+    /* ===== Mic Setup & Debounce Badges ===== */
     .setup-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 900px) { .setup-grid { grid-template-columns: repeat(5, 1fr); } }
     @media (max-width: 360px) { .setup-grid { grid-template-columns: 1fr; } }
     .mc-edit-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
     .sync-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
     .sb-editing { background: var(--amber-soft); color: #fcd34d; border: 1px solid var(--amber-border); }
     .sb-saving  { background: var(--cyan-soft); color: #7dd3fc; border: 1px solid var(--cyan-border); }
     .sb-saved   { background: var(--green-soft); color: #86efac; border: 1px solid var(--green-border); }
-    .sb-local   { background: rgba(148, 163, 184, 0.14); color: var(--dim); border: 1px solid var(--border); }
+    .sb-local   { background: rgba(148,163,184,0.14); color: var(--dim); border: 1px solid var(--border); }
     .sb-error   { background: var(--red-soft); color: #fca5a5; border: 1px solid var(--red-border); cursor: pointer; }
     .sb-remote  { background: var(--cyan-soft); color: #bae6fd; border: 1px solid var(--cyan-border); font-size: 10.5px; cursor: pointer; }
 
@@ -345,9 +468,14 @@
     .check-row.done span { text-decoration: line-through; color: var(--mute); }
     .check-row input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
 
-    /* ===== Modals & Bottom Sheet ===== */
-    .overlay { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
+    /* ===== Modals & Onboarding ===== */
+    .overlay {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(5px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
     @media (min-width: 769px) { .overlay { align-items: center; padding: 16px; } }
+    .overlay.centered { align-items: center; padding: 16px; }
     .sheet {
       width: 100%; max-width: 620px; max-height: 88vh; background: var(--card);
       border: 1px solid var(--border); border-radius: 18px 18px 0 0;
@@ -355,14 +483,22 @@
       display: flex; flex-direction: column; gap: 12px;
     }
     @media (min-width: 769px) { .sheet { border-radius: 16px; padding: 18px; } }
+    .sheet.centered-card { border-radius: 18px; max-width: 440px; padding: 20px; }
     .sheet-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .sheet-head h2 { margin: 0; font-size: 16px; font-weight: 900; }
+
+    .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .role-pill {
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--dim); font-size: 12.5px; font-weight: 800;
+    }
+    .role-pill.active { background: var(--green-soft); border-color: var(--green); color: #86efac; }
 
     .presence-list { display: flex; flex-direction: column; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; }
     .diag-log { max-height: 160px; overflow-y: auto; background: #070b10; border: 1px solid var(--border); border-radius: 9px; padding: 8px; font-family: var(--mono); font-size: 11px; color: #fca5a5; white-space: pre-wrap; word-break: break-all; }
 
     /* ===== Toast ===== */
-    .toast-wrap { position: fixed; top: 62px; right: 12px; z-index: 80; display: flex; flex-direction: column; gap: 6px; pointer-events: none; max-width: 90vw; }
+    .toast-wrap { position: fixed; top: 64px; right: 12px; z-index: 80; display: flex; flex-direction: column; gap: 6px; pointer-events: none; max-width: 90vw; }
     .toast { background: var(--card-3); border: 1px solid var(--green-border); color: var(--text); padding: 9px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
     .toast.err { border-color: var(--red-border); color: #fca5a5; }
     .toast.info { border-color: var(--cyan-border); color: #bae6fd; }
@@ -387,10 +523,10 @@
 </head>
 <body>
 
-  <!-- 頂部極簡導覽列 (52px) -->
+  <!-- 頂部導覽列 -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-dot">🎚️</div>
+      <div class="brand-icon">🎚️</div>
       <div style="min-width:0;">
         <div class="brand-title">青蔓啟航控台</div>
         <div class="brand-sub">Verdant Odyssey｜2026–2027 音響控制師即時同步控制台</div>
@@ -405,18 +541,18 @@
     </nav>
 
     <div class="topbar-right">
+      <button id="btn-name-chip" class="name-chip" type="button" title="點擊修改你的名字與崗位">👤 設定名字</button>
       <span id="ro-chip" class="lock-chip hidden" title="唯讀檢視鎖定">🔒</span>
       <button id="btn-sync-pill" class="sync-pill" type="button">⚪ 單機離線</button>
     </div>
   </header>
 
-  <!-- 提示條：權限被拒 / 錯誤 -->
+  <!-- 狀態提示條 -->
   <div id="banner-err" class="banner banner-red hidden">
     <span id="banner-err-text">⚠️ 連線異常</span>
     <button id="btn-err-open" class="btn btn-red btn-sm" type="button">檢查設定</button>
   </div>
 
-  <!-- 提示條：雲端房間為空 -->
   <div id="banner-empty" class="banner banner-amber hidden">
     <span>☁️ 雲端房間尚無資料，是否上傳目前本機資料？</span>
     <div style="display:flex;gap:6px;">
@@ -425,10 +561,9 @@
     </div>
   </div>
 
-  <!-- 提示條：主控推播場次 -->
   <div id="banner-live-jump" class="banner banner-cyan hidden">
     <span id="banner-live-text">📡 控台現正位於 #01</span>
-    <button id="btn-jump-live" class="btn btn-cyan btn-sm" type="button">按此跳轉</button>
+    <button id="btn-jump-live" class="btn btn-cyan btn-sm" type="button">一鍵跟上</button>
   </div>
 
   <main>
@@ -436,8 +571,10 @@
     <section id="tab-live">
       <div class="cue-toolbar">
         <button id="btn-open-sheet" class="tb-btn primary btn-sheet-trigger" type="button">≡ 場次 01 / 36</button>
-        <button id="btn-follow" class="tb-btn" type="button">📡 跟隨主控</button>
-        <button id="btn-push" class="tb-btn" type="button">📤 推播此場</button>
+        <button id="btn-sb-toggle" class="tb-btn btn-sb-toggle" type="button">◧ 收合清單</button>
+        <button id="btn-follow" class="tb-btn" type="button" title="開啟後，當主控按下「推播此場」時，本機自動跳轉至該場">📡 跟隨主控</button>
+        <button id="btn-push" class="tb-btn" type="button" title="將你目前所在的場次廣播給全場；有開『跟隨主控』的裝置會自動跳到同一場，沒開的人會看到提示條可一鍵跟上。">📤 推播此場</button>
+        <button id="btn-push-help" class="help-q" type="button" title="了解推播此場與跟隨主控">？</button>
         <button id="btn-toggle-filter" class="tb-btn" type="button">🔍 篩選</button>
       </div>
 
@@ -447,9 +584,9 @@
         <div class="h-scroll-pills" id="cat-filter-row"></div>
       </div>
 
-      <div class="live-layout">
+      <div class="live-layout" id="live-layout">
         <aside class="desk-sidebar" id="desk-sidebar"></aside>
-        <div class="cue-card" id="cue-card"></div>
+        <div class="cue-panel" id="cue-panel"></div>
       </div>
     </section>
 
@@ -461,8 +598,9 @@
       </div>
       <div class="card no-print" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="font-size:12px;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap;">
-          <span><strong style="color:#86efac;">●</strong> 開咪</span>
+          <span><strong style="color:#86efac;">● ON</strong> 開咪</span>
           <span><strong style="color:#fcd34d;">?</strong> 待確認（❌/🐭）</span>
+          <span><strong style="color:rgba(239,68,68,0.7);">—</strong> MUTE</span>
           <span>點擊任意格跳至該場</span>
         </div>
         <button id="btn-print" class="btn btn-green btn-sm" type="button">🖨 列印 A4 橫向</button>
@@ -494,7 +632,7 @@
             <button id="btn-export-csv" class="btn btn-cyan btn-sm" type="button">匯出 CSV</button>
             <button id="btn-export-json" class="btn btn-sm" type="button">匯出 JSON</button>
             <label class="btn btn-sm" style="margin:0;">匯入 JSON<input id="input-import" type="file" accept=".json,application/json" class="hidden" /></label>
-            <button id="btn-reset" class="btn btn-red btn-sm" type="button">重置原始預設</button>
+            <button id="btn-reset" class="btn btn-red btn-sm" type="button">重置預設</button>
           </div>
         </div>
 
@@ -507,23 +645,23 @@
           <div class="card" style="border-color:var(--amber-border);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;">
               <div style="font-size:13.5px;font-weight:900;color:#fcd34d;">❌ 代號改綁</div>
-              <span data-badge="sym/sym_x/ch"></span>
+              <span data-badge="bindings/sym_x/ch"></span>
             </div>
-            <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px;">常見於 #03–#06 班際英文歌，可改綁 Chester 或設獨立咪</div>
+            <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px;">出現於 #03–#06 班際英文歌，可改綁現有司儀或設獨立 CH #</div>
             <div style="display:flex;gap:6px;">
               <select id="sym-x-target" class="select" style="flex:1;"></select>
-              <input id="sym-x-ch" class="input mono" style="width:105px;" type="text" placeholder="獨立CH" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-sync-path="sym/sym_x/ch" />
+              <input id="sym-x-ch" class="input mono" style="width:105px;" type="text" placeholder="獨立CH" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-sync-path="bindings/sym_x/ch" />
             </div>
           </div>
           <div class="card" style="border-color:var(--amber-border);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:6px;">
               <div style="font-size:13.5px;font-weight:900;color:#fcd34d;">🐭 代號改綁</div>
-              <span data-badge="sym/sym_mouse/ch"></span>
+              <span data-badge="bindings/sym_mouse/ch"></span>
             </div>
-            <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px;">見於 #31–#36 頒獎及完場，劇本註 2上+2下</div>
+            <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px;">出現於 #31–#36 頒獎及完場（2上+2下）</div>
             <div style="display:flex;gap:6px;">
               <select id="sym-m-target" class="select" style="flex:1;"></select>
-              <input id="sym-m-ch" class="input mono" style="width:105px;" type="text" placeholder="獨立CH" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-sync-path="sym/sym_mouse/ch" />
+              <input id="sym-m-ch" class="input mono" style="width:105px;" type="text" placeholder="獨立CH" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" data-sync-path="bindings/sym_mouse/ch" />
             </div>
           </div>
         </div>
@@ -534,15 +672,7 @@
         </div>
 
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:14px;">➕ 臨時額外咪</strong>
-            <button id="btn-add-extra" class="btn btn-green btn-sm" type="button">＋ 新增</button>
-          </div>
-          <div id="extra-mics-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-        </div>
-
-        <div class="card">
-          <div style="font-size:14px;font-weight:900;margin-bottom:10px;">📈 司儀工作量統計</div>
+          <div style="font-size:14px;font-weight:900;margin-bottom:10px;">📈 司儀開咪場次統計</div>
           <div id="stats-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
@@ -580,7 +710,50 @@
     <button class="bnav-btn" data-tab="checklist" type="button"><span class="ico">📋</span><span>清單</span></button>
   </nav>
 
-  <!-- Bottom Sheet：場次選擇抽屜 -->
+  <!-- 首次使用引導視窗：設定你的名字 / 崗位 -->
+  <div id="modal-onboarding" class="overlay centered hidden">
+    <div class="sheet centered-card">
+      <div style="text-align:center;display:flex;flex-direction:column;gap:6px;">
+        <div style="font-size:32px;">👋🎚️</div>
+        <h2 style="margin:0;font-size:18px;font-weight:900;">歡迎來到青蔓啟航控台！</h2>
+        <p style="margin:0;font-size:13px;color:var(--dim);">先輸入你的名字，方便大家在線上辨識與分工</p>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--dim);margin-bottom:5px;">你的名字 / 暱稱</label>
+        <input id="ob-name" class="input" type="text" placeholder="例如：阿信、小明、陳sir" autocomplete="name" />
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--dim);margin-bottom:6px;">常用崗位（可點選）</label>
+        <div class="role-pills" id="ob-roles"></div>
+      </div>
+
+      <div id="ob-preview" style="font-size:12px;color:#86efac;background:var(--green-soft);border:1px solid var(--green-border);padding:7px 10px;border-radius:9px;text-align:center;font-weight:800;">
+        在線顯示名稱：尚未填寫
+      </div>
+
+      <button id="btn-ob-save" class="btn btn-green" type="button" style="min-height:46px;font-size:15px;font-weight:900;">開始使用</button>
+      <button id="btn-ob-skip" type="button" style="background:none;border:none;color:var(--mute);font-size:12.5px;font-weight:700;padding:4px;">先略過（用訪客編號）</button>
+    </div>
+  </div>
+
+  <!-- 「推播此場」與「跟隨主控」說明視窗 -->
+  <div id="modal-push-help" class="overlay centered hidden">
+    <div class="sheet centered-card">
+      <div class="sheet-head">
+        <h2>📡 推播此場 & 跟隨主控</h2>
+        <button id="btn-close-push-help" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <div style="font-size:13.5px;color:var(--text);line-height:1.55;display:flex;flex-direction:column;gap:8px;">
+        <p style="margin:0;"><strong>📤 推播此場：</strong>將你目前所在的場次廣播給全場；有開『跟隨主控』的裝置會自動跳到同一場，沒開的人會看到提示條可一鍵跟上。</p>
+        <p style="margin:0;"><strong>📡 跟隨主控：</strong>開啟後，你的畫面會跟著控台推播自動換場（適合後台或副控免手動滑動）。</p>
+      </div>
+      <button id="btn-ok-push-help" class="btn btn-green btn-sm" type="button">知道了</button>
+    </div>
+  </div>
+
+  <!-- Bottom Sheet：手機版場次抽屜 -->
   <div id="sheet-scenes" class="overlay hidden">
     <div class="sheet">
       <div class="sheet-head">
@@ -607,21 +780,21 @@
         <div class="presence-list" id="presence-list">⚪ 尚未連線（單機離線模式）</div>
       </div>
 
-      <div>
-        <label style="display:block;font-size:12px;font-weight:700;color:var(--dim);margin-bottom:4px;">Firebase RTDB URL（可直接貼上整段 firebaseConfig）</label>
-        <textarea id="cfg-url" class="textarea mono" rows="2" placeholder="https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app"></textarea>
-        <div id="cfg-url-warn" class="hidden" style="font-size:11.5px;color:#fca5a5;margin-top:4px;font-weight:700;"></div>
-      </div>
-
       <div class="grid-2">
+        <div>
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--dim);margin-bottom:4px;">我的顯示名稱 / 崗位</label>
+          <input id="cfg-nick" class="input" type="text" placeholder="阿信｜主控 Mixer" />
+        </div>
         <div>
           <label style="display:block;font-size:12px;font-weight:700;color:var(--dim);margin-bottom:4px;">Room ID / 房間名</label>
           <input id="cfg-room" class="input mono" type="text" placeholder="verdant-2026" />
         </div>
-        <div>
-          <label style="display:block;font-size:12px;font-weight:700;color:var(--dim);margin-bottom:4px;">我的暱稱 / 崗位</label>
-          <input id="cfg-nick" class="input" type="text" placeholder="PC主控 / 手機控台" />
-        </div>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:var(--dim);margin-bottom:4px;">Firebase RTDB URL（可直接貼上整段 firebaseConfig）</label>
+        <textarea id="cfg-url" class="textarea mono" rows="2" placeholder="https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app"></textarea>
+        <div id="cfg-url-warn" class="hidden" style="font-size:11.5px;color:#fca5a5;margin-top:4px;font-weight:700;"></div>
       </div>
 
       <div class="grid-2">
@@ -677,8 +850,8 @@
   </div>
 
   <!-- Modal：快速編輯單一司儀 CH # -->
-  <div id="modal-quick-ch" class="overlay hidden">
-    <div class="sheet" style="max-width:360px;">
+  <div id="modal-quick-ch" class="overlay centered hidden">
+    <div class="sheet centered-card" style="max-width:360px;">
       <div class="sheet-head">
         <h2 id="qch-title">編輯麥克風序號</h2>
         <button id="btn-close-qch" class="btn btn-sm" type="button">✕</button>
@@ -691,9 +864,9 @@
     </div>
   </div>
 
-  <!-- Modal：通用內建確認視窗（絕不使用 window.confirm / alert） -->
-  <div id="modal-confirm" class="overlay hidden">
-    <div class="sheet" style="max-width:400px;">
+  <!-- Modal：通用內建確認視窗 -->
+  <div id="modal-confirm" class="overlay centered hidden">
+    <div class="sheet centered-card" style="max-width:400px;">
       <div class="sheet-head">
         <h2 id="cfm-title">請確認操作</h2>
         <button id="btn-cfm-cancel-x" class="btn btn-sm" type="button">✕</button>
@@ -706,9 +879,9 @@
     </div>
   </div>
 
-  <!-- Modal：複製文字備援視窗 -->
-  <div id="modal-copy" class="overlay hidden">
-    <div class="sheet" style="max-width:480px;">
+  <!-- Modal：複製連結備援視窗 -->
+  <div id="modal-copy" class="overlay centered hidden">
+    <div class="sheet centered-card" style="max-width:480px;">
       <div class="sheet-head">
         <h2 id="cpy-title">請手動複製連結</h2>
         <button id="btn-cpy-close" class="btn btn-sm" type="button">✕</button>
@@ -730,13 +903,12 @@
     function logDiag(msg) {
       const line = `[${new Date().toLocaleTimeString('zh-Hant-HK')}] ${String(msg || '')}`;
       diagLogs.unshift(line);
-      if (diagLogs.length > 20) diagLogs.length = 20;
+      if (diagLogs.length > 25) diagLogs.length = 25;
       const cntEl = document.getElementById('diag-count');
       const logEl = document.getElementById('diag-log');
       if (cntEl) cntEl.textContent = String(diagLogs.length);
       if (logEl) logEl.textContent = diagLogs.length ? diagLogs.join('\n') : '暫無錯誤紀錄。';
     }
-
     window.addEventListener('error', function (e) {
       logDiag(`ERROR: ${e.message || 'Unknown'} @ ${e.lineno || 0}:${e.colno || 0}`);
     });
@@ -745,111 +917,105 @@
       logDiag(`REJECTION: ${reason}`);
     });
 
-    function safeLSGet(k) {
-      try { return window.localStorage.getItem(k); } catch (e) { return memLocal[k] ?? null; }
-    }
-    function safeLSSet(k, v) {
-      memLocal[k] = v;
-      try { window.localStorage.setItem(k, v); } catch (e) { /* Private Mode fallback */ }
-    }
-    function safeSSGet(k) {
-      try { return window.sessionStorage.getItem(k); } catch (e) { return memSession[k] ?? null; }
-    }
-    function safeSSSet(k, v) {
-      memSession[k] = v;
-      try { window.sessionStorage.setItem(k, v); } catch (e) { /* Private Mode fallback */ }
-    }
+    function safeLSGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return memLocal[k] ?? null; } }
+    function safeLSSet(k, v) { memLocal[k] = v; try { window.localStorage.setItem(k, v); } catch (e) {} }
+    function safeSSGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return memSession[k] ?? null; } }
+    function safeSSSet(k, v) { memSession[k] = v; try { window.sessionStorage.setItem(k, v); } catch (e) {} }
 
-    /* ===== 2. 靜態劇本資料（10 司儀、36 場、12 清單） ===== */
-    const LS_DATA_KEY = 'verdant_mixer_v4';
-    const LS_CFG_KEY = 'verdant_mixer_cfg_v4';
-    const OLD_CFG_KEY = 'verdant_mixer_cfg_v3';
-    const SS_CID_KEY = 'verdant_client_id_v4';
+    /* ===== 2. 靜態劇本資料（10 司儀、2 待確認代號、全部 36 場、12 清單） ===== */
+    const LS_DATA_KEY = 'verdant_mixer_v5';
+    const LS_CFG_KEY = 'verdant_mixer_cfg_v5';
+    const OLD_CFG_KEY = 'verdant_mixer_cfg_v4';
+    const LS_PROFILE_KEY = 'verdant_mixer_profile_v5';
+    const SS_CID_KEY = 'verdant_client_id_v5';
+
+    const ROLES = ['主控 Mixer', '副控', '後台遞咪', '司儀', '場務/觀察'];
 
     const MCS = [
-      { id: 'mc_fish',    emoji: '🐟', name: 'Fish（巧如）', short: 'Fish',    half: 1 },
-      { id: 'mc_yuki',    emoji: '🍎', name: 'Yuki',         short: 'Yuki',    half: 1 },
-      { id: 'mc_xuan',    emoji: '🔔', name: '萱萱',         short: '萱萱',    half: 1 },
-      { id: 'mc_lemon',   emoji: '🍋', name: '檸檬',         short: '檸檬',    half: 1 },
-      { id: 'mc_chester', emoji: '☀️', name: 'Chester',      short: 'Chester', half: 1 },
-      { id: 'mc_ding',    emoji: '🐣', name: '丁丁',         short: '丁丁',    half: 2 },
-      { id: 'mc_fan',     emoji: '🍚', name: '飯飯',         short: '飯飯',    half: 2 },
-      { id: 'mc_xiaolin', emoji: '🐹', name: '曉霖',         short: '曉霖',    half: 2 },
-      { id: 'mc_baoqi',   emoji: '🐷', name: '寶琦',         short: '寶琦',    half: 2 },
-      { id: 'mc_qiqi',    emoji: '💩', name: '祺祺',         short: '祺祺',    half: 2 },
+      { id: 'mc_fish',    emoji: '🐟', name: 'Fish',    half: 1 },
+      { id: 'mc_yuki',    emoji: '🍎', name: 'Yuki',    half: 1 },
+      { id: 'mc_xuan',    emoji: '🔔', name: '萱萱',    half: 1 },
+      { id: 'mc_lemon',   emoji: '🍋', name: '檸檬',    half: 1 },
+      { id: 'mc_chester', emoji: '☀️', name: 'Chester', half: 1 },
+      { id: 'mc_ding',    emoji: '🐣', name: '丁丁',    half: 2 },
+      { id: 'mc_fan',     emoji: '🍚', name: '飯飯',    half: 2 },
+      { id: 'mc_lin',     emoji: '🐹', name: '曉霖',    half: 2 },
+      { id: 'mc_po',      emoji: '🐷', name: '寶琦',    half: 2 },
+      { id: 'mc_kei',     emoji: '💩', name: '祺祺',    half: 2 },
     ];
 
     const SYMS = {
-      sym_x:     { id: 'sym_x',     emoji: '❌', name: '待確認 ❌', short: '❌' },
-      sym_mouse: { id: 'sym_mouse', emoji: '🐭', name: '待確認 🐭', short: '🐭' },
+      sym_x:     { id: 'sym_x',     emoji: '❌', name: '❌', short: '❌' },
+      sym_mouse: { id: 'sym_mouse', emoji: '🐭', name: '🐭', short: '🐭' },
     };
 
-    const CATS = ['全部', '開場', '班際英文歌', '獨唱過渡', '初中獨唱', '高中獨唱', '中場過渡', '合唱', '才藝過渡', '才藝', '投票', '嘉賓', '頒獎', '完場'];
+    const CATS = ['全部', '開場', '班際英文歌', '獨唱組', '下半場', '合唱組', '才藝組', '投票', '嘉賓', '頒獎', '完場'];
 
     const SCENES = [
-      { id: 's01', num: '#01', cat: '開場', title: '開場（10人同台介紹＋下半場退場）', active: MCS.map(m => m.id), unison: true, note: '下半場五人於本場尾退場' },
-      { id: 's02', num: '#02', cat: '開場', title: '班際開場＋評判介紹', active: ['mc_yuki'], warn: '謝菀婷老師、庄諧老師及開場台詞未標司儀名' },
-      { id: 's03', num: '#03', cat: '班際英文歌', title: '4D「豬豬的歌聲騎士遠征團」— Love Yourself', active: ['mc_lemon','mc_yuki','mc_fish','mc_xuan','sym_x'], unison: true, warn: '含 ❌ 待確認代號' },
-      { id: 's04', num: '#04', cat: '班際英文歌', title: '5C「FLAME」— We Pray', active: ['mc_fish','sym_x','mc_yuki','mc_lemon','mc_xuan'], unison: true, note: '游文洁老師聯同 5C 上陣', warn: '含 ❌' },
-      { id: 's05', num: '#05', cat: '班際英文歌', title: "3D「stars」— We're All In This Together", active: ['mc_lemon','mc_yuki','sym_x','mc_fish','mc_xuan'], unison: true, note: '3位老師同台', warn: '劇本標記「待改」及含 ❌' },
-      { id: 's06', num: '#06', cat: '班際英文歌', title: '4A「擇星 babies」— Baby', active: ['mc_lemon','mc_yuki','mc_fish','sym_x','mc_xuan'], unison: true, note: '3位老師同台', warn: '含 ❌' },
-      { id: 's07', num: '#07', cat: '獨唱過渡', title: '獨唱組過渡＋評判介紹', active: [], warn: '介紹 Miss Mendy、蕭敬斌老師、馮雅怡老師之台詞全部未標司儀名，需補標' },
-      { id: 's08', num: '#08', cat: '初中獨唱', title: 'speechless（3D 陳君潼）', active: ['mc_yuki','mc_lemon','mc_xuan','mc_chester','mc_fish'], unison: true },
-      { id: 's09', num: '#09', cat: '初中獨唱', title: '紅綠燈（3D 蔡承恩）', active: ['mc_fish','mc_chester','mc_lemon','mc_xuan'], unison: true, warn: '劇本標記「待改」' },
-      { id: 's10', num: '#10', cat: '初中獨唱', title: '才二十三（1A 趙翊/亦晴）', active: ['mc_chester','mc_yuki','mc_fish','mc_lemon','mc_xuan'], unison: true, note: '含 All🤡 齊聲' },
-      { id: 's11', num: '#11', cat: '初中獨唱', title: '太聰明（3D 胡樂恩）', active: ['mc_yuki','mc_lemon','mc_fish'], unison: true },
-      { id: 's12', num: '#12', cat: '初中獨唱', title: 'Valentine（2D 蔣雅而）', active: ['mc_fish','mc_xuan','mc_yuki','mc_lemon','mc_chester'], unison: true, note: '🍎/☀️/🍋 跳 Love option' },
-      { id: 's13', num: '#13', cat: '高中獨唱', title: 'Traitor（5C 李詠晞）', active: ['mc_xuan','mc_chester','mc_yuki','mc_lemon','mc_fish'], unison: true },
-      { id: 's14', num: '#14', cat: '高中獨唱', title: '童話（5A 馬梓睿）', active: ['mc_yuki','mc_xuan','mc_fish','mc_lemon','mc_chester'], unison: true },
-      { id: 's15', num: '#15', cat: '高中獨唱', title: '你快樂嗎（5C 關芷晴）', active: ['mc_chester','mc_yuki','mc_xuan','mc_fish'], unison: true },
-      { id: 's16', num: '#16', cat: '高中獨唱', title: '身騎白馬（5A 蔡婉明）', active: ['mc_lemon','mc_xuan','mc_chester','mc_yuki'], unison: true },
-      { id: 's17', num: '#17', cat: '高中獨唱', title: '別找我麻煩（5D 劉安娜）＋上半場結尾', active: ['mc_fish','mc_chester','mc_yuki','mc_xuan','mc_lemon'], unison: true, teacherMic: '張杰婷老師（上半場結束交接）' },
-      { id: 's18', num: '#18', cat: '中場過渡', title: '中場休息／下半場開場＋合唱評判', active: ['mc_fan','mc_xiaolin','mc_qiqi','mc_ding','mc_baoqi'], unison: true, note: '介紹 miss Mendy、馮雅兒老師、蕭敬斌老師' },
-      { id: 's19', num: '#19', cat: '合唱', title: '「Echo」— anata wa tabako watashi wa shabon', active: ['mc_ding','mc_baoqi','mc_xiaolin'], unison: true },
-      { id: 's20', num: '#20', cat: '合唱', title: '「賦豪」', active: ['mc_baoqi','mc_fan','mc_xiaolin'], warn: '未標結尾 All 有請' },
-      { id: 's21', num: '#21', cat: '合唱', title: '「Novel 3」— Say Yes Remix', active: ['mc_fan','mc_ding','mc_qiqi'], unison: true, warn: '報幕句前未標司儀名' },
-      { id: 's22', num: '#22', cat: '合唱', title: '雙楊城 — 《放棄的界限》', active: ['mc_baoqi','mc_fan','mc_ding'], note: '雙楊城／雙羊城寫法不一' },
-      { id: 's23', num: '#23', cat: '合唱', title: 'Little Twin Stars — Rewrite the Stars', active: ['mc_xiaolin','mc_baoqi','mc_fan'], unison: true },
-      { id: 's24', num: '#24', cat: '才藝過渡', title: '才藝過渡段＋評判介紹', active: ['mc_qiqi','mc_xiaolin','mc_fan'], note: '黃敏慧老師、蘇子瑤老師、梁愛玲老師' },
-      { id: 's25', num: '#25', cat: '才藝', title: '不如一齊食個壽司郎先囉', active: ['mc_ding','mc_xiaolin','mc_baoqi'] },
-      { id: 's26', num: '#26', cat: '才藝', title: 'Spotlight', active: ['mc_xiaolin','mc_fan','mc_ding'], unison: true },
-      { id: 's27', num: '#27', cat: '才藝', title: 'Dance 360', active: ['mc_baoqi','mc_qiqi','mc_ding'], unison: true },
-      { id: 's28', num: '#28', cat: '才藝', title: 'Seraph', active: ['mc_fan','mc_xiaolin','mc_qiqi'], unison: true },
-      { id: 's29', num: '#29', cat: '投票', title: '投票環節（台上）', active: ['mc_baoqi','mc_yuki','mc_qiqi','mc_ding','mc_fish'], note: '上下半場混合站台' },
-      { id: 's30', num: '#30', cat: '嘉賓', title: '神秘嘉賓 — Sparkle', active: ['mc_qiqi','mc_baoqi','mc_ding'], unison: true, warn: '特別嘉賓出場時間不穩定，需隨機應變；報幕前有漏標司儀' },
-      { id: 's31', num: '#31', cat: '頒獎', title: '班際英文歌唱頒獎', active: ['sym_mouse','mc_fan','mc_yuki','mc_fish'], teacherMic: '馬莉安副校長（點評及頒獎）', warn: '含 🐭 且台詞誤寫「獨唱組季軍」應改班際' },
-      { id: 's32', num: '#32', cat: '頒獎', title: '獨唱組頒獎', active: ['mc_yuki','mc_fan','sym_mouse','mc_fish'], teacherMic: 'Miss Mandy（點評及頒獎）', warn: '含 🐭' },
-      { id: 's33', num: '#33', cat: '頒獎', title: '合唱組頒獎', active: ['mc_yuki','mc_fan','sym_mouse'], teacherMic: 'Miss Mandy / Mendy（留步頒獎）', warn: '含 🐭' },
-      { id: 's34', num: '#34', cat: '頒獎', title: '才藝組頒獎', active: ['mc_fish','mc_yuki','sym_mouse','mc_fan'], teacherMic: '黃（王）敏慧老師（點評及頒獎）', warn: '含 🐭；「黃敏慧／王敏慧」及「多謝xx老師」待統一' },
-      { id: 's35', num: '#35', cat: '頒獎', title: '最受歡迎大獎頒獎', active: ['mc_fish','mc_fan','mc_yuki','sym_mouse'], teacherMic: '梁校長（頒發最受歡迎大獎）', warn: '含 🐭' },
-      { id: 's36', num: '#36', cat: '完場', title: '完場與謝幕', active: ['mc_fish','mc_fan','sym_mouse'], unison: true, teacherMic: '張潔婷老師（完場交接）', warn: '含 🐭；「張杰婷／張潔婷」寫法待核對' },
+      { id: 's01', num: '#01', cat: '開場', title: '開場（10人同台介紹+下半場退場）', active: MCS.map(m => m.id), tags: ['All 齊聲'], extraNote: '下半場五人於本場尾退場，請準備關閉對應推子。' },
+      { id: 's02', num: '#02', cat: '開場', title: '班際開場+評判介紹', active: ['mc_yuki'], warn: '劇本多行無標記講者，待確認上半場分工' },
+      { id: 's03', num: '#03', cat: '班際英文歌', title: '4D「豬豬的歌聲騎士遠征團」— Love Yourself', active: ['mc_lemon','mc_yuki','mc_fish','mc_xuan','sym_x'], tags: ['All'], warn: '含待確認代號 ❌' },
+      { id: 's04', num: '#04', cat: '班際英文歌', title: '5C「FLAME」— We Pray', active: ['mc_fish','sym_x','mc_yuki','mc_lemon','mc_xuan'], tags: ['All'], warn: '含待確認代號 ❌' },
+      { id: 's05', num: '#05', cat: '班際英文歌', title: "3D「stars」— We're All In This Together（待改）", active: ['mc_lemon','mc_yuki','sym_x','mc_fish','mc_xuan'], tags: ['All'], warn: '劇本標記待改 & 含 ❌' },
+      { id: 's06', num: '#06', cat: '班際英文歌', title: '4A「擇星 babies」— Baby', active: ['mc_lemon','mc_yuki','mc_fish','sym_x','mc_xuan'], tags: ['All'], warn: '含待確認代號 ❌' },
+      { id: 's07', num: '#07', cat: '獨唱組', title: '獨唱組過渡+評判介紹', active: [], warn: '劇本冒號前全未標講者，待確認上半場 5 人分工' },
+      { id: 's08', num: '#08', cat: '獨唱組', title: 'Speechless — 3D 陳君潼', active: ['mc_yuki','mc_lemon','mc_xuan','mc_chester','mc_fish'], tags: ['All'] },
+      { id: 's09', num: '#09', cat: '獨唱組', title: '紅綠燈 — 3D 蔡承恩（待改）', active: ['mc_fish','mc_chester','mc_lemon','mc_xuan'], tags: ['All'], warn: '劇本標記待改' },
+      { id: 's10', num: '#10', cat: '獨唱組', title: '才二十三 — 1A 趙翊(亦)晴', active: ['mc_chester','mc_yuki','mc_fish','mc_lemon','mc_xuan'], tags: ['All'] },
+      { id: 's11', num: '#11', cat: '獨唱組', title: '太聰明 — 3D 胡樂恩', active: ['mc_yuki','mc_lemon','mc_fish'], tags: ['All'] },
+      { id: 's12', num: '#12', cat: '獨唱組', title: 'Valentine — 2D 蔣雅而', active: ['mc_fish','mc_xuan','mc_yuki','mc_lemon','mc_chester'], tags: ['All'], extraNote: '開場部分人跳舞，留意手持咪防碰撞雜音。' },
+      { id: 's13', num: '#13', cat: '獨唱組', title: 'Traitor — 5C 李詠晞', active: ['mc_xuan','mc_chester','mc_yuki','mc_lemon','mc_fish'], tags: ['All'] },
+      { id: 's14', num: '#14', cat: '獨唱組', title: '童話 — 5A 馬梓睿', active: ['mc_yuki','mc_xuan','mc_fish','mc_lemon','mc_chester'], tags: ['All'] },
+      { id: 's15', num: '#15', cat: '獨唱組', title: '你快樂嗎 — 5C 關芷晴', active: ['mc_chester','mc_yuki','mc_xuan','mc_fish'], tags: ['All'] },
+      { id: 's16', num: '#16', cat: '獨唱組', title: '身騎白馬 — 5A 蔡婉明', active: ['mc_lemon','mc_xuan','mc_chester','mc_yuki'], tags: ['All'] },
+      { id: 's17', num: '#17', cat: '獨唱組', title: '別找我麻煩 — 5D 劉安娜（+中場交棒）', active: ['mc_fish','mc_chester','mc_yuki','mc_xuan','mc_lemon'], tags: ['All'], extraNote: '本場後中場交棒。' },
+      { id: 's18', num: '#18', cat: '下半場', title: '下半場開場+合唱組評判介紹', active: ['mc_fan','mc_lin','mc_kei','mc_ding','mc_po'], tags: ['五人齊聲', 'All'] },
+      { id: 's19', num: '#19', cat: '合唱組', title: '「Echo」— anata wa tabako watashi wa shabon', active: ['mc_ding','mc_po','mc_lin'], tags: ['All'] },
+      { id: 's20', num: '#20', cat: '合唱組', title: '「賦豪」— Frenemy', active: ['mc_po','mc_fan','mc_lin'], extraNote: '開場有兩人打交動作，留意咪頭碰撞爆音。' },
+      { id: 's21', num: '#21', cat: '合唱組', title: '「Novel 3」— Say Yes Remix', active: ['mc_fan','mc_ding','mc_kei'], tags: ['All'], warn: '有句未標講者' },
+      { id: 's22', num: '#22', cat: '合唱組', title: '「雙楊城(羊城)」— 放棄的界限', active: ['mc_po','mc_fan','mc_ding'] },
+      { id: 's23', num: '#23', cat: '合唱組', title: '「Little twin stars」— Rewrite the Stars', active: ['mc_lin','mc_po','mc_fan'], tags: ['All'] },
+      { id: 's24', num: '#24', cat: '才藝組', title: '才藝過渡段+才藝評判介紹', active: ['mc_kei','mc_lin','mc_fan'] },
+      { id: 's25', num: '#25', cat: '才藝組', title: '「不如一齊食個壽司郎先囉」', active: ['mc_ding','mc_lin','mc_po'] },
+      { id: 's26', num: '#26', cat: '才藝組', title: 'Spotlight', active: ['mc_lin','mc_fan','mc_ding'], tags: ['齊聲'] },
+      { id: 's27', num: '#27', cat: '才藝組', title: 'Dance 360', active: ['mc_po','mc_kei','mc_ding'], tags: ['All'] },
+      { id: 's28', num: '#28', cat: '才藝組', title: 'Seraph', active: ['mc_fan','mc_lin','mc_kei'], tags: ['All'] },
+      { id: 's29', num: '#29', cat: '投票', title: '投票環節（台上，2上+3下）', active: ['mc_po','mc_yuki','mc_kei','mc_ding','mc_fish'], tags: ['跨組'] },
+      { id: 's30', num: '#30', cat: '嘉賓', title: '神秘嘉賓 Sparkle（時間不穩定，隨機應變）', active: ['mc_kei','mc_po','mc_ding'], tags: ['合/All'], warn: '出場時間不穩定，需隨機應變' },
+      { id: 's31', num: '#31', cat: '頒獎', title: '班際英文歌唱頒獎（2上+2下）', active: ['sym_mouse','mc_fan','mc_yuki','mc_fish'], warn: '含待確認代號 🐭' },
+      { id: 's32', num: '#32', cat: '頒獎', title: '獨唱組頒獎（2上+2下）', active: ['mc_yuki','mc_fan','sym_mouse','mc_fish'], warn: '含待確認代號 🐭' },
+      { id: 's33', num: '#33', cat: '頒獎', title: '合唱組頒獎（2上+2下）', active: ['mc_yuki','mc_fan','sym_mouse'], warn: '含待確認代號 🐭' },
+      { id: 's34', num: '#34', cat: '頒獎', title: '才藝組頒獎（2上+2下）', active: ['mc_fish','mc_yuki','sym_mouse','mc_fan'], warn: '含待確認代號 🐭' },
+      { id: 's35', num: '#35', cat: '頒獎', title: '最受歡迎大獎（2上+2下）', active: ['mc_fish','mc_fan','mc_yuki','sym_mouse'], warn: '含待確認代號 🐭' },
+      { id: 's36', num: '#36', cat: '完場', title: '完場結語與謝幕', active: ['mc_fish','mc_fan','sym_mouse'], tags: ['All 揮手鞠躬'], warn: '含待確認代號 🐭' },
     ];
 
     const CHECKLIST = [
-      { id: 'ck_01', text: '確認 #02 班際開場及評判介紹未標司儀之台詞歸屬' },
-      { id: 'ck_02', text: '確認 #03–#06 中 ❌ 代號是否為 Chester 或獨立咪' },
-      { id: 'ck_03', text: '跟進 #05（3D）與 #09（紅綠燈）標註「待改」之最終稿' },
-      { id: 'ck_04', text: '補標 #07 獨唱組過渡＋評判介紹全段司儀名' },
-      { id: 'ck_05', text: '確認 #03–#06 班際合唱班級老師（游文洁及另外6位老師）是否需額外手持咪' },
-      { id: 'ck_06', text: '核對 #17「張杰婷」與 #36「張潔婷」老師正確姓名寫法' },
-      { id: 'ck_07', text: '統一「馮雅怡／馮雅兒」、「黃敏慧／王敏慧」、「雙楊城／雙羊城」寫法' },
-      { id: 'ck_08', text: '補標 #20 賦豪結尾與 #21 Novel 3 報幕句司儀歸屬' },
-      { id: 'ck_09', text: '確認 #30 特別嘉賓 Sparkle 確實出場時段與備用音樂' },
-      { id: 'ck_10', text: '確認 #31–#36「2上+2下」頒獎組合中 🐭 代號對應之司儀' },
-      { id: 'ck_11', text: '修正 #31 班際英文歌唱頒獎台詞誤寫「獨唱組季軍」與 #34「多謝xx老師」' },
-      { id: 'ck_12', text: '彩排前填入全部 10 位司儀 CH #、測試 Firebase 連線及規則到期日（避開 30 天過期）' },
+      { id: 'ck_01', text: '確認 ❌（#03–#06 班際英文歌）對應哪位司儀或獨立 CH #' },
+      { id: 'ck_02', text: '確認 🐭（#31–#36 頒獎與完場）對應哪位司儀或獨立 CH #' },
+      { id: 'ck_03', text: '補標 #02 班際開場及評判介紹多行未署名台詞分工' },
+      { id: 'ck_04', text: '補標 #07 獨唱組過渡＋評判介紹全段冒號前未署名台詞' },
+      { id: 'ck_05', text: '補標 #21「Novel 3」內未標講者之台詞' },
+      { id: 'ck_06', text: '跟進 #05（3D stars）劇本標註「待改」之最終稿' },
+      { id: 'ck_07', text: '跟進 #09（紅綠燈）劇本標註「待改」之最終稿' },
+      { id: 'ck_08', text: '確認 #30 神秘嘉賓 Sparkle 實際登場時間與緊急暗號' },
+      { id: 'ck_09', text: '彩排確認 #29–#36（2上+3下 / 2上+2下）跨組交接動線' },
+      { id: 'ck_10', text: '完成全部 10 位司儀 CH01–CH10 實體通道編號對照與測試' },
+      { id: 'ck_11', text: '確認評判點評與各頒獎環節之銜接節奏與音樂Cue點' },
+      { id: 'ck_12', text: '統一劇本內人名與隊名寫法（如「趙翊/亦晴」、「雙楊/羊城」）' },
     ];
 
-    /* ===== 3. 狀態定義與 sanitizeState ===== */
+    /* ===== 3. 狀態定義與安全還原 ===== */
     function getClientId() {
       let id = safeSSGet(SS_CID_KEY);
       if (!id) {
-        id = 'd_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+        id = 'd_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
         safeSSSet(SS_CID_KEY, id);
       }
       return id;
     }
     const CLIENT_ID = getClientId();
+    const GUEST_NAME = '訪客-' + CLIENT_ID.slice(-4).toUpperCase();
 
     function makeDefaultData() {
       const mics = {};
@@ -858,66 +1024,43 @@
       CHECKLIST.forEach(c => { checklist[c.id] = false; });
       return {
         mics,
-        extraMics: {},
-        teacherPrep: {},
-        sym: {
+        bindings: {
           sym_x: { target: '', ch: '' },
           sym_mouse: { target: '', ch: '' },
         },
         notes: {},
         checklist,
         live: { idx: 0, by: '', ts: 0 },
-        meta: { updatedAt: 0 },
       };
     }
 
     function sanitizeState(raw) {
-      const def = makeDefaultData();
-      if (!raw || typeof raw !== 'object') return def;
       const out = makeDefaultData();
+      if (!raw || typeof raw !== 'object') return out;
       if (raw.mics && typeof raw.mics === 'object') {
-        MCS.forEach(m => {
-          if (typeof raw.mics[m.id] === 'string') out.mics[m.id] = raw.mics[m.id];
-        });
+        MCS.forEach(m => { if (typeof raw.mics[m.id] === 'string') out.mics[m.id] = raw.mics[m.id]; });
       }
-      if (raw.extraMics && typeof raw.extraMics === 'object') {
-        Object.keys(raw.extraMics).forEach(k => {
-          const item = raw.extraMics[k];
-          if (item && typeof item === 'object') {
-            out.extraMics[k] = {
-              id: typeof item.id === 'string' ? item.id : k,
-              name: typeof item.name === 'string' ? item.name : '',
-              ch: typeof item.ch === 'string' ? item.ch : '',
-            };
-          }
-        });
-      }
-      if (raw.teacherPrep && typeof raw.teacherPrep === 'object') {
-        Object.keys(raw.teacherPrep).forEach(k => { out.teacherPrep[k] = !!raw.teacherPrep[k]; });
-      }
-      if (raw.sym && typeof raw.sym === 'object') {
+      const bSrc = raw.bindings || raw.sym;
+      if (bSrc && typeof bSrc === 'object') {
         ['sym_x', 'sym_mouse'].forEach(sk => {
-          const s = raw.sym[sk];
-          if (s && typeof s === 'object') {
-            out.sym[sk] = {
-              target: typeof s.target === 'string' ? s.target : '',
-              ch: typeof s.ch === 'string' ? s.ch : '',
+          if (bSrc[sk] && typeof bSrc[sk] === 'object') {
+            out.bindings[sk] = {
+              target: typeof bSrc[sk].target === 'string' ? bSrc[sk].target : '',
+              ch: typeof bSrc[sk].ch === 'string' ? bSrc[sk].ch : '',
             };
           }
         });
       }
       if (raw.notes && typeof raw.notes === 'object') {
-        Object.keys(raw.notes).forEach(k => {
-          if (typeof raw.notes[k] === 'string') out.notes[k] = raw.notes[k];
-        });
+        Object.keys(raw.notes).forEach(k => { if (typeof raw.notes[k] === 'string') out.notes[k] = raw.notes[k]; });
       }
       if (raw.checklist && typeof raw.checklist === 'object') {
         CHECKLIST.forEach(c => { out.checklist[c.id] = !!raw.checklist[c.id]; });
       }
       if (raw.live && typeof raw.live === 'object') {
-        const idx = Number(raw.live.idx);
+        const i = Number(raw.live.idx);
         out.live = {
-          idx: Number.isFinite(idx) && idx >= 0 && idx < SCENES.length ? idx : 0,
+          idx: Number.isFinite(i) && i >= 0 && i < SCENES.length ? i : 0,
           by: typeof raw.live.by === 'string' ? raw.live.by : '',
           ts: Number(raw.live.ts) || 0,
         };
@@ -926,10 +1069,14 @@
     }
 
     let data = makeDefaultData();
-    let cfg = { dbUrl: '', room: 'verdant-2026', nick: '控台', auth: '', ro: false, debounceMs: 1000 };
+    let cfg = { dbUrl: '', room: 'verdant-2026', auth: '', ro: false, debounceMs: 1000 };
+    let profile = { completed: false, skipped: false, name: '', role: '' };
+
     let ui = {
       tab: 'live',
       idx: 0,
+      sbCollapsed: false,
+      sortByCh: false,
       filterOpen: false,
       search: '',
       mcFilter: '',
@@ -941,11 +1088,13 @@
       follow: false,
       noteOpen: false,
       diagOpen: false,
-      syncStatus: 'offline', // offline | connecting | live | poll | err | perm
+      syncStatus: 'offline',
       syncErrMsg: '',
       presence: {},
       emptyCloud: false,
       qchId: '',
+      obRole: '',
+      faderChecks: {}, // 本機臨時「已核對推子」{ [sceneId]: { [mcId]: true } }
     };
 
     let clockOffset = 0;
@@ -956,14 +1105,16 @@
     let permDenied = false;
     let confirmCallback = null;
 
+    function getDisplayName() {
+      if (profile.name && profile.name.trim()) {
+        return profile.role ? `${profile.name.trim()}｜${profile.role}` : profile.name.trim();
+      }
+      return GUEST_NAME;
+    }
+
     /* ===== 4. 工具函式 ===== */
     function escapeHtml(s) {
-      return String(s ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function toast(msg, type) {
@@ -994,36 +1145,25 @@
         const ta = document.getElementById('cpy-text');
         ta.value = text;
         document.getElementById('modal-copy').classList.remove('hidden');
-        ta.focus();
-        ta.select();
+        ta.focus(); ta.select();
       };
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(text).then(() => toast(label || '已複製')).catch(() => {
           try {
             const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand('copy');
-            document.body.removeChild(ta);
-            if (ok) toast(label || '已複製');
-            else showFallback();
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            const ok = document.execCommand('copy'); document.body.removeChild(ta);
+            if (ok) toast(label || '已複製'); else showFallback();
           } catch (e) { showFallback(); }
         });
       } else {
         try {
           const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (ok) toast(label || '已複製');
-          else showFallback();
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand('copy'); document.body.removeChild(ta);
+          if (ok) toast(label || '已複製'); else showFallback();
         } catch (e) { showFallback(); }
       }
     }
@@ -1055,20 +1195,16 @@
       const base = cfg.dbUrl;
       const room = encodeURIComponent(cleanRoom(cfg.room));
       const cleanSub = String(subPath || '').replace(/^\/+/, '');
-      const encodedSub = cleanSub
-        ? '/' + cleanSub.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/')
-        : '';
+      const encodedSub = cleanSub ? '/' + cleanSub.split('/').filter(Boolean).map(seg => encodeURIComponent(seg)).join('/') : '';
       const authQ = cfg.auth ? `?auth=${encodeURIComponent(cfg.auth)}` : '';
       return `${base}/rooms/${room}${encodedSub}.json${authQ}`;
     }
 
-    function mcInfo(id) {
-      return MCS.find(m => m.id === id) || SYMS[id] || null;
-    }
+    function mcInfo(id) { return MCS.find(m => m.id === id) || SYMS[id] || null; }
 
     function getCh(id) {
       if (id === 'sym_x' || id === 'sym_mouse') {
-        const b = data.sym[id];
+        const b = data.bindings[id];
         return b && b.target ? (data.mics[b.target] || '') : ((b && b.ch) || '');
       }
       return data.mics[id] || '';
@@ -1078,7 +1214,7 @@
       const set = new Set();
       sc.active.forEach(id => {
         if (id === 'sym_x' || id === 'sym_mouse') {
-          const target = data.sym[id] && data.sym[id].target;
+          const target = data.bindings[id] && data.bindings[id].target;
           set.add(target || id);
         } else {
           set.add(id);
@@ -1087,15 +1223,33 @@
       return set;
     }
 
+    function chSortKey(id) {
+      const ch = getCh(id);
+      if (!ch) return [1, 9999, MCS.findIndex(m => m.id === id)];
+      const numMatch = ch.match(/\d+/);
+      return [0, numMatch ? Number(numMatch[0]) : 999, ch];
+    }
+
+    function sortIds(ids) {
+      if (!ui.sortByCh) return ids.slice();
+      return ids.slice().sort((a, b) => {
+        const ka = chSortKey(a), kb = chSortKey(b);
+        if (ka[0] !== kb[0]) return ka[0] - kb[0];
+        if (ka[1] !== kb[1]) return ka[1] - kb[1];
+        return String(ka[2]).localeCompare(String(kb[2]));
+      });
+    }
+
     function fmtChip(id) {
       const m = mcInfo(id);
       if (!m) return id;
       const ch = getCh(id);
-      return `${m.emoji}${m.short}${ch ? ' ' + ch : ''}`;
+      return `${ch ? ch + ' ' : ''}${m.emoji}${m.name}`;
     }
 
     function saveLocal() { safeLSSet(LS_DATA_KEY, JSON.stringify(data)); }
     function saveCfg() { safeLSSet(LS_CFG_KEY, JSON.stringify(cfg)); }
+    function saveProfile() { safeLSSet(LS_PROFILE_KEY, JSON.stringify(profile)); }
 
     function loadLocal() {
       try {
@@ -1110,18 +1264,29 @@
           cfg = {
             dbUrl: parsed.url,
             room: cleanRoom(p.room || 'verdant-2026'),
-            nick: typeof p.nick === 'string' && p.nick.trim() ? p.nick.trim() : '控台',
             auth: typeof p.auth === 'string' ? p.auth : '',
             ro: !!p.ro,
             debounceMs: [0, 600, 1000, 1800].includes(Number(p.debounceMs)) ? Number(p.debounceMs) : 1000,
           };
         }
       } catch (e) { logDiag('loadLocal cfg: ' + e.message); }
+      try {
+        const pr = safeLSGet(LS_PROFILE_KEY);
+        if (pr) {
+          const p = JSON.parse(pr);
+          profile = {
+            completed: !!p.completed,
+            skipped: !!p.skipped,
+            name: typeof p.name === 'string' ? p.name : '',
+            role: typeof p.role === 'string' ? p.role : '',
+          };
+        }
+      } catch (e) { logDiag('loadLocal profile: ' + e.message); }
     }
 
-    /* ===== 5. 防抖輸入佇列 & 焦點保護引擎 ===== */
-    const pendingQueue = new Map(); // path -> { value, timer, fadeTimer, status, remoteHint }
-    const lastLocalWrite = new Map(); // path -> { value, ts }
+    /* ===== 5. 防抖輸入佇列 & 焦點保護同步引擎 ===== */
+    const pendingQueue = new Map();
+    const lastLocalWrite = new Map();
 
     function getDebounceMs() {
       const v = Number(cfg.debounceMs);
@@ -1130,9 +1295,7 @@
 
     function countDirty() {
       let n = 0;
-      pendingQueue.forEach(d => {
-        if (d.status === 'editing' || d.status === 'saving' || d.status === 'error') n++;
-      });
+      pendingQueue.forEach(d => { if (d.status === 'editing' || d.status === 'saving' || d.status === 'error') n++; });
       return n;
     }
 
@@ -1148,19 +1311,13 @@
       const d = pendingQueue.get(path);
       let html = '';
       if (d) {
-        if (d.status === 'editing') {
-          html = `<span class="sync-badge sb-editing">${getDebounceMs() === 0 ? '未儲存' : '編輯中…'}</span>`;
-        } else if (d.status === 'saving') {
-          html = `<span class="sync-badge sb-saving">同步中…</span>`;
-        } else if (d.status === 'saved') {
-          html = `<span class="sync-badge sb-saved">已同步 ✓</span>`;
-        } else if (d.status === 'local') {
-          html = `<span class="sync-badge sb-local">已存本機</span>`;
-        } else if (d.status === 'error') {
-          html = `<span class="sync-badge sb-error" data-retry-path="${escapeHtml(path)}">失敗（點重試）</span>`;
-        }
+        if (d.status === 'editing') html = `<span class="sync-badge sb-editing">${getDebounceMs() === 0 ? '未儲存' : '編輯中…'}</span>`;
+        else if (d.status === 'saving') html = `<span class="sync-badge sb-saving">同步中…</span>`;
+        else if (d.status === 'saved') html = `<span class="sync-badge sb-saved">已同步 ✓</span>`;
+        else if (d.status === 'local') html = `<span class="sync-badge sb-local">已存本機</span>`;
+        else if (d.status === 'error') html = `<span class="sync-badge sb-error" data-retry-path="${escapeHtml(path)}">失敗（重試）</span>`;
         if (d.remoteHint !== undefined) {
-          html += ` <button type="button" class="sync-badge sb-remote" data-apply-remote="${escapeHtml(path)}" title="點擊套用雲端值：${escapeHtml(d.remoteHint)}">雲端有新值</button>`;
+          html += ` <button type="button" class="sync-badge sb-remote" data-apply-remote="${escapeHtml(path)}">雲端有新值</button>`;
         }
       }
       document.querySelectorAll('[data-badge]').forEach(el => {
@@ -1196,13 +1353,7 @@
       if (prev && prev.fadeTimer) clearTimeout(prev.fadeTimer);
 
       const ms = getDebounceMs();
-      const draft = {
-        value: val,
-        timer: null,
-        fadeTimer: null,
-        status: 'editing',
-        remoteHint: prev ? prev.remoteHint : undefined,
-      };
+      const draft = { value: val, timer: null, fadeTimer: null, status: 'editing', remoteHint: prev ? prev.remoteHint : undefined };
       const composing = el && el.dataset && el.dataset.composing === '1';
       if (ms > 0 && !composing) {
         draft.timer = setTimeout(() => { flushField(path, false); }, ms);
@@ -1221,76 +1372,47 @@
       lastLocalWrite.set(path, { value: val, ts: Date.now() });
 
       if (!cfg.dbUrl || ui.syncStatus === 'offline' || permDenied) {
-        d.status = 'local';
-        d.remoteHint = undefined;
-        updateFieldBadge(path);
+        d.status = 'local'; d.remoteHint = undefined; updateFieldBadge(path);
         d.fadeTimer = setTimeout(() => {
-          if (pendingQueue.get(path) === d && d.status === 'local') {
-            pendingQueue.delete(path);
-            updateFieldBadge(path);
-          }
+          if (pendingQueue.get(path) === d && d.status === 'local') { pendingQueue.delete(path); updateFieldBadge(path); }
         }, 1600);
         return Promise.resolve();
       }
 
-      d.status = 'saving';
-      updateFieldBadge(path);
-
+      d.status = 'saving'; updateFieldBadge(path);
       const bodyStr = JSON.stringify(val);
-      const opts = {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: bodyStr,
-      };
+      const opts = { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: bodyStr };
       if (useKeepalive && bodyStr.length < 60000) opts.keepalive = true;
 
       return fetch(rtdbUrl(path), opts)
         .then(r => {
-          if (r.status === 401 || r.status === 403) {
-            handlePermDenied();
-            throw new Error('HTTP ' + r.status);
-          }
+          if (r.status === 401 || r.status === 403) { handlePermDenied(); throw new Error('HTTP ' + r.status); }
           if (!r.ok) throw new Error('HTTP ' + r.status);
           if (pendingQueue.get(path) === d && d.value === val) {
-            d.status = 'saved';
-            d.remoteHint = undefined;
-            updateFieldBadge(path);
+            d.status = 'saved'; d.remoteHint = undefined; updateFieldBadge(path);
             d.fadeTimer = setTimeout(() => {
-              if (pendingQueue.get(path) === d && d.status === 'saved') {
-                pendingQueue.delete(path);
-                updateFieldBadge(path);
-              }
+              if (pendingQueue.get(path) === d && d.status === 'saved') { pendingQueue.delete(path); updateFieldBadge(path); }
             }, 1600);
           }
         })
         .catch(err => {
           logDiag(`flushField(${path}): ${err.message}`);
-          if (pendingQueue.get(path) === d) {
-            d.status = 'error';
-            updateFieldBadge(path);
-          }
+          if (pendingQueue.get(path) === d) { d.status = 'error'; updateFieldBadge(path); }
         });
     }
 
     function flushAllDrafts(useKeepalive) {
       pendingQueue.forEach((d, path) => {
-        if (d.status === 'editing' || d.status === 'error') {
-          flushField(path, useKeepalive).catch(() => {});
-        }
+        if (d.status === 'editing' || d.status === 'error') flushField(path, useKeepalive).catch(() => {});
       });
     }
 
     function isPathProtected(path, remoteVal) {
       const lw = lastLocalWrite.get(path);
-      if (lw && Date.now() - lw.ts < 2000 && JSON.stringify(lw.value) === JSON.stringify(remoteVal)) {
-        return true;
-      }
+      if (lw && Date.now() - lw.ts < 2000 && JSON.stringify(lw.value) === JSON.stringify(remoteVal)) return true;
       const d = pendingQueue.get(path);
       if (d && (d.status === 'editing' || d.status === 'saving' || d.status === 'error')) {
-        if (JSON.stringify(d.value) !== JSON.stringify(remoteVal)) {
-          d.remoteHint = remoteVal;
-          updateFieldBadge(path);
-        }
+        if (JSON.stringify(d.value) !== JSON.stringify(remoteVal)) { d.remoteHint = remoteVal; updateFieldBadge(path); }
         return true;
       }
       const el = getInputForPath(path);
@@ -1304,23 +1426,20 @@
       return false;
     }
 
-    /* ===== 6. Firebase RTDB REST + SSE + 校時心跳 ===== */
+    /* ===== 6. Firebase RTDB REST + SSE + 校時心跳 Presence ===== */
     function handlePermDenied() {
       permDenied = true;
       stopSync();
       ui.syncStatus = 'perm';
-      ui.syncErrMsg = '權限被拒：請檢查 Firebase 規則是否已過期或鎖成 false';
+      ui.syncErrMsg = '權限被拒（401/403）：請檢查 Firebase 規則是否已過期或設為唯讀';
       logDiag(ui.syncErrMsg);
-      renderSyncUI();
-      renderBanners();
+      renderSyncUI(); renderBanners();
     }
 
     function cloudPutImmediate(subPath, val) {
       if (!cfg.dbUrl || ui.syncStatus === 'offline' || cfg.ro || permDenied) return;
       fetch(rtdbUrl(subPath), {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(val),
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val),
       }).then(r => {
         if (r.status === 401 || r.status === 403) handlePermDenied();
         else if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1334,11 +1453,10 @@
       if (!cfg.dbUrl || permDenied || (ui.syncStatus !== 'live' && ui.syncStatus !== 'poll')) return;
       const curScene = SCENES[ui.idx] ? SCENES[ui.idx].num : '#01';
       fetch(rtdbUrl(`presence/${CLIENT_ID}`), {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nick: cfg.nick || '控台',
-          role: cfg.ro ? '唯讀' : '編輯',
+          name: getDisplayName(),
+          role: cfg.ro ? '唯讀' : '可編輯',
           sceneId: curScene,
           updatedAt: { '.sv': 'timestamp' },
         }),
@@ -1347,69 +1465,47 @@
           if (r.status === 401 || r.status === 403) { handlePermDenied(); return null; }
           return r.ok ? r.json() : null;
         })
-        .then(res => {
-          if (res && typeof res.updatedAt === 'number') {
-            clockOffset = res.updatedAt - Date.now();
-          }
-        })
+        .then(res => { if (res && typeof res.updatedAt === 'number') clockOffset = res.updatedAt - Date.now(); })
         .catch(() => {});
     }
 
     function deleteOwnPresence() {
       if (!cfg.dbUrl || permDenied) return;
-      try {
-        fetch(rtdbUrl(`presence/${CLIENT_ID}`), { method: 'DELETE', keepalive: true }).catch(() => {});
-      } catch (e) { /* ignore */ }
+      try { fetch(rtdbUrl(`presence/${CLIENT_ID}`), { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (e) {}
     }
 
     function getOnlineDevices() {
       const serverNow = Date.now() + clockOffset;
       return Object.entries(ui.presence || {})
-        .filter(([, v]) => v && typeof v.updatedAt === 'number' && serverNow - v.updatedAt <= 30000)
+        .filter(([, v]) => v && typeof v.updatedAt === 'number' && serverNow - v.updatedAt <= 25000)
         .map(([id, v]) => ({
           id,
-          nick: v.nick || '匿名',
-          role: v.role || '編輯',
+          name: v.name || v.nick || '訪客',
+          role: v.role || '可編輯',
           sceneId: v.sceneId || '#01',
+          updatedAt: v.updatedAt,
         }));
     }
 
     function mergeRemote(raw) {
       if (!raw || typeof raw !== 'object') return;
       const clean = sanitizeState(raw);
-      MCS.forEach(m => {
-        if (!isPathProtected(`mics/${m.id}`, clean.mics[m.id])) data.mics[m.id] = clean.mics[m.id];
-      });
-      Object.keys(clean.extraMics).forEach(eid => {
-        const ev = clean.extraMics[eid];
-        if (!data.extraMics[eid]) data.extraMics[eid] = ev;
-        else {
-          if (!isPathProtected(`extraMics/${eid}/name`, ev.name)) data.extraMics[eid].name = ev.name;
-          if (!isPathProtected(`extraMics/${eid}/ch`, ev.ch)) data.extraMics[eid].ch = ev.ch;
-        }
-      });
-      data.teacherPrep = { ...data.teacherPrep, ...clean.teacherPrep };
+      MCS.forEach(m => { if (!isPathProtected(`mics/${m.id}`, clean.mics[m.id])) data.mics[m.id] = clean.mics[m.id]; });
       ['sym_x', 'sym_mouse'].forEach(sk => {
-        data.sym[sk].target = clean.sym[sk].target;
-        if (!isPathProtected(`sym/${sk}/ch`, clean.sym[sk].ch)) data.sym[sk].ch = clean.sym[sk].ch;
+        data.bindings[sk].target = clean.bindings[sk].target;
+        if (!isPathProtected(`bindings/${sk}/ch`, clean.bindings[sk].ch)) data.bindings[sk].ch = clean.bindings[sk].ch;
       });
       Object.keys(clean.notes).forEach(sid => {
         if (!isPathProtected(`notes/${sid}`, clean.notes[sid])) data.notes[sid] = clean.notes[sid];
       });
       data.checklist = { ...data.checklist, ...clean.checklist };
-      if (raw.live && typeof raw.live === 'object') {
-        data.live = clean.live;
-        onRemoteLive(clean.live);
-      }
+      if (raw.live && typeof raw.live === 'object') { data.live = clean.live; onRemoteLive(clean.live); }
       if (raw.presence && typeof raw.presence === 'object') ui.presence = raw.presence;
       saveLocal();
 
       const ae = document.activeElement;
       if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
-        renderSyncUI();
-        renderTransBar();
-        renderTabs();
-        return;
+        renderSyncUI(); renderTransBar(); renderTabs(); return;
       }
       renderAll();
     }
@@ -1418,20 +1514,14 @@
       const parts = String(relPath || '').replace(/^\/+/, '').split('/').filter(Boolean);
       if (parts.length === 0) {
         if (val === null) { ui.emptyCloud = true; renderBanners(); return; }
-        ui.emptyCloud = false;
-        mergeRemote(val);
-        return;
+        ui.emptyCloud = false; mergeRemote(val); return;
       }
       const root = parts[0];
       const cleanPath = parts.join('/');
       if (root === 'presence') {
         if (parts.length === 1) ui.presence = (val && typeof val === 'object') ? val : {};
-        else if (parts.length === 2) {
-          if (val === null) delete ui.presence[parts[1]];
-          else ui.presence[parts[1]] = val;
-        }
-        renderSyncUI();
-        return;
+        else if (parts.length === 2) { if (val === null) delete ui.presence[parts[1]]; else ui.presence[parts[1]] = val; }
+        renderSyncUI(); return;
       }
       if (root === 'live') {
         if (val && typeof val === 'object') {
@@ -1440,25 +1530,19 @@
         }
         return;
       }
-      if (!['mics', 'extraMics', 'teacherPrep', 'sym', 'notes', 'checklist', 'meta'].includes(root)) return;
+      if (!['mics', 'bindings', 'notes', 'checklist'].includes(root)) return;
       if (val !== null && isPathProtected(cleanPath, val)) return;
-
       let cur = data;
       for (let i = 0; i < parts.length - 1; i++) {
         if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
         cur = cur[parts[i]];
       }
       const last = parts[parts.length - 1];
-      if (val === null) delete cur[last];
-      else cur[last] = val;
+      if (val === null) delete cur[last]; else cur[last] = val;
       saveLocal();
 
       const ae = document.activeElement;
-      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
-        renderTransBar();
-        renderTabs();
-        return;
-      }
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) { renderTransBar(); renderTabs(); return; }
       renderAll();
     }
 
@@ -1466,21 +1550,17 @@
       if (!lv || typeof lv.idx !== 'number' || !SCENES[lv.idx]) return;
       const b = document.getElementById('banner-live-jump');
       if (ui.follow && lv.idx !== ui.idx) {
-        ui.idx = lv.idx;
-        b.classList.add('hidden');
-        renderAll();
+        ui.idx = lv.idx; b.classList.add('hidden'); renderAll();
         toast(`📡 已跟隨至 ${SCENES[lv.idx].num}`, 'info');
       } else if (lv.idx !== ui.idx) {
-        document.getElementById('banner-live-text').textContent = `📡 控台現正位於 ${SCENES[lv.idx].num} — 按此跳轉`;
+        document.getElementById('banner-live-text').textContent = `📡 控台現正位於 ${SCENES[lv.idx].num} ${lv.by ? '（由 ' + lv.by + ' 推播）' : ''}`;
         b.classList.remove('hidden');
       } else {
         b.classList.add('hidden');
       }
     }
 
-    function closeEventSource() {
-      if (sse) { try { sse.close(); } catch (e) {} sse = null; }
-    }
+    function closeEventSource() { if (sse) { try { sse.close(); } catch (e) {} sse = null; } }
     function stopSync() {
       closeEventSource();
       if (pollT) { clearInterval(pollT); pollT = null; }
@@ -1489,136 +1569,77 @@
 
     function startPolling() {
       if (pollT || permDenied) return;
-      ui.syncStatus = 'poll';
-      renderSyncUI();
+      ui.syncStatus = 'poll'; renderSyncUI();
       pollT = setInterval(() => {
         if (permDenied) { stopSync(); return; }
-        fetch(rtdbUrl(''))
-          .then(r => {
-            if (r.status === 401 || r.status === 403) { handlePermDenied(); throw new Error('perm'); }
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-          })
-          .then(v => {
-            if (v === null) ui.emptyCloud = true;
-            else { ui.emptyCloud = false; mergeRemote(v); }
-            renderBanners();
-          })
-          .catch(err => {
-            if (err.message !== 'perm') { ui.syncStatus = 'err'; renderSyncUI(); }
-          });
+        fetch(rtdbUrl('')).then(r => {
+          if (r.status === 401 || r.status === 403) { handlePermDenied(); throw new Error('perm'); }
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(v => {
+          if (v === null) ui.emptyCloud = true; else { ui.emptyCloud = false; mergeRemote(v); }
+          renderBanners();
+        }).catch(err => { if (err.message !== 'perm') { ui.syncStatus = 'err'; renderSyncUI(); } });
       }, 4000);
     }
 
     function connectCloud(showToast) {
       const parsed = validateAndParseDbUrl(cfg.dbUrl);
-      if (!parsed.url) {
-        if (showToast) toast(parsed.warn || '請輸入有效的 Firebase URL', 'err');
-        return Promise.resolve(false);
-      }
-      cfg.dbUrl = parsed.url;
-      cfg.room = cleanRoom(cfg.room);
-      saveCfg();
-      stopSync();
-      permDenied = false;
-      sseErrCount = 0;
-      ui.syncStatus = 'connecting';
-      ui.syncErrMsg = '';
-      renderSyncUI();
-      renderBanners();
+      if (!parsed.url) { if (showToast) toast(parsed.warn || '請輸入有效的 Firebase URL', 'err'); return Promise.resolve(false); }
+      cfg.dbUrl = parsed.url; cfg.room = cleanRoom(cfg.room); saveCfg();
+      stopSync(); permDenied = false; sseErrCount = 0;
+      ui.syncStatus = 'connecting'; ui.syncErrMsg = '';
+      renderSyncUI(); renderBanners();
 
-      return fetch(rtdbUrl(''))
-        .then(r => {
-          if (r.status === 401 || r.status === 403) { handlePermDenied(); return null; }
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(init => {
-          if (permDenied) return false;
-          if (init === null) {
-            ui.emptyCloud = true;
-            if (showToast) toast('雲端房間為空，可上傳本機資料', 'info');
-          } else {
-            ui.emptyCloud = false;
-            mergeRemote(init);
-            if (showToast) toast(`🟢 已連線：${cfg.room}`);
-          }
-          ui.syncStatus = 'live';
-          sendPresence();
-          hbT = setInterval(() => { sendPresence(); renderSyncUI(); }, 8000);
+      return fetch(rtdbUrl('')).then(r => {
+        if (r.status === 401 || r.status === 403) { handlePermDenied(); return null; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(init => {
+        if (permDenied) return false;
+        if (init === null) { ui.emptyCloud = true; if (showToast) toast('雲端房間為空，可上傳本機資料', 'info'); }
+        else { ui.emptyCloud = false; mergeRemote(init); if (showToast) toast(`🟢 已連線：${cfg.room}`); }
+        ui.syncStatus = 'live';
+        sendPresence();
+        hbT = setInterval(() => { sendPresence(); renderSyncUI(); }, 8000);
 
-          try {
-            closeEventSource();
-            sse = new EventSource(rtdbUrl(''));
-            sse.onopen = () => {
-              sseErrCount = 0;
-              if (pollT) { clearInterval(pollT); pollT = null; }
-              ui.syncStatus = 'live';
-              renderSyncUI();
-            };
-            sse.addEventListener('put', e => {
-              try {
-                if (!e.data || e.data === 'null') return;
-                const msg = JSON.parse(e.data);
-                if (msg && typeof msg.path === 'string') applySsePath(msg.path, msg.data);
-              } catch (err) { logDiag('SSE put parse: ' + err.message); }
-            });
-            sse.addEventListener('patch', e => {
-              try {
-                if (!e.data || e.data === 'null') return;
-                const msg = JSON.parse(e.data);
-                if (msg && msg.data && typeof msg.data === 'object') {
-                  const prefix = msg.path === '/' ? '' : msg.path;
-                  Object.keys(msg.data).forEach(k => applySsePath(prefix + '/' + k, msg.data[k]));
-                }
-              } catch (err) { logDiag('SSE patch parse: ' + err.message); }
-            });
-            sse.onerror = () => {
-              sseErrCount++;
-              if (sseErrCount >= 2 && !permDenied) {
-                closeEventSource();
-                startPolling();
+        try {
+          closeEventSource();
+          sse = new EventSource(rtdbUrl(''));
+          sse.onopen = () => { sseErrCount = 0; if (pollT) { clearInterval(pollT); pollT = null; } ui.syncStatus = 'live'; renderSyncUI(); };
+          sse.addEventListener('put', e => {
+            try { if (!e.data || e.data === 'null') return; const msg = JSON.parse(e.data); if (msg && typeof msg.path === 'string') applySsePath(msg.path, msg.data); }
+            catch (err) { logDiag('SSE put: ' + err.message); }
+          });
+          sse.addEventListener('patch', e => {
+            try {
+              if (!e.data || e.data === 'null') return;
+              const msg = JSON.parse(e.data);
+              if (msg && msg.data && typeof msg.data === 'object') {
+                const prefix = msg.path === '/' ? '' : msg.path;
+                Object.keys(msg.data).forEach(k => applySsePath(prefix + '/' + k, msg.data[k]));
               }
-            };
-          } catch (e) {
-            logDiag('EventSource init: ' + e.message);
-            startPolling();
-          }
-          renderSyncUI();
-          renderBanners();
-          return true;
-        })
-        .catch(err => {
-          logDiag('connectCloud: ' + err.message);
-          if (!permDenied) {
-            ui.syncStatus = 'err';
-            ui.syncErrMsg = '連線失敗：' + err.message;
-            renderSyncUI();
-            renderBanners();
-            if (showToast) toast(ui.syncErrMsg, 'err');
-          }
-          return false;
-        });
+            } catch (err) { logDiag('SSE patch: ' + err.message); }
+          });
+          sse.onerror = () => { sseErrCount++; if (sseErrCount >= 2 && !permDenied) { closeEventSource(); startPolling(); } };
+        } catch (e) { logDiag('SSE init: ' + e.message); startPolling(); }
+
+        renderSyncUI(); renderBanners(); return true;
+      }).catch(err => {
+        logDiag('connectCloud: ' + err.message);
+        if (!permDenied) { ui.syncStatus = 'err'; ui.syncErrMsg = '連線失敗：' + err.message; renderSyncUI(); renderBanners(); if (showToast) toast(ui.syncErrMsg, 'err'); }
+        return false;
+      });
     }
 
     function uploadAllLocal() {
       if (!cfg.dbUrl || cfg.ro || permDenied) return;
-      const payload = { ...data, meta: { updatedAt: Date.now() } };
-      fetch(rtdbUrl(''), {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      }).then(r => {
-        if (r.status === 401 || r.status === 403) { handlePermDenied(); return; }
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        ui.emptyCloud = false;
-        renderBanners();
-        sendPresence();
-        toast('☁️ 已上傳本機資料至雲端');
-      }).catch(err => {
-        logDiag('uploadAllLocal: ' + err.message);
-        toast('上傳失敗：' + err.message, 'err');
-      });
+      fetch(rtdbUrl(''), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(r => {
+          if (r.status === 401 || r.status === 403) { handlePermDenied(); return; }
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          ui.emptyCloud = false; renderBanners(); sendPresence(); toast('☁️ 已上傳本機資料至雲端');
+        }).catch(err => { logDiag('uploadAllLocal: ' + err.message); toast('上傳失敗：' + err.message, 'err'); });
     }
 
     function buildInviteLink(ro) {
@@ -1653,8 +1674,38 @@
       return false;
     }
 
-    /* ===== 7. 畫面渲染 ===== */
+    /* ===== 7. Onboarding 名字視窗 ===== */
+    function renderOnboardingRoles() {
+      document.getElementById('ob-roles').innerHTML = ROLES.map(r =>
+        `<button type="button" class="role-pill ${ui.obRole === r ? 'active' : ''}" data-ob-role="${escapeHtml(r)}">${escapeHtml(r)}</button>`
+      ).join('');
+      const nm = document.getElementById('ob-name').value.trim();
+      const prev = nm ? (ui.obRole ? `${nm}｜${ui.obRole}` : nm) : `${GUEST_NAME}（尚未輸入名字）`;
+      document.getElementById('ob-preview').textContent = `在線顯示名稱：${prev}`;
+    }
+
+    function openOnboarding() {
+      document.getElementById('ob-name').value = profile.name || '';
+      ui.obRole = profile.role || '';
+      renderOnboardingRoles();
+      document.getElementById('modal-onboarding').classList.remove('hidden');
+      setTimeout(() => { document.getElementById('ob-name').focus(); }, 60);
+    }
+
+    function renderNameChip() {
+      const btn = document.getElementById('btn-name-chip');
+      if (profile.name && profile.name.trim()) {
+        btn.classList.remove('unset');
+        btn.textContent = `👤 ${profile.name.trim()}`;
+      } else {
+        btn.classList.add('unset');
+        btn.textContent = `👤 設定名字`;
+      }
+    }
+
+    /* ===== 8. 渲染函式 ===== */
     function renderSyncUI() {
+      renderNameChip();
       const pill = document.getElementById('btn-sync-pill');
       const online = getOnlineDevices();
       const cnt = Math.max(online.length, (ui.syncStatus === 'live' || ui.syncStatus === 'poll') ? 1 : 0);
@@ -1672,11 +1723,12 @@
       if (ui.syncStatus === 'offline') {
         plist.innerHTML = '⚪ 尚未連線（單機離線模式）';
       } else if (online.length === 0) {
-        plist.innerHTML = `<div>🟢 <strong>${escapeHtml(cfg.nick)}</strong> (${cfg.ro ? '唯讀' : '編輯'}) · ${SCENES[ui.idx].num} · 本機</div>`;
+        plist.innerHTML = `<div>🟢 <strong>${escapeHtml(getDisplayName())}</strong> (${cfg.ro ? '唯讀' : '可編輯'}) · ${SCENES[ui.idx].num} · 本機</div>`;
       } else {
-        plist.innerHTML = online.map(d =>
-          `<div>🟢 <strong>${escapeHtml(d.nick)}</strong> <span style="color:var(--dim);">(${escapeHtml(d.role)} · ${escapeHtml(d.sceneId)})</span>${d.id === CLIENT_ID ? ' <span style="color:var(--green);">· 本機</span>' : ''}</div>`
-        ).join('');
+        plist.innerHTML = online.map(d => {
+          const ago = Math.max(0, Math.round(((Date.now() + clockOffset) - d.updatedAt) / 1000));
+          return `<div>🟢 <strong>${escapeHtml(d.name)}</strong> <span style="color:var(--dim);">(${escapeHtml(d.role)} · ${escapeHtml(d.sceneId)} · ${ago}秒前)</span>${d.id === CLIENT_ID ? ' <span style="color:var(--green);">· 本機</span>' : ''}</div>`;
+        }).join('');
       }
     }
 
@@ -1690,13 +1742,10 @@
 
     function renderTabs() {
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
-      ['live', 'matrix', 'mics', 'checklist'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', ui.tab !== t);
-      });
+      ['live', 'matrix', 'mics', 'checklist'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', ui.tab !== t));
       const unset = MCS.filter(m => !data.mics[m.id]).length;
       const mb = document.getElementById('m-unset');
-      mb.textContent = String(unset);
-      mb.classList.toggle('hidden', unset === 0);
+      mb.textContent = String(unset); mb.classList.toggle('hidden', unset === 0);
       document.getElementById('d-unset').textContent = unset ? `(${unset})` : '';
       const done = CHECKLIST.filter(c => data.checklist[c.id]).length;
       document.getElementById('d-check').textContent = `${done}/${CHECKLIST.length}`;
@@ -1709,7 +1758,7 @@
         if (ui.warnOnly && !s.warn) return false;
         if (mcVal && !resolveActive(s).has(mcVal)) return false;
         if (q) {
-          const hay = [s.num, s.cat, s.title, s.warn || '', s.note || '', data.notes[s.id] || '', ...s.active.map(id => (mcInfo(id) || {}).name || '')].join(' ').toLowerCase();
+          const hay = [s.num, s.cat, s.title, s.warn || '', s.extraNote || '', data.notes[s.id] || '', ...s.active.map(id => (mcInfo(id) || {}).name || '')].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1718,6 +1767,8 @@
 
     function renderToolbarAndSidebar() {
       document.getElementById('btn-open-sheet').textContent = `≡ 場次 ${String(ui.idx + 1).padStart(2, '0')} / 36`;
+      document.getElementById('btn-sb-toggle').textContent = ui.sbCollapsed ? '◨ 展開清單' : '◧ 收合清單';
+      document.getElementById('live-layout').classList.toggle('sb-collapsed', ui.sbCollapsed);
       const fBtn = document.getElementById('btn-follow');
       fBtn.classList.toggle('active', ui.follow);
       fBtn.textContent = ui.follow ? '📡 跟隨中' : '📡 跟隨主控';
@@ -1725,88 +1776,178 @@
 
       document.getElementById('mc-filter-row').innerHTML =
         `<button class="pill ${!ui.mcFilter ? 'active' : ''}" data-mcf="" type="button">全部司儀</button>` +
-        MCS.map(m => `<button class="pill ${ui.mcFilter === m.id ? 'active' : ''}" data-mcf="${m.id}" type="button">${m.emoji}${escapeHtml(m.short)}</button>`).join('');
+        MCS.map(m => `<button class="pill ${ui.mcFilter === m.id ? 'active' : ''}" data-mcf="${m.id}" type="button">${m.emoji}${escapeHtml(m.name)}</button>`).join('');
 
       document.getElementById('cat-filter-row').innerHTML =
         `<button class="pill ${ui.warnOnly ? 'warn' : ''}" id="btn-warn-only" type="button">⚠ 僅警告</button>` +
         CATS.map(c => `<button class="pill ${ui.catFilter === c ? 'active' : ''}" data-catf="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`).join('');
 
       const rows = getFilteredScenes(ui.search, ui.catFilter, ui.mcFilter);
-      document.getElementById('desk-sidebar').innerHTML = rows.length ? rows.map(({ s, idx }) => `
+      document.getElementById('desk-sidebar').innerHTML = rows.length ? rows.map(({ s, idx }) => {
+        const onCnt = resolveActive(s).size;
+        return `
         <button class="scene-row-btn ${idx === ui.idx ? 'active' : ''}" data-jump="${idx}" type="button">
-          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:4px;">
             <span class="mono" style="font-weight:900;color:var(--green);font-size:12px;">${s.num} <span style="color:var(--cyan);font-weight:700;">${escapeHtml(s.cat)}</span></span>
-            ${s.warn ? '<span style="color:var(--amber);font-size:11px;">⚠</span>' : ''}
+            <span style="display:inline-flex;align-items:center;gap:4px;">
+              ${s.warn ? '<span style="color:var(--amber);font-size:11px;">⚠</span>' : ''}
+              <span class="on-count-chip">${onCnt} ON</span>
+            </span>
           </div>
           <div style="font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;">${escapeHtml(s.title)}</div>
-        </button>
-      `).join('') : '<div class="card" style="text-align:center;color:var(--mute);font-size:12.5px;">無符合場次</div>';
+        </button>`;
+      }).join('') : '<div class="card" style="text-align:center;color:var(--mute);font-size:12.5px;">無符合場次</div>';
     }
 
-    function renderCueCard() {
+    function renderCuePanel() {
       const sc = SCENES[ui.idx];
-      const actSet = resolveActive(sc);
-      const actList = Array.from(actSet);
-      const muteList = MCS.filter(m => !actSet.has(m.id));
-      const userNote = data.notes[sc.id] || '';
-      const combinedNote = userNote || sc.note || '';
+      const prevSc = ui.idx > 0 ? SCENES[ui.idx - 1] : null;
+      const curSet = resolveActive(sc);
+      const prevSet = prevSc ? resolveActive(prevSc) : new Set();
 
-      const activeHtml = actList.length ? actList.map(id => {
+      // 10 位司儀 + 若有未綁定的 sym_x / sym_mouse
+      const allChannelIds = MCS.map(m => m.id);
+      const sortedStripIds = sortIds(allChannelIds);
+
+      const onIds = sortIds(Array.from(curSet));
+      const muteIds = sortIds(MCS.map(m => m.id).filter(id => !curSet.has(id)));
+      // MUTE 區將「上一場剛開、這場必須關 MUTE」的通道置頂
+      const justMutedIds = muteIds.filter(id => prevSet.has(id));
+      const stayMutedIds = muteIds.filter(id => !prevSet.has(id));
+      const orderedMuteIds = [...justMutedIds, ...stayMutedIds];
+
+      const newOpenCount = onIds.filter(id => !prevSet.has(id)).length;
+      const mustCloseCount = justMutedIds.length;
+
+      const fChecks = ui.faderChecks[sc.id] || {};
+      const userNote = data.notes[sc.id] || '';
+
+      // 實體調音台通道燈排
+      const stripsHtml = sortedStripIds.map(id => {
+        const m = mcInfo(id);
+        const ch = getCh(id);
+        const isOn = curSet.has(id);
+        const wasOn = prevSet.has(id);
+        let trCls = '', trHtml = '<span class="strip-tr">&nbsp;</span>';
+        if (isOn && !wasOn) { trCls = 'tr-up'; trHtml = '<span class="strip-tr up">▲ 新開</span>'; }
+        else if (!isOn && wasOn) { trCls = 'tr-down'; trHtml = '<span class="strip-tr down">▼ 快關</span>'; }
+        else if (isOn && wasOn) { trHtml = '<span class="strip-tr hold">— 維持</span>'; }
+
+        return `
+          <button type="button" class="ch-strip ${isOn ? 'is-on' : 'is-mute'} ${trCls}" data-strip-filter="${id}" title="點擊篩選 ${escapeHtml(m.name)} 開咪的所有場次">
+            <div class="strip-ch">${ch ? escapeHtml(ch) : '--'}</div>
+            <div class="strip-name">${m.emoji}${escapeHtml(m.name)}</div>
+            <div class="strip-lamp ${isOn ? 'lamp-on' : 'lamp-mute'}">${isOn ? 'ON' : 'MUTE'}</div>
+            ${trHtml}
+          </button>`;
+      }).join('');
+
+      // 左/上：ON AIR 卡片
+      const onCardsHtml = onIds.length ? onIds.map(id => {
         const m = mcInfo(id);
         const ch = getCh(id);
         const isSym = id === 'sym_x' || id === 'sym_mouse';
+        const isNew = !prevSet.has(id);
+        const checked = !!fChecks[id];
         return `
-          <button type="button" class="mc-pill ${isSym ? 'sym' : ''}" data-qch="${id}" ${cfg.ro ? 'disabled' : ''}>
-            <span class="mc-name"><span>${m.emoji}</span><span>${escapeHtml(m.short)}</span></span>
-            <span class="ch-badge ${ch ? '' : 'empty'}">${ch ? escapeHtml(ch) : '未填'}</span>
-          </button>`;
-      }).join('') : '<div style="font-size:13px;color:var(--amber);font-weight:800;">⚠ 本場未標記明確司儀，請確認劇本分工</div>';
-
-      let teacherHtml = '';
-      if (sc.teacherMic) {
-        const isReady = !!data.teacherPrep[sc.id];
-        teacherHtml = `
-          <div class="teacher-cue-bar">
-            <span>🎙️ 需給老師咪：${escapeHtml(sc.teacherMic)}</span>
-            <label class="teacher-check">
-              <input type="checkbox" data-tprep="${sc.id}" ${isReady ? 'checked' : ''} ${cfg.ro ? 'disabled' : ''} />
-              <span>已準備</span>
-            </label>
+          <div class="big-mic-card on ${checked ? 'checked-fader' : ''}">
+            <div class="bmc-left">
+              <button type="button" class="ch-big ${ch ? 'on' : 'empty'}" data-qch="${id}" ${cfg.ro ? 'disabled' : ''}>${ch ? escapeHtml(ch) : '未填'}</button>
+              <div class="bmc-info">
+                <div class="bmc-name"><span>${m.emoji}</span><span>${escapeHtml(m.name)}</span>${isSym ? '<span class="tag-tr tag-sym">? 待確認代號</span>' : ''}</div>
+                <div class="bmc-tags">
+                  ${isNew ? '<span class="tag-tr tag-up">▲ 新開</span>' : '<span class="tag-tr tag-hold">— 維持</span>'}
+                  ${(sc.tags || []).map(t => `<span class="tag-tr tag-hold">${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="bmc-right">
+              ${isNew ? `<button type="button" class="fader-check-btn ${checked ? 'done' : ''}" data-fcheck="${id}">${checked ? '✓ 已推開' : '核對推開'}</button>` : ''}
+            </div>
           </div>`;
-      }
+      }).join('') : '<div style="font-size:13px;color:var(--amber);font-weight:800;padding:10px;">⚠ 本場劇本未標記講者，請參考待確認清單確認上半場分工。</div>';
 
-      document.getElementById('cue-card').innerHTML = `
-        <div>
+      // 右/下：必須關閉 / 被 MUTE 卡片
+      const muteCardsHtml = orderedMuteIds.length ? orderedMuteIds.map(id => {
+        const m = mcInfo(id);
+        const ch = getCh(id);
+        const justMuted = prevSet.has(id);
+        const checked = !!fChecks[id];
+        return `
+          <div class="big-mic-card mute ${justMuted ? 'just-muted' : ''} ${checked ? 'checked-fader' : ''}">
+            <div class="bmc-left">
+              <button type="button" class="ch-big ${ch ? 'mute' : 'empty'}" data-qch="${id}" ${cfg.ro ? 'disabled' : ''}>${ch ? escapeHtml(ch) : '未填'}</button>
+              <div class="bmc-info">
+                <div class="bmc-name">
+                  <span class="tag-mute">MUTE</span>
+                  <span>${m.emoji}</span>
+                  <span>${escapeHtml(m.name)}</span>
+                </div>
+                <div class="bmc-tags">
+                  ${justMuted ? '<span class="tag-tr tag-down">▼ 上場剛開，記得關 MUTE！</span>' : '<span class="tag-tr tag-hold">保持靜音</span>'}
+                </div>
+              </div>
+            </div>
+            <div class="bmc-right">
+              ${justMuted ? `<button type="button" class="fader-check-btn ${checked ? 'done' : ''}" data-fcheck="${id}">${checked ? '✓ 已關' : '核對已關'}</button>` : ''}
+            </div>
+          </div>`;
+      }).join('') : '<div style="font-size:13px;color:#86efac;font-weight:800;padding:10px;">✅ 本場 10 位司儀全體 ON AIR，無需 MUTE 任何司儀咪。</div>';
+
+      document.getElementById('cue-panel').innerHTML = `
+        <div class="cue-header-card">
           <div class="cue-meta">
             <span class="scene-num">${sc.num}</span>
             <span class="cat-tag">${escapeHtml(sc.cat)}</span>
-            ${sc.unison ? '<span class="all-tag">All 齊聲</span>' : ''}
+            ${(sc.tags || []).map(t => `<span class="all-tag">${escapeHtml(t)}</span>`).join('')}
             ${sc.warn ? `<span class="warn-tag">⚠ ${escapeHtml(sc.warn)}</span>` : ''}
           </div>
           <h1 class="cue-title">${escapeHtml(sc.title)}</h1>
-        </div>
-
-        <div>
-          <div class="sec-title">
-            <span style="color:#86efac;">🟢 開咪發言（${actList.length}）</span>
-            <span style="font-size:11px;color:var(--mute);">${cfg.ro ? '唯讀檢視' : '點擊快速改 CH#'}</span>
+          <div class="stat-summary-pill tabular">
+            <span style="color:#86efac;">🟢 ${onIds.length} 支 ON</span>
+            <span style="color:var(--mute);">｜</span>
+            <span style="color:#fca5a5;">🔇 ${orderedMuteIds.length} 支 MUTE</span>
+            <span style="color:var(--mute);">｜</span>
+            <span style="color:#7dd3fc;">▲ 新開 ${newOpenCount}</span>
+            <span style="color:var(--mute);">｜</span>
+            <span style="color:#fcd34d;">▼ 需關 ${mustCloseCount}</span>
           </div>
-          <div class="active-mc-grid">${activeHtml}</div>
         </div>
 
-        ${teacherHtml}
-
-        <div class="mute-line" title="${escapeHtml(muteList.map(m => m.short).join('、'))}">
-          靜音（${muteList.length}）：${muteList.length ? escapeHtml(muteList.map(m => m.short).join('、')) : '無'}
+        <div class="mixer-overview">
+          <div class="mixer-overview-head">
+            <div class="mixer-overview-title">🎛 實體調音台通道燈排（10 軌）</div>
+            <button type="button" id="btn-sort-ch" class="btn btn-sm ${ui.sortByCh ? 'btn-cyan' : ''}">
+              ${ui.sortByCh ? '✓ 按 CH 序號排' : '按司儀順序排'}
+            </button>
+          </div>
+          <div class="strip-grid">${stripsHtml}</div>
         </div>
 
-        <div>
+        <div class="on-mute-grid">
+          <section class="zone-card zone-on">
+            <div class="zone-head">
+              <span>🟢 需要打開的麥克風 ON AIR（共 ${onIds.length} 支）</span>
+            </div>
+            <div class="mic-list">${onCardsHtml}</div>
+          </section>
+
+          <section class="zone-card zone-mute">
+            <div class="zone-head">
+              <span>🔇 必須關閉 / 被 MUTE 的麥克風（共 ${orderedMuteIds.length} 支）</span>
+            </div>
+            <div class="mic-list">${muteCardsHtml}</div>
+          </section>
+        </div>
+
+        <div class="note-box">
           <button type="button" class="note-toggle" id="btn-toggle-note">
-            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📝 備註：${combinedNote ? escapeHtml(combinedNote) : '無（點擊新增）'}</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;"><span data-badge="notes/${sc.id}"></span><span>${ui.noteOpen ? '▲' : '▼'}</span></span>
+            <span>${ui.noteOpen ? '▾ 收合' : '▸ 查看'}本場額外場務/劇本備註</span>
+            <span data-badge="notes/${sc.id}"></span>
           </button>
-          <div class="${ui.noteOpen ? '' : 'hidden'}" style="margin-top:6px;">
-            <textarea id="scene-note-ta" class="textarea" rows="2" placeholder="輸入本場現場備註（防抖自動同步）..." data-sync-path="notes/${sc.id}" ${cfg.ro ? 'disabled' : ''}>${escapeHtml(userNote || sc.note || '')}</textarea>
+          <div class="${ui.noteOpen ? '' : 'hidden'}" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+            ${sc.extraNote ? `<div style="font-size:12px;color:var(--dim);background:var(--bg);border:1px solid var(--border);padding:7px 10px;border-radius:8px;">劇本提示：${escapeHtml(sc.extraNote)}</div>` : ''}
+            <textarea id="scene-note-ta" class="textarea" rows="2" placeholder="輸入你的控台備註（防抖自動同步）..." data-sync-path="notes/${sc.id}" ${cfg.ro ? 'disabled' : ''}>${escapeHtml(userNote)}</textarea>
           </div>
         </div>
       `;
@@ -1818,12 +1959,12 @@
       const curS = resolveActive(cur);
       const prevS = prev ? resolveActive(prev) : new Set();
       const up = [], dn = [], hd = [];
-      curS.forEach(id => (prevS.has(id) ? hd : up).push(fmtChip(id)));
-      prevS.forEach(id => { if (!curS.has(id)) dn.push(fmtChip(id)); });
+      sortIds(Array.from(curS)).forEach(id => (prevS.has(id) ? hd : up).push(fmtChip(id)));
+      sortIds(Array.from(prevS)).forEach(id => { if (!curS.has(id)) dn.push(fmtChip(id)); });
 
       document.getElementById('trans-diff').innerHTML = `
-        <span class="diff-chip diff-up">🔺 新開 ${up.length ? escapeHtml(up.join(' ')) : '無'}</span>
-        <span class="diff-chip diff-dn">🔻 可關 ${dn.length ? escapeHtml(dn.join(' ')) : '無'}</span>
+        <span class="diff-chip diff-up">▲ 新開 ${up.length ? escapeHtml(up.join(' ')) : '無'}</span>
+        <span class="diff-chip diff-dn">▼ 需關 ${dn.length ? escapeHtml(dn.join(' ')) : '無'}</span>
         <span class="diff-chip diff-hd">— 維持 ${hd.length ? hd.length + '人' : '無'}</span>
       `;
       document.getElementById('btn-prev').disabled = ui.idx <= 0;
@@ -1833,7 +1974,7 @@
     function renderSheet() {
       document.getElementById('sheet-mc-pills').innerHTML =
         `<button class="pill ${!ui.sheetMc ? 'active' : ''}" data-smc="" type="button">全部司儀</button>` +
-        MCS.map(m => `<button class="pill ${ui.sheetMc === m.id ? 'active' : ''}" data-smc="${m.id}" type="button">${m.emoji}${escapeHtml(m.short)}</button>`).join('');
+        MCS.map(m => `<button class="pill ${ui.sheetMc === m.id ? 'active' : ''}" data-smc="${m.id}" type="button">${m.emoji}${escapeHtml(m.name)}</button>`).join('');
       document.getElementById('sheet-cat-pills').innerHTML = CATS.map(c =>
         `<button class="pill ${ui.sheetCat === c ? 'active' : ''}" data-scat="${escapeHtml(c)}" type="button">${escapeHtml(c)}</button>`
       ).join('');
@@ -1842,7 +1983,7 @@
         <button class="scene-row-btn ${idx === ui.idx ? 'active' : ''}" data-sjump="${idx}" type="button">
           <div style="display:flex;justify-content:space-between;width:100%;">
             <span class="mono" style="font-weight:900;color:var(--green);">${s.num} <span style="color:var(--cyan);font-size:11px;">${escapeHtml(s.cat)}</span></span>
-            ${s.warn ? '<span style="color:var(--amber);font-size:11px;">⚠</span>' : ''}
+            <span class="on-count-chip">${resolveActive(s).size} ON</span>
           </div>
           <div style="font-size:13px;font-weight:700;text-align:left;">${escapeHtml(s.title)}</div>
         </button>
@@ -1851,9 +1992,9 @@
 
     function renderMatrix() {
       const cols = [...MCS, SYMS.sym_x, SYMS.sym_mouse];
-      const th = `<thead><tr><th class="scol">場次</th>${cols.map(c => {
+      const th = `<thead><tr><th class="scol">場次（10 司儀 + 2 待確認）</th>${cols.map(c => {
         const ch = getCh(c.id);
-        return `<th><div>${c.emoji}</div><div>${escapeHtml(c.short)}</div><div class="mono" style="font-size:10px;color:${ch ? 'var(--amber)' : 'var(--mute)'};">${ch ? escapeHtml(ch) : '—'}</div></th>`;
+        return `<th><div>${c.emoji}</div><div>${escapeHtml(c.name)}</div><div class="mono" style="font-size:10px;color:${ch ? 'var(--amber)' : 'var(--mute)'};">${ch ? escapeHtml(ch) : '--'}</div></th>`;
       }).join('')}</tr></thead>`;
       const tb = `<tbody>${SCENES.map((s, idx) => `
         <tr>
@@ -1861,7 +2002,7 @@
             <strong class="mono" style="color:var(--green);">${s.num}</strong> ${s.warn ? '⚠ ' : ''}${escapeHtml(s.title)}
           </td>
           ${cols.map(c => {
-            if (!s.active.includes(c.id)) return '<td class="c-off">—</td>';
+            if (!s.active.includes(c.id)) return '<td class="c-mute">—</td>';
             const isSym = c.id === 'sym_x' || c.id === 'sym_mouse';
             return `<td class="${isSym ? 'c-sym' : 'c-on'}" data-mjump="${idx}">${isSym ? '?' : '●'}</td>`;
           }).join('')}
@@ -1874,37 +2015,26 @@
     function renderMics() {
       const dis = cfg.ro ? 'disabled' : '';
       document.getElementById('select-debounce-mics').value = String(getDebounceMs());
-
       const opts = v => '<option value="">獨立麥克風</option>' +
         MCS.map(m => `<option value="${m.id}" ${v === m.id ? 'selected' : ''}>${m.emoji} ${escapeHtml(m.name)}</option>`).join('');
       const sx = document.getElementById('sym-x-target');
       const sm = document.getElementById('sym-m-target');
-      sx.innerHTML = opts(data.sym.sym_x.target); sx.disabled = cfg.ro;
-      sm.innerHTML = opts(data.sym.sym_mouse.target); sm.disabled = cfg.ro;
-      document.getElementById('sym-x-ch').value = data.sym.sym_x.ch || '';
-      document.getElementById('sym-x-ch').disabled = cfg.ro || !!data.sym.sym_x.target;
-      document.getElementById('sym-m-ch').value = data.sym.sym_mouse.ch || '';
-      document.getElementById('sym-m-ch').disabled = cfg.ro || !!data.sym.sym_mouse.target;
+      sx.innerHTML = opts(data.bindings.sym_x.target); sx.disabled = cfg.ro;
+      sm.innerHTML = opts(data.bindings.sym_mouse.target); sm.disabled = cfg.ro;
+      document.getElementById('sym-x-ch').value = data.bindings.sym_x.ch || '';
+      document.getElementById('sym-x-ch').disabled = cfg.ro || !!data.bindings.sym_x.target;
+      document.getElementById('sym-m-ch').value = data.bindings.sym_mouse.ch || '';
+      document.getElementById('sym-m-ch').disabled = cfg.ro || !!data.bindings.sym_mouse.target;
 
       document.getElementById('mc-setup-grid').innerHTML = MCS.map(m => `
         <div class="mc-edit-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-            <div style="font-size:13px;font-weight:800;">${m.emoji} ${escapeHtml(m.short)} <span style="font-size:10px;color:var(--mute);">${m.half === 1 ? '上' : '下'}</span></div>
+            <div style="font-size:13px;font-weight:800;">${m.emoji} ${escapeHtml(m.name)} <span style="font-size:10px;color:var(--mute);">${m.half === 1 ? '上' : '下'}</span></div>
             <span data-badge="mics/${m.id}"></span>
           </div>
           <input class="input mono" type="text" data-mch="${m.id}" data-sync-path="mics/${m.id}" value="${escapeHtml(data.mics[m.id] || '')}" placeholder="CH01" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" ${dis} />
         </div>
       `).join('');
-
-      const extras = Object.values(data.extraMics || {});
-      document.getElementById('extra-mics-list').innerHTML = extras.length ? extras.map(ex => `
-        <div style="display:flex;gap:6px;align-items:center;">
-          <input class="input" style="flex:1;" type="text" data-ex-id="${escapeHtml(ex.id)}" data-ex-f="name" data-sync-path="extraMics/${escapeHtml(ex.id)}/name" value="${escapeHtml(ex.name)}" placeholder="對象名稱" ${dis} />
-          <input class="input mono" style="width:90px;" type="text" data-ex-id="${escapeHtml(ex.id)}" data-ex-f="ch" data-sync-path="extraMics/${escapeHtml(ex.id)}/ch" value="${escapeHtml(ex.ch)}" placeholder="CH" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" ${dis} />
-          <span data-badge="extraMics/${escapeHtml(ex.id)}/ch"></span>
-          <button class="btn btn-red btn-sm" type="button" data-del-ex="${escapeHtml(ex.id)}" ${dis}>刪</button>
-        </div>
-      `).join('') : '<div style="font-size:12px;color:var(--mute);">尚未新增臨時額外咪</div>';
 
       document.getElementById('stats-bars').innerHTML = MCS.map(m => {
         const cnt = SCENES.filter(s => resolveActive(s).has(m.id)).length;
@@ -1919,9 +2049,7 @@
           </div>`;
       }).join('');
 
-      ['btn-batch-ch', 'btn-clear-ch', 'btn-add-extra', 'btn-reset'].forEach(id => {
-        document.getElementById(id).disabled = cfg.ro;
-      });
+      ['btn-batch-ch', 'btn-clear-ch', 'btn-reset'].forEach(id => { document.getElementById(id).disabled = cfg.ro; });
       renderPendingBar();
     }
 
@@ -1942,7 +2070,7 @@
       renderBanners();
       renderTabs();
       renderToolbarAndSidebar();
-      renderCueCard();
+      renderCuePanel();
       renderTransBar();
       renderSheet();
       renderMatrix();
@@ -1950,17 +2078,50 @@
       renderChecklist();
     }
 
-    /* ===== 8. 事件綁定 ===== */
+    /* ===== 9. 事件綁定 ===== */
     function bindEvents() {
       document.querySelectorAll('[data-tab]').forEach(b => {
         b.addEventListener('click', () => { ui.tab = b.dataset.tab; renderTabs(); });
       });
 
-      // 抽屜與篩選
-      document.getElementById('btn-open-sheet').addEventListener('click', () => {
-        renderSheet();
-        document.getElementById('sheet-scenes').classList.remove('hidden');
+      // Onboarding 名字視窗
+      document.getElementById('btn-name-chip').addEventListener('click', openOnboarding);
+      document.getElementById('ob-name').addEventListener('input', renderOnboardingRoles);
+      document.getElementById('ob-name').addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-ob-save').click(); }
       });
+      document.getElementById('ob-roles').addEventListener('click', e => {
+        const b = e.target.closest('[data-ob-role]');
+        if (!b) return;
+        ui.obRole = ui.obRole === b.dataset.obRole ? '' : b.dataset.obRole;
+        renderOnboardingRoles();
+      });
+      document.getElementById('btn-ob-save').addEventListener('click', () => {
+        const nm = document.getElementById('ob-name').value.trim();
+        profile = { completed: true, skipped: !nm, name: nm, role: ui.obRole || '' };
+        saveProfile();
+        document.getElementById('modal-onboarding').classList.add('hidden');
+        renderNameChip();
+        sendPresence();
+        toast(`歡迎，${getDisplayName()}`);
+      });
+      document.getElementById('btn-ob-skip').addEventListener('click', () => {
+        profile = { completed: true, skipped: true, name: '', role: '' };
+        saveProfile();
+        document.getElementById('modal-onboarding').classList.add('hidden');
+        renderNameChip();
+        sendPresence();
+      });
+
+      // 推播 / 跟隨說明
+      document.getElementById('btn-push-help').addEventListener('click', () => document.getElementById('modal-push-help').classList.remove('hidden'));
+      document.getElementById('btn-close-push-help').addEventListener('click', () => document.getElementById('modal-push-help').classList.add('hidden'));
+      document.getElementById('btn-ok-push-help').addEventListener('click', () => document.getElementById('modal-push-help').classList.add('hidden'));
+      document.getElementById('modal-push-help').addEventListener('click', e => { if (e.target.id === 'modal-push-help') e.target.classList.add('hidden'); });
+
+      // 抽屜、收合側欄與篩選
+      document.getElementById('btn-sb-toggle').addEventListener('click', () => { ui.sbCollapsed = !ui.sbCollapsed; renderToolbarAndSidebar(); });
+      document.getElementById('btn-open-sheet').addEventListener('click', () => { renderSheet(); document.getElementById('sheet-scenes').classList.remove('hidden'); });
       document.getElementById('btn-close-sheet').addEventListener('click', () => document.getElementById('sheet-scenes').classList.add('hidden'));
       document.getElementById('sheet-scenes').addEventListener('click', e => { if (e.target.id === 'sheet-scenes') e.target.classList.add('hidden'); });
       document.getElementById('sheet-search').addEventListener('input', e => { ui.sheetSearch = e.target.value; renderSheet(); });
@@ -1969,23 +2130,18 @@
 
       // 跟隨 / 推播
       document.getElementById('btn-follow').addEventListener('click', () => {
-        ui.follow = !ui.follow;
-        renderToolbarAndSidebar();
+        ui.follow = !ui.follow; renderToolbarAndSidebar();
         if (ui.follow && data.live) onRemoteLive(data.live);
       });
       document.getElementById('btn-push').addEventListener('click', () => {
         if (cfg.ro) { toast('唯讀模式無法推播', 'err'); return; }
-        const lv = { idx: ui.idx, by: cfg.nick || '控台', ts: Date.now() };
-        data.live = lv; saveLocal();
-        cloudPutImmediate('live', lv);
-        sendPresence();
-        toast(`📤 已推播 ${SCENES[ui.idx].num}`);
+        const lv = { idx: ui.idx, by: getDisplayName(), ts: Date.now() };
+        data.live = lv; saveLocal(); cloudPutImmediate('live', lv); sendPresence();
+        toast(`📤 已推播 ${SCENES[ui.idx].num} 給全場`);
       });
       document.getElementById('btn-jump-live').addEventListener('click', () => {
         if (data.live && typeof data.live.idx === 'number') {
-          ui.idx = data.live.idx;
-          document.getElementById('banner-live-jump').classList.add('hidden');
-          renderAll();
+          ui.idx = data.live.idx; document.getElementById('banner-live-jump').classList.add('hidden'); renderAll();
         }
       });
 
@@ -1994,7 +2150,7 @@
         const n = Math.max(0, Math.min(SCENES.length - 1, ui.idx + d));
         if (n === ui.idx) return;
         ui.idx = n; ui.noteOpen = false;
-        renderToolbarAndSidebar(); renderCueCard(); renderTransBar();
+        renderToolbarAndSidebar(); renderCuePanel(); renderTransBar();
       };
       document.getElementById('btn-prev').addEventListener('click', () => stepScene(-1));
       document.getElementById('btn-next').addEventListener('click', () => stepScene(1));
@@ -2008,15 +2164,14 @@
       // Sync Modal
       const ms = document.getElementById('modal-sync');
       const openSyncModal = () => {
+        document.getElementById('cfg-nick').value = profile.name || '';
         document.getElementById('cfg-url').value = cfg.dbUrl || '';
         document.getElementById('cfg-room').value = cfg.room || 'verdant-2026';
-        document.getElementById('cfg-nick').value = cfg.nick || '控台';
         document.getElementById('cfg-auth').value = cfg.auth || '';
         document.getElementById('cfg-mode').value = cfg.ro ? 'ro' : 'edit';
         document.getElementById('cfg-debounce').value = String(getDebounceMs());
         document.getElementById('cfg-url-warn').classList.add('hidden');
-        renderSyncUI();
-        ms.classList.remove('hidden');
+        renderSyncUI(); ms.classList.remove('hidden');
       };
       document.getElementById('btn-sync-pill').addEventListener('click', openSyncModal);
       document.getElementById('btn-err-open').addEventListener('click', openSyncModal);
@@ -2026,63 +2181,34 @@
       const readCfgFromModal = () => {
         const parsed = validateAndParseDbUrl(document.getElementById('cfg-url').value);
         const warnEl = document.getElementById('cfg-url-warn');
-        if (parsed.warn) {
-          warnEl.textContent = parsed.warn;
-          warnEl.classList.remove('hidden');
-          return false;
-        }
+        if (parsed.warn) { warnEl.textContent = parsed.warn; warnEl.classList.remove('hidden'); return false; }
         warnEl.classList.add('hidden');
+        const newNm = document.getElementById('cfg-nick').value.trim();
+        if (newNm !== profile.name) { profile.name = newNm; profile.completed = true; profile.skipped = !newNm; saveProfile(); }
         cfg.dbUrl = parsed.url;
         cfg.room = cleanRoom(document.getElementById('cfg-room').value);
-        cfg.nick = document.getElementById('cfg-nick').value.trim() || '控台';
         cfg.auth = document.getElementById('cfg-auth').value.trim();
         cfg.ro = document.getElementById('cfg-mode').value === 'ro';
         cfg.debounceMs = Number(document.getElementById('cfg-debounce').value);
-        saveCfg();
-        renderAll();
-        return true;
+        saveCfg(); renderAll(); return true;
       };
 
-      document.getElementById('btn-sync-save').addEventListener('click', () => {
-        if (!readCfgFromModal()) return;
-        connectCloud(true).then(ok => { if (ok) ms.classList.add('hidden'); });
-      });
-      document.getElementById('btn-sync-up').addEventListener('click', () => {
-        if (!readCfgFromModal()) return;
-        uploadAllLocal();
-      });
+      document.getElementById('btn-sync-save').addEventListener('click', () => { if (readCfgFromModal()) connectCloud(true).then(ok => { if (ok) ms.classList.add('hidden'); }); });
+      document.getElementById('btn-sync-up').addEventListener('click', () => { if (readCfgFromModal()) uploadAllLocal(); });
       document.getElementById('btn-sync-pull').addEventListener('click', () => {
         if (!readCfgFromModal() || !cfg.dbUrl) return;
-        fetch(rtdbUrl('')).then(r => {
-          if (r.status === 401 || r.status === 403) { handlePermDenied(); return null; }
-          return r.ok ? r.json() : null;
-        }).then(v => {
-          if (v) { mergeRemote(v); toast('已重新拉取最新資料'); }
-        }).catch(err => toast('拉取失敗：' + err.message, 'err'));
+        fetch(rtdbUrl('')).then(r => (r.status === 401 || r.status === 403 ? (handlePermDenied(), null) : (r.ok ? r.json() : null)))
+          .then(v => { if (v) { mergeRemote(v); toast('已重新拉取最新資料'); } })
+          .catch(err => toast('拉取失敗：' + err.message, 'err'));
       });
       document.getElementById('btn-sync-off').addEventListener('click', () => {
-        openConfirm('中斷雲端連線', '確定要中斷目前的雲端即時同步並切回單機離線模式嗎？本機資料會保留。', () => {
-          deleteOwnPresence();
-          stopSync();
-          permDenied = false;
-          ui.syncStatus = 'offline';
-          ui.syncErrMsg = '';
-          renderSyncUI();
-          renderBanners();
-          ms.classList.add('hidden');
-          toast('已切回單機離線模式', 'info');
+        openConfirm('中斷雲端連線', '確定要中斷雲端即時同步並切回單機離線模式嗎？本機資料會保留。', () => {
+          deleteOwnPresence(); stopSync(); permDenied = false; ui.syncStatus = 'offline'; ui.syncErrMsg = '';
+          renderSyncUI(); renderBanners(); ms.classList.add('hidden'); toast('已切回單機離線模式', 'info');
         });
       });
-      document.getElementById('btn-copy-edit').addEventListener('click', () => {
-        if (!readCfgFromModal()) return;
-        const link = buildInviteLink(false);
-        if (link) copyTextSafe(link, '🔗 已複製可編輯邀請連結');
-      });
-      document.getElementById('btn-copy-ro').addEventListener('click', () => {
-        if (!readCfgFromModal()) return;
-        const link = buildInviteLink(true);
-        if (link) copyTextSafe(link, '🔒 已複製唯讀邀請連結');
-      });
+      document.getElementById('btn-copy-edit').addEventListener('click', () => { if (readCfgFromModal()) { const l = buildInviteLink(false); if (l) copyTextSafe(l, '🔗 已複製可編輯邀請連結'); } });
+      document.getElementById('btn-copy-ro').addEventListener('click', () => { if (readCfgFromModal()) { const l = buildInviteLink(true); if (l) copyTextSafe(l, '🔒 已複製唯讀邀請連結'); } });
       document.getElementById('btn-empty-upload').addEventListener('click', uploadAllLocal);
       document.getElementById('btn-empty-close').addEventListener('click', () => { ui.emptyCloud = false; renderBanners(); });
 
@@ -2092,23 +2218,13 @@
         document.getElementById('diag-body').classList.toggle('hidden', !ui.diagOpen);
         document.getElementById('diag-arrow').textContent = ui.diagOpen ? '▲ 收合' : '▼ 展開';
       });
-      document.getElementById('btn-diag-clear').addEventListener('click', () => {
-        diagLogs.length = 0;
-        document.getElementById('diag-count').textContent = '0';
-        document.getElementById('diag-log').textContent = '暫無錯誤紀錄。';
-      });
-      document.getElementById('btn-diag-copy').addEventListener('click', () => {
-        copyTextSafe(diagLogs.length ? diagLogs.join('\n') : '暫無錯誤紀錄。', '已複製診斷日誌');
-      });
+      document.getElementById('btn-diag-clear').addEventListener('click', () => { diagLogs.length = 0; document.getElementById('diag-count').textContent = '0'; document.getElementById('diag-log').textContent = '暫無錯誤紀錄。'; });
+      document.getElementById('btn-diag-copy').addEventListener('click', () => copyTextSafe(diagLogs.length ? diagLogs.join('\n') : '暫無錯誤紀錄。', '已複製診斷日誌'));
 
-      // Confirm Modal
+      // Confirm / Copy Modals
       document.getElementById('btn-cfm-cancel-x').addEventListener('click', closeConfirm);
       document.getElementById('btn-cfm-cancel').addEventListener('click', closeConfirm);
-      document.getElementById('btn-cfm-ok').addEventListener('click', () => {
-        const fn = confirmCallback;
-        closeConfirm();
-        if (typeof fn === 'function') fn();
-      });
+      document.getElementById('btn-cfm-ok').addEventListener('click', () => { const fn = confirmCallback; closeConfirm(); if (typeof fn === 'function') fn(); });
       document.getElementById('modal-confirm').addEventListener('click', e => { if (e.target.id === 'modal-confirm') closeConfirm(); });
       document.getElementById('btn-cpy-close').addEventListener('click', () => document.getElementById('modal-copy').classList.add('hidden'));
 
@@ -2118,56 +2234,35 @@
       document.getElementById('btn-close-qch').addEventListener('click', closeMq);
       mq.addEventListener('click', e => { if (e.target === mq) closeMq(); });
       const saveQch = val => {
-        const id = ui.qchId;
-        if (!id || cfg.ro) return;
-        const path = (id === 'sym_x' || id === 'sym_mouse') ? `sym/${id}/ch` : `mics/${id}`;
-        setLocalPath(path, val);
-        cloudPutImmediate(path, val);
-        closeMq();
-        renderAll();
+        const id = ui.qchId; if (!id || cfg.ro) return;
+        const path = (id === 'sym_x' || id === 'sym_mouse') ? `bindings/${id}/ch` : `mics/${id}`;
+        setLocalPath(path, val); cloudPutImmediate(path, val); closeMq(); renderAll();
       };
       document.getElementById('btn-qch-save').addEventListener('click', () => saveQch(document.getElementById('qch-input').value.trim()));
       document.getElementById('btn-qch-clear').addEventListener('click', () => saveQch(''));
-      document.getElementById('qch-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); saveQch(e.target.value.trim()); }
-      });
+      document.getElementById('qch-input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveQch(e.target.value.trim()); } });
 
-      // Debounce 設定 & 全部立即上傳
+      // Debounce 設定 & 全部上傳
       document.getElementById('select-debounce-mics').addEventListener('change', e => {
-        cfg.debounceMs = Number(e.target.value);
-        saveCfg();
+        cfg.debounceMs = Number(e.target.value); saveCfg();
         toast(`上傳頻率：${cfg.debounceMs === 0 ? '手動確認' : (cfg.debounceMs / 1000) + ' 秒'}`, 'info');
       });
-      document.getElementById('btn-flush-all').addEventListener('click', () => {
-        flushAllDrafts(false);
-        toast('正在上傳所有待同步欄位…', 'info');
-      });
+      document.getElementById('btn-flush-all').addEventListener('click', () => { flushAllDrafts(false); toast('正在上傳所有待同步欄位…', 'info'); });
 
-      // 中文 IME 保護
-      document.body.addEventListener('compositionstart', e => {
-        if (e.target && e.target.dataset) e.target.dataset.composing = '1';
-      });
+      // 中文 IME 保護 / blur / Enter 跳格
+      document.body.addEventListener('compositionstart', e => { if (e.target && e.target.dataset) e.target.dataset.composing = '1'; });
       document.body.addEventListener('compositionend', e => {
-        const el = e.target;
-        if (!el || !el.dataset) return;
-        el.dataset.composing = '0';
-        const path = el.dataset.syncPath;
-        if (path && !cfg.ro) scheduleFieldUpload(path, el.value, el);
+        const el = e.target; if (!el || !el.dataset) return; el.dataset.composing = '0';
+        const path = el.dataset.syncPath; if (path && !cfg.ro) scheduleFieldUpload(path, el.value, el);
       });
-
-      // 失焦立即送出 + 重置 IME 標記
       document.body.addEventListener('focusout', e => {
-        const el = e.target;
-        if (!el || !el.dataset) return;
-        el.dataset.composing = '0';
+        const el = e.target; if (!el || !el.dataset) return; el.dataset.composing = '0';
         const path = el.dataset.syncPath;
         if (path && pendingQueue.has(path)) {
           const d = pendingQueue.get(path);
           if (d.status === 'editing' || d.status === 'error') flushField(path, false).catch(() => {});
         }
       });
-
-      // CH # Enter 自動跳下一格
       document.body.addEventListener('keydown', e => {
         if (e.key !== 'Enter') return;
         const el = e.target;
@@ -2180,24 +2275,17 @@
           const inputs = Array.from(document.querySelectorAll('#mc-setup-grid input[data-mch]'));
           const idx = inputs.indexOf(el);
           const nextInput = idx >= 0 ? inputs[idx + 1] : null;
-          if (nextInput) nextInput.focus();
-          else el.blur();
-        } else {
-          el.blur();
-        }
+          if (nextInput) nextInput.focus(); else el.blur();
+        } else { el.blur(); }
       });
 
-      // 切背景 / 關閉頁面安全沖刷
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') flushAllDrafts(true);
         else if (document.visibilityState === 'visible') sendPresence();
       });
-      window.addEventListener('pagehide', () => {
-        flushAllDrafts(true);
-        deleteOwnPresence();
-      });
+      window.addEventListener('pagehide', () => { flushAllDrafts(true); deleteOwnPresence(); });
 
-      // 委託 click
+      // 委託點擊
       document.body.addEventListener('click', e => {
         const retry = e.target.closest('[data-retry-path]');
         if (retry) { flushField(retry.dataset.retryPath, false).catch(() => {}); return; }
@@ -2207,164 +2295,121 @@
           const path = applyRemote.dataset.applyRemote;
           const d = pendingQueue.get(path);
           if (d && d.remoteHint !== undefined) {
-            const rv = d.remoteHint;
-            setLocalPath(path, rv);
-            pendingQueue.delete(path);
-            const inp = getInputForPath(path);
-            if (inp) inp.value = String(rv ?? '');
-            updateFieldBadge(path);
-            toast('已套用雲端新值', 'info');
+            const rv = d.remoteHint; setLocalPath(path, rv); pendingQueue.delete(path);
+            const inp = getInputForPath(path); if (inp) inp.value = String(rv ?? '');
+            updateFieldBadge(path); toast('已套用雲端新值', 'info');
           }
           return;
         }
 
-        const jump = e.target.closest('[data-jump]');
-        if (jump) { ui.idx = Number(jump.dataset.jump); ui.noteOpen = false; renderToolbarAndSidebar(); renderCueCard(); renderTransBar(); return; }
+        if (e.target.closest('#btn-sort-ch')) { ui.sortByCh = !ui.sortByCh; renderCuePanel(); renderTransBar(); return; }
 
+        const strip = e.target.closest('[data-strip-filter]');
+        if (strip) {
+          const id = strip.dataset.stripFilter;
+          ui.mcFilter = ui.mcFilter === id ? '' : id;
+          ui.filterOpen = !!ui.mcFilter;
+          renderToolbarAndSidebar();
+          if (ui.mcFilter) toast(`已高亮 ${mcInfo(id).name} 開咪的場次`, 'info');
+          return;
+        }
+
+        const fcheck = e.target.closest('[data-fcheck]');
+        if (fcheck) {
+          const sid = SCENES[ui.idx].id;
+          const mid = fcheck.dataset.fcheck;
+          if (!ui.faderChecks[sid]) ui.faderChecks[sid] = {};
+          ui.faderChecks[sid][mid] = !ui.faderChecks[sid][mid];
+          renderCuePanel();
+          return;
+        }
+
+        const jump = e.target.closest('[data-jump]');
+        if (jump) { ui.idx = Number(jump.dataset.jump); ui.noteOpen = false; renderToolbarAndSidebar(); renderCuePanel(); renderTransBar(); return; }
         const sj = e.target.closest('[data-sjump]');
         if (sj) { ui.idx = Number(sj.dataset.sjump); ui.noteOpen = false; document.getElementById('sheet-scenes').classList.add('hidden'); renderAll(); return; }
-
         const mj = e.target.closest('[data-mjump]');
         if (mj) { ui.idx = Number(mj.dataset.mjump); ui.tab = 'live'; renderAll(); return; }
 
         const mcf = e.target.closest('[data-mcf]');
         if (mcf) { ui.mcFilter = mcf.dataset.mcf; renderToolbarAndSidebar(); return; }
-
         const catf = e.target.closest('[data-catf]');
         if (catf) { ui.catFilter = catf.dataset.catf; renderToolbarAndSidebar(); return; }
-
         const scat = e.target.closest('[data-scat]');
         if (scat) { ui.sheetCat = scat.dataset.scat; renderSheet(); return; }
-
         const smc = e.target.closest('[data-smc]');
         if (smc) { ui.sheetMc = smc.dataset.smc; renderSheet(); return; }
-
         if (e.target.closest('#btn-warn-only')) { ui.warnOnly = !ui.warnOnly; renderToolbarAndSidebar(); return; }
-
-        if (e.target.closest('#btn-toggle-note')) { ui.noteOpen = !ui.noteOpen; renderCueCard(); return; }
+        if (e.target.closest('#btn-toggle-note')) { ui.noteOpen = !ui.noteOpen; renderCuePanel(); return; }
 
         const qch = e.target.closest('[data-qch]');
         if (qch && !cfg.ro) {
           ui.qchId = qch.dataset.qch;
           const m = mcInfo(ui.qchId);
           document.getElementById('qch-title').textContent = `${m ? m.emoji + ' ' + m.name : ui.qchId} 序號`;
-          const inp = document.getElementById('qch-input');
-          inp.value = getCh(ui.qchId);
-          mq.classList.remove('hidden');
-          setTimeout(() => { inp.focus(); inp.select(); }, 50);
-          return;
-        }
-
-        const delEx = e.target.closest('[data-del-ex]');
-        if (delEx && !cfg.ro) {
-          const id = delEx.dataset.delEx;
-          delete data.extraMics[id];
-          saveLocal();
-          if (cfg.dbUrl && !permDenied) {
-            fetch(rtdbUrl(`extraMics/${id}`), { method: 'DELETE' }).catch(() => {});
-          }
-          renderMics();
+          const inp = document.getElementById('qch-input'); inp.value = getCh(ui.qchId);
+          mq.classList.remove('hidden'); setTimeout(() => { inp.focus(); inp.select(); }, 50);
         }
       });
 
-      // 委託 input（全面防抖，絕不重繪整個畫面破壞游標）
+      // 委託 input（防抖保護不破壞游標）
       document.body.addEventListener('input', e => {
         if (cfg.ro) return;
         const el = e.target;
         const path = el.dataset ? el.dataset.syncPath : '';
         if (!path) return;
-        const val = el.tagName === 'TEXTAREA' || el.dataset.exF === 'name' ? el.value : el.value.trim();
+        const val = el.tagName === 'TEXTAREA' ? el.value : el.value.trim();
         scheduleFieldUpload(path, val, el);
-        if (el.dataset.mch || el.id === 'sym-x-ch' || el.id === 'sym-m-ch') {
-          renderTabs();
-          renderTransBar();
-        }
+        if (el.dataset.mch || el.id === 'sym-x-ch' || el.id === 'sym-m-ch') { renderTabs(); renderTransBar(); }
       });
 
       // 委託 change
       document.body.addEventListener('change', e => {
         if (cfg.ro) return;
         const el = e.target;
-        if (el.dataset && el.dataset.tprep) {
-          const sid = el.dataset.tprep;
-          data.teacherPrep[sid] = el.checked;
-          saveLocal();
-          cloudPutImmediate(`teacherPrep/${sid}`, el.checked);
-          return;
-        }
         if (el.dataset && el.dataset.ck) {
-          const cid = el.dataset.ck;
-          data.checklist[cid] = el.checked;
-          saveLocal();
-          cloudPutImmediate(`checklist/${cid}`, el.checked);
-          renderChecklist();
-          renderTabs();
-          return;
+          const cid = el.dataset.ck; data.checklist[cid] = el.checked;
+          saveLocal(); cloudPutImmediate(`checklist/${cid}`, el.checked);
+          renderChecklist(); renderTabs(); return;
         }
         if (el.id === 'sym-x-target') {
-          data.sym.sym_x.target = el.value;
-          saveLocal();
-          cloudPutImmediate('sym/sym_x/target', el.value);
-          renderAll();
-          return;
+          data.bindings.sym_x.target = el.value; saveLocal(); cloudPutImmediate('bindings/sym_x/target', el.value); renderAll(); return;
         }
         if (el.id === 'sym-m-target') {
-          data.sym.sym_mouse.target = el.value;
-          saveLocal();
-          cloudPutImmediate('sym/sym_mouse/target', el.value);
-          renderAll();
+          data.bindings.sym_mouse.target = el.value; saveLocal(); cloudPutImmediate('bindings/sym_mouse/target', el.value); renderAll();
         }
       });
 
-      // 批次動作（全部使用內建 Confirm Modal）
+      // 批次動作
       document.getElementById('btn-batch-ch').addEventListener('click', () => {
         if (cfg.ro) return;
         MCS.forEach((m, i) => { data.mics[m.id] = `CH${String(i + 1).padStart(2, '0')}`; });
-        saveLocal();
-        cloudPutImmediate('mics', data.mics);
-        renderAll();
-        toast('⚡ 已一鍵填入 CH01–CH10');
+        saveLocal(); cloudPutImmediate('mics', data.mics); renderAll(); toast('⚡ 已一鍵填入 CH01–CH10');
       });
       document.getElementById('btn-clear-ch').addEventListener('click', () => {
         if (cfg.ro) return;
-        openConfirm('清空所有司儀序號', '確定要將 10 位司儀的麥克風序號（CH #）全部清空嗎？', () => {
+        openConfirm('清空所有司儀序號', '確定要清空全部 10 位司儀的 CH # 嗎？', () => {
           MCS.forEach(m => { data.mics[m.id] = ''; });
-          saveLocal();
-          cloudPutImmediate('mics', data.mics);
-          renderAll();
-          toast('已清空所有司儀序號', 'info');
+          saveLocal(); cloudPutImmediate('mics', data.mics); renderAll(); toast('已清空所有司儀序號', 'info');
         });
-      });
-      document.getElementById('btn-add-extra').addEventListener('click', () => {
-        if (cfg.ro) return;
-        const id = 'ex_' + Date.now().toString(36);
-        data.extraMics[id] = { id, name: '臨時額外咪', ch: '' };
-        saveLocal();
-        cloudPutImmediate(`extraMics/${id}`, data.extraMics[id]);
-        renderMics();
       });
       document.getElementById('btn-reset').addEventListener('click', () => {
         if (cfg.ro) return;
-        openConfirm('重置原始預設', '確定要清空所有自訂序號、備註與核對進度，並還原成原始預設嗎？', () => {
-          data = makeDefaultData();
-          pendingQueue.clear();
-          saveLocal();
-          cloudPutImmediate('', data);
-          renderAll();
-          toast('已重置為原始預設', 'info');
+        openConfirm('重置原始預設', '確定要清空所有自訂序號、備註與清單進度，還原為預設狀態嗎？', () => {
+          data = makeDefaultData(); pendingQueue.clear(); saveLocal(); cloudPutImmediate('', data); renderAll(); toast('已重置為原始預設', 'info');
         });
       });
       document.getElementById('btn-print').addEventListener('click', () => window.print());
       document.getElementById('btn-export-csv').addEventListener('click', () => {
-        const h = ['場次', '分類', '標題', ...MCS.map(m => `${m.emoji}${m.short}${data.mics[m.id] ? '[' + data.mics[m.id] + ']' : ''}`), '需給老師咪', '備註'];
+        const h = ['場次', '分類', '標題', ...MCS.map(m => `${m.emoji}${m.name}${data.mics[m.id] ? '[' + data.mics[m.id] + ']' : ''}`), '備註'];
         const rows = SCENES.map(s => {
           const a = resolveActive(s);
-          return [s.num, s.cat, s.title, ...MCS.map(m => a.has(m.id) ? '開咪' : ''), s.teacherMic || '', data.notes[s.id] || s.note || ''];
+          return [s.num, s.cat, s.title, ...MCS.map(m => a.has(m.id) ? 'ON' : 'MUTE'), data.notes[s.id] || s.extraNote || ''];
         });
         const csv = '\uFEFF' + [h, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-        a.download = '青蔓啟航_麥克風總表.csv';
+        a.download = '青蔓啟航_麥克風ON_MUTE總表.csv';
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       });
@@ -2376,35 +2421,26 @@
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
       });
       document.getElementById('input-import').addEventListener('change', e => {
-        const f = e.target.files && e.target.files[0];
-        if (!f) return;
+        const f = e.target.files && e.target.files[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
           try {
             const parsed = JSON.parse(String(r.result || ''));
             if (!parsed || typeof parsed !== 'object') throw new Error('格式無效');
-            data = sanitizeState(parsed);
-            saveLocal();
-            renderAll();
-            toast('JSON 匯入成功');
-          } catch (err) {
-            logDiag('JSON import: ' + err.message);
-            toast('匯入失敗：JSON 格式錯誤', 'err');
-          }
+            data = sanitizeState(parsed); saveLocal(); renderAll(); toast('JSON 匯入成功');
+          } catch (err) { logDiag('JSON import: ' + err.message); toast('匯入失敗：JSON 格式錯誤', 'err'); }
         };
-        r.readAsText(f);
-        e.target.value = '';
+        r.readAsText(f); e.target.value = '';
       });
     }
 
-    /* ===== 9. 啟動 ===== */
+    /* ===== 10. 啟動 ===== */
     loadLocal();
     const hasInvite = readUrlParams();
     bindEvents();
     renderAll();
-    if (hasInvite || cfg.dbUrl) {
-      connectCloud(false);
-    }
+    if (!profile.completed) openOnboarding();
+    if (hasInvite || cfg.dbUrl) connectCloud(false);
   })();
   </script>
 </body>
