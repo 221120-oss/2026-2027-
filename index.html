@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青蔓啟航 Verdant Odyssey｜2026–2027 音響控制師（Mixer）即時同步控制台</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --surface: #131b26;
+      --surface-2: #192434;
+      --surface-3: #223146;
+      --border: #253449;
+      --text: #e6edf5;
+      --text-dim: #94a3b8;
+      --text-mute: #64748b;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --cyan-border: rgba(56, 189, 248, 0.4);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font: "PingFang HK", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+    button:disabled, input:disabled, select:disabled, textarea:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--mono); }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 16, 23, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .sync-pill:hover { border-color: var(--accent-border); background: var(--surface-2); }
+    .sync-pill.live { border-color: var(--accent-border); background: var(--accent-soft); color: #6ee7b7; }
+    .sync-pill.warn { border-color: var(--amber-border); background: var(--amber-soft); color: #fcd34d; }
+    .sync-pill.err { border-color: var(--red-border); background: var(--red-soft); color: #fca5a5; }
+    .ro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fcd34d;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { height: 0; }
+    .tab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--text-dim);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35);
+    }
+    .tab-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    /* Banners */
+    .banner {
+      max-width: 1480px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+    }
+    .banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .banner-amber {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fde68a;
+    }
+    .banner-cyan {
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: #bae6fd;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 14px 14px 120px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: #3b5272; background: var(--surface-3); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e16;
+    }
+    .btn-primary:hover:not(:disabled) { background: #34d399; border-color: #34d399; }
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #fca5a5;
+    }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.24); }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fcd34d;
+    }
+    .btn-cyan {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: #7dd3fc;
+    }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 8px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Live Cue Split View */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-wrap .input { padding-left: 34px; }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-mute);
+      pointer-events: none;
+      font-size: 13px;
+    }
+    .pills-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: #3d5678; color: var(--text); }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+    .pill.warn-active {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fca5a5;
+    }
+
+    .live-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .live-grid { grid-template-columns: 1fr; }
+    }
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 290px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    @media (max-width: 960px) {
+      .scene-list { max-height: 290px; }
+    }
+    .scene-item {
+      text-align: left;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      transition: all 0.14s ease;
+    }
+    .scene-item:hover { background: var(--surface-2); border-color: #365070; }
+    .scene-item.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(19, 27, 38, 1));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .scene-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .scene-num {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--accent);
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .scene-title-sm {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .warn-dot {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fca5a5;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Active Cue Panel */
+    .cue-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .cue-title {
+      margin: 6px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .cue-sub {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .mc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+    .mc-badge.on {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #d1fae5;
+    }
+    .mc-badge.off {
+      background: rgba(15, 23, 42, 0.5);
+      border-color: #1e293b;
+      color: var(--text-mute);
+      font-weight: 600;
+    }
+    .mc-badge.sym {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: #fecaca;
+    }
+    .ch-chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .ch-chip.empty {
+      color: #fcd34d;
+      border: 1px dashed var(--amber-border);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .info-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: #bae6fd;
+      font-size: 12.5px;
+    }
+    .extras-checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 6px;
+    }
+    .extra-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .extra-check.checked {
+      border-color: var(--cyan-border);
+      background: var(--cyan-soft);
+      color: #e0f2fe;
+    }
+
+    /* Fixed Bottom Transition Bar */
+    .transition-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(11, 16, 23, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--accent-border);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.45);
+    }
+    .transition-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .trans-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .trans-groups {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 11.5px;
+    }
+    .trans-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .trans-chip.up { border-color: var(--accent-border); background: var(--accent-soft); color: #a7f3d0; }
+    .trans-chip.down { border-color: var(--red-border); background: var(--red-soft); color: #fecaca; }
+    .trans-chip.hold { border-color: var(--border); color: var(--text-dim); }
+
+    /* Matrix Table */
+    .matrix-wrap {
+      overflow: auto;
+      max-height: calc(100vh - 230px);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.matrix th, table.matrix td {
+      border: 1px solid var(--border);
+      padding: 6px 6px;
+      text-align: center;
+    }
+    table.matrix thead th {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+    }
+    table.matrix th.sticky-col, table.matrix td.sticky-col {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      background: var(--surface);
+      text-align: left;
+      min-width: 195px;
+      max-width: 240px;
+    }
+    table.matrix thead th.sticky-col {
+      z-index: 20;
+      background: var(--surface-2);
+    }
+    table.matrix td.cell-on {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    table.matrix td.cell-sym {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    table.matrix td.cell-off {
+      color: #334155;
+      cursor: pointer;
+    }
+    table.matrix tr.is-active td {
+      box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent);
+    }
+
+    /* Setup & Stats Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    @media (max-width: 1100px) { .grid-5 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) { .grid-5 { grid-template-columns: 1fr; } }
+
+    .host-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      transition: width 0.35s ease;
+    }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .check-item:hover { border-color: var(--accent-border); }
+    .check-item.done {
+      border-color: var(--accent-border);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--text-mute);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .field-hint {
+      font-size: 11px;
+      color: var(--text-mute);
+      margin-top: 3px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 74px;
+      right: 14px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--surface-2);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      max-width: 340px;
+    }
+    .toast.err { border-color: var(--red-border); background: #2b1418; color: #fecaca; }
+    .toast.info { border-color: var(--cyan-border); background: #0f2433; color: #bae6fd; }
+
+    /* Print A4 Landscape */
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4 landscape; margin: 7mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .no-print, .app-header, .transition-bar, .banner, .toast-wrap, .modal-backdrop { display: none !important; }
+      .print-only { display: block !important; margin-bottom: 6px; }
+      main { padding: 0 !important; max-width: none !important; }
+      #tab-live, #tab-mics, #tab-checklist { display: none !important; }
+      #tab-matrix { display: block !important; }
+      .matrix-wrap { max-height: none !important; overflow: visible !important; border: none !important; background: #fff !important; }
+      table.matrix th, table.matrix td {
+        border: 1px solid #94a3b8 !important;
+        color: #000 !important;
+        background: #fff !important;
+        font-size: 8.5px !important;
+        padding: 3px 3px !important;
+      }
+      table.matrix td.cell-on { background: #d1fae5 !important; }
+      table.matrix td.cell-sym { background: #fee2e2 !important; }
+      table.matrix th.sticky-col, table.matrix td.sticky-col { position: static !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🎚️</div>
+          <div class="brand-text">
+            <h1>青蔓啟航 Verdant Odyssey｜音響控制師即時同步控制台</h1>
+            <p>2026–2027 校慶歌唱才藝大賽 · 36 場次 · 10 位司儀 + 老師/嘉賓咪即時控台</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="ro-indicator" class="ro-badge hidden">🔒 唯讀檢視中</span>
+          <button id="btn-sync-pill" class="sync-pill" type="button" title="開啟雲端即時同步設定">
+            <span id="sync-dot">⚪</span>
+            <span id="sync-label">單機離線</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="主選單">
+        <button class="tab-btn active" data-tab="live" type="button">🎛️ 逐場控制台</button>
+        <button class="tab-btn" data-tab="matrix" type="button">📊 總覽矩陣表</button>
+        <button class="tab-btn" data-tab="mics" type="button">
+          🎤 咪序號與統計
+          <span class="tab-badge tabular" id="badge-unset">10</span>
+        </button>
+        <button class="tab-btn" data-tab="checklist" type="button">
+          📋 秘書待確認清單
+          <span class="tab-badge tabular" id="badge-check">0/12</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Empty Cloud Room Prompt Banner -->
+  <div id="banner-empty-cloud" class="banner no-print hidden">
+    <div class="banner-inner banner-amber">
+      <span>☁️ 雲端房間暫無資料，是否上傳目前本機資料作為起始版本？</span>
+      <div style="display:flex;gap:6px;">
+        <button id="btn-banner-upload" class="btn btn-primary btn-sm" type="button">立即上傳本機資料</button>
+        <button id="btn-banner-dismiss-cloud" class="btn btn-sm" type="button">稍後</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Cursor Follow Banner -->
+  <div id="banner-cursor" class="banner no-print hidden">
+    <div class="banner-inner banner-cyan">
+      <span id="banner-cursor-text">📡 控台現正位於 #01 開場</span>
+      <button id="btn-jump-cursor" class="btn btn-cyan btn-sm" type="button">按此跳轉</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- TAB 1: LIVE CUE VIEW -->
+    <section id="tab-live">
+      <div class="card toolbar">
+        <div class="toolbar-row">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="search-input" class="input" type="text" placeholder="搜尋場次、歌名、班別、司儀或備註（按 / 聚焦）" />
+          </div>
+          <button id="btn-filter-warn" class="pill" type="button">⚠️ 只顯示待確認/警告場次</button>
+          <button id="btn-follow-cursor" class="pill" type="button" title="主控推播場次時自動跟隨跳轉">📡 跟隨主控：關</button>
+          <button id="btn-push-cursor" class="btn btn-cyan btn-sm" type="button">📡 推播此場</button>
+        </div>
+        <div class="pills-row" id="mc-filter-pills"></div>
+      </div>
+
+      <div class="live-grid">
+        <div class="scene-list" id="scene-list"></div>
+        <div class="card cue-panel" id="cue-panel"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATRIX OVERVIEW -->
+    <section id="tab-matrix" class="hidden">
+      <div class="print-only">
+        <h2 style="margin:0 0 2px;font-size:15px;">青蔓啟航 Verdant Odyssey｜2026–2027 司儀與麥克風總覽矩陣表</h2>
+        <div style="font-size:10px;color:#475569;" id="print-meta"></div>
+      </div>
+      <div class="card no-print" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);">
+          <span><strong style="color:#6ee7b7;">●</strong> 開咪發言</span>
+          <span><strong style="color:#fca5a5;">?</strong> 待確認符號（❌ / 🐭）</span>
+          <span><strong style="color:#fbbf24;">⚠</strong> 場次含警告/未標記</span>
+          <span>點擊任意儲存格可直接跳轉該場次</span>
+        </div>
+        <button id="btn-print" class="btn btn-primary btn-sm" type="button">🖨 列印 A4 橫向報表</button>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix" id="matrix-table"></table>
+      </div>
+    </section>
+
+    <!-- TAB 3: MIC SETUP & ANALYTICS -->
+    <section id="tab-mics" class="hidden">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <!-- Quick Actions -->
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;font-size:16px;font-weight:800;">🎤 咪序號（CH #）設定與資料備份</h2>
+            <p style="margin:2px 0 0;font-size:12px;color:var(--text-dim);">修改會即時儲存至本機並同步至雲端房間（如已連線）。</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btn-batch-ch" class="btn btn-primary btn-sm" type="button">⚡ 一鍵批次填入 CH01–CH10</button>
+            <button id="btn-clear-ch" class="btn btn-amber btn-sm" type="button">清空序號</button>
+            <button id="btn-export-csv" class="btn btn-cyan btn-sm" type="button">📥 匯出 CSV</button>
+            <button id="btn-export-json" class="btn btn-sm" type="button">💾 匯出 JSON</button>
+            <label class="btn btn-sm" style="margin:0;">
+              📂 匯入 JSON
+              <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="btn-reset-all" class="btn btn-danger btn-sm" type="button">重置原始預設</button>
+          </div>
+        </div>
+
+        <!-- Symbol Rebinding Panel -->
+        <div class="grid-2">
+          <div class="card" style="border-color:var(--red-border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:14px;color:#fecaca;">❌ 待確認代號改綁（#03–#06 班際英文歌）</strong>
+              <span class="warn-dot">sym_x</span>
+            </div>
+            <p style="margin:0 0 8px;font-size:12px;color:var(--text-dim);">可改綁為任何一位現有司儀（如 Chester），或設為獨立麥克風並填寫專屬 CH #。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="bind-x-select" class="select" style="flex:1;min-width:160px;"></select>
+              <input id="bind-x-ch" class="input mono" style="width:120px;" placeholder="獨立 CH #" />
+            </div>
+          </div>
+          <div class="card" style="border-color:var(--red-border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:14px;color:#fecaca;">🐭 待確認代號改綁（#31–#36 頒獎及完場）</strong>
+              <span class="warn-dot">sym_mouse</span>
+            </div>
+            <p style="margin:0 0 8px;font-size:12px;color:var(--text-dim);">劇本註「2上+2下」，改綁後將即時同步 Live Cue、矩陣表與底部轉場條。</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="bind-m-select" class="select" style="flex:1;min-width:160px;"></select>
+              <input id="bind-m-ch" class="input mono" style="width:120px;" placeholder="獨立 CH #" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 MC Channel Cards -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:14px;font-weight:800;">🎙️ 10 位司儀麥克風序號（上半場 5 人 / 下半場 5 人）</h3>
+          <div class="grid-5" id="mc-setup-grid"></div>
+        </div>
+
+        <!-- Extra Mics Manager -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+            <h3 style="margin:0;font-size:14px;font-weight:800;">🎚️ 額外麥克風槽位（老師 / 評判 / 嘉賓）</h3>
+            <button id="btn-add-extra" class="btn btn-primary btn-sm" type="button">＋ 新增額外咪槽位</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="matrix" id="extras-table" style="font-size:12px;"></table>
+          </div>
+        </div>
+
+        <!-- Workload Chart -->
+        <div class="card">
+          <h3 style="margin:0 0 10px;font-size:14px;font-weight:800;">📈 司儀工作量統計（開咪場次數，分上下半場）</h3>
+          <div id="stats-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CHECKLIST -->
+    <section id="tab-checklist" class="hidden">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h2 style="margin:0;font-size:16px;font-weight:800;">📋 秘書待確認清單（12 項劇本核對）</h2>
+              <p style="margin:2px 0 0;font-size:12px;color:var(--text-dim);">勾選狀態即時同步給所有已連線的同學與控台裝置。</p>
+            </div>
+            <strong id="check-progress-text" class="tabular" style="color:var(--accent);font-size:14px;">已完成 0 / 12 (0%)</strong>
+          </div>
+          <div class="bar-track" style="height:12px;">
+            <div id="check-progress-bar" class="bar-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div id="checklist-items" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Transition Bar -->
+  <div class="transition-bar no-print">
+    <div class="transition-inner">
+      <div class="trans-nav">
+        <button id="btn-prev" class="btn btn-sm" type="button" title="上一場 (←)">◀ 上一場</button>
+        <div style="min-width:0;">
+          <div id="trans-cur-label" style="font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;">#01 開場</div>
+          <div id="trans-prev-label" style="font-size:10.5px;color:var(--text-mute);">比較基準：無（首場）</div>
+        </div>
+        <button id="btn-next" class="btn btn-primary btn-sm" type="button" title="下一場 (→)">下一場 ▶</button>
+      </div>
+      <div class="trans-groups" id="trans-chips"></div>
+    </div>
+  </div>
+
+  <!-- Sync Settings Modal -->
+  <div id="sync-modal" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+      <div class="modal-header">
+        <h2 id="sync-modal-title">☁️ 雲端即時同步設定（Firebase RTDB REST）</h2>
+        <button id="btn-close-modal" class="btn btn-sm" type="button">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="sync-db-url">Firebase Realtime Database URL（可直接貼上整段 firebaseConfig 自動解析）</label>
+        <textarea id="sync-db-url" class="textarea mono" rows="2" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app"></textarea>
+        <div class="field-hint">僅需貼上資料庫網址即可連線，無須載入任何外部 SDK。</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sync-room">Room ID / 同步房間名</label>
+          <input id="sync-room" class="input mono" type="text" placeholder="verdant-2026" />
+        </div>
+        <div class="field">
+          <label for="sync-name">我的暱稱 / 崗位</label>
+          <input id="sync-name" class="input" type="text" placeholder="Mixer 控台 / 後台助手" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="sync-auth">Auth Token（選填，附加於 ?auth=...）</label>
+          <input id="sync-auth" class="input mono" type="password" placeholder="若規則開放可留空" />
+        </div>
+        <div class="field">
+          <label for="sync-mode">編輯權限模式</label>
+          <select id="sync-mode" class="select">
+            <option value="edit">控台編輯模式（可修改並同步）</option>
+            <option value="ro">唯讀檢視鎖定（防止手機誤觸）</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button id="btn-sync-connect" class="btn btn-primary btn-sm" type="button">測試並連線</button>
+        <button id="btn-sync-upload" class="btn btn-cyan btn-sm" type="button">立即上傳本機資料至雲端</button>
+        <button id="btn-sync-pull" class="btn btn-sm" type="button">重新拉取雲端資料</button>
+        <button id="btn-sync-disconnect" class="btn btn-danger btn-sm" type="button">中斷連線（切回單機）</button>
+      </div>
+
+      <div style="display:flex;gap:7px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+        <button id="btn-copy-edit-link" class="btn btn-sm" type="button">🔗 複製「可編輯」邀請連結</button>
+        <button id="btn-copy-ro-link" class="btn btn-amber btn-sm" type="button">🔒 複製「唯讀」同學邀請連結</button>
+      </div>
+
+      <div class="info-box" style="font-size:11.5px;border-color:var(--amber-border);background:var(--amber-soft);color:#fde68a;">
+        ⚠️ <strong>安全與效期提醒：</strong>Firebase 測試模式規則通常在 <strong>30 天後過期</strong>，請留意到期時間並避免在公開房間存放個人敏感資料（如電話、證件號碼等）。建議只將「唯讀邀請連結」分享給台下或後台需要檢視的同學。
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="toast-wrap no-print"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       1. Static Dataset (36 Scenes, 10 MCs, 2 Symbols, Extras, 12 QA)
+       ============================================================ */
+    const STORAGE_KEY = 'verdant_odyssey_mixer_v2';
+    const SYNC_CFG_KEY = 'verdant_odyssey_sync_cfg_v2';
+    const CLIENT_ID_KEY = 'verdant_odyssey_client_id_v2';
+
+    const MCS = [
+      { id: 'mc_fish',    emoji: '🐟', name: 'Fish 巧如',    short: 'Fish',   half: 1 },
+      { id: 'mc_yuki',    emoji: '🍎', name: 'Yuki',         short: 'Yuki',   half: 1 },
+      { id: 'mc_xuan',    emoji: '🔔', name: '萱萱 / 圈圈',   short: '萱萱',   half: 1 },
+      { id: 'mc_lemon',   emoji: '🍋', name: '檸檬',         short: '檸檬',   half: 1 },
+      { id: 'mc_chester', emoji: '☀️', name: 'Chester',      short: 'Chester',half: 1 },
+      { id: 'mc_ding',    emoji: '🐣', name: '丁丁',         short: '丁丁',   half: 2 },
+      { id: 'mc_fan',     emoji: '🍚', name: '飯飯',         short: '飯飯',   half: 2 },
+      { id: 'mc_xiaolin', emoji: '🐹', name: '曉霖',         short: '曉霖',   half: 2 },
+      { id: 'mc_baoqi',   emoji: '🐷', name: '寶琦',         short: '寶琦',   half: 2 },
+      { id: 'mc_qiqi',    emoji: '💩', name: '祺祺',         short: '祺祺',   half: 2 },
+    ];
+    const SYMBOLS = {
+      sym_x:     { id: 'sym_x',     emoji: '❌', name: '待確認 ❌', short: '❌' },
+      sym_mouse: { id: 'sym_mouse', emoji: '🐭', name: '待確認 🐭', short: '🐭' },
+    };
+    const ALL_MC_IDS = MCS.map(m => m.id);
+
+    const DEFAULT_EXTRAS = [
+      { id: 'ex_marian',   ch: '', name: '馬莉安副校長',           role: '評判 / 頒獎', note: '班際點評及頒獎遞咪 (#31)' },
+      { id: 'ex_tse',      ch: '', name: '謝菀婷老師',             role: '班際評判',    note: '台下介紹 (#02)' },
+      { id: 'ex_zhuang',   ch: '', name: '庄諧老師',               role: '班際評判',    note: '台下介紹 (#02)' },
+      { id: 'ex_mendy',    ch: '', name: 'Miss Mendy',             role: '獨唱/合唱評判', note: '點評及頒獎遞咪 (#32–#33)' },
+      { id: 'ex_siu',      ch: '', name: '蕭敬斌老師',             role: '獨唱/合唱評判', note: '台下介紹 (#07, #18)' },
+      { id: 'ex_fung',     ch: '', name: '馮雅怡(兒)老師',         role: '獨唱/合唱評判', note: '姓名寫法待核對 (#07, #18)' },
+      { id: 'ex_wong',     ch: '', name: '黃(王)敏慧老師',         role: '才藝評判/頒獎', note: '遞咪點評 (#24, #34)' },
+      { id: 'ex_so',       ch: '', name: '蘇子瑤老師',             role: '才藝評判',    note: '台下介紹 (#24)' },
+      { id: 'ex_leung_al', ch: '', name: '梁愛玲老師',             role: '才藝評判',    note: '台下介紹 (#24)' },
+      { id: 'ex_principal',ch: '', name: '梁校長',                 role: '頒獎嘉賓',    note: '最受歡迎大獎 (#35)' },
+      { id: 'ex_cheung',   ch: '', name: '張杰(潔)婷老師',         role: '中場/完場',   note: '交場接咪 (#17, #36)' },
+      { id: 'ex_yau',      ch: '', name: '游文洁老師 & 班際老師咪', role: '班際合唱',    note: '5C/3D/4A 班際演出 (#04–#06)' },
+      { id: 'ex_sparkle',  ch: '', name: 'Sparkle 嘉賓咪',         role: '特別嘉賓',    note: '出場時間不穩定，備用手持咪 (#30)' },
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'ck_01', text: '確認 ❌ 身分（4D/5C/3D/4A）是否即為 Chester ☀️ 或另設獨立咪' },
+      { id: 'ck_02', text: '確認 🐭 身分（頒獎環節寫「2上+2下」）實際為哪位下半場司儀' },
+      { id: 'ck_03', text: '補填 #02 班際開場及評判介紹中未標記 emoji 的 6 句司儀分工' },
+      { id: 'ck_04', text: '補填 #07 獨唱組開場及評判介紹全段 6 句司儀分工' },
+      { id: 'ck_05', text: '確認 #05 3D stars 標註「(待改)」的最新講稿與上台三位老師咪數' },
+      { id: 'ck_06', text: '確認 #09 紅綠燈標註「(待改)」的最新講稿' },
+      { id: 'ck_07', text: '核對 #10 1A 趙翊／趙亦晴 正確姓名寫法' },
+      { id: 'ck_08', text: '核對評判與老師姓名：「馮雅怡／馮雅兒」、「黃敏慧／王敏慧」、「張杰婷／張潔婷」' },
+      { id: 'ck_09', text: '確認 #20 賦豪 歌名、打交兩人身分及是否補回「All：有請」' },
+      { id: 'ck_10', text: '確認 #22 隊名「雙楊城／雙羊城」統一寫法及 #21 Novel 3 末句司儀分工' },
+      { id: 'ck_11', text: '確認 #30 特別嘉賓 Sparkle 出場時機及隨機應變 Signal（預留備用手持咪）' },
+      { id: 'ck_12', text: '確認 #31 班際頒獎講稿中「獨唱組季軍」筆誤修正，並核對現場 #34「多謝xx老師」姓名' },
+    ];
+
+    const SCENES = [
+      { id: 'sc_01', num: '#01', cat: '開場', title: '開場（10人同台介紹＋下半場退場）', speaking: [...ALL_MC_IDS], hasAll: true, note: '後半部下半場 5 人退場，注意收細下半場 5 支咪。', defaultExtras: [] },
+      { id: 'sc_02', num: '#02', cat: '開場', title: '班際開場＋評判介紹', speaking: ['mc_yuki'], hasAll: false, unassignedWarning: true, warning: '劇本有約 6 句未標記 emoji 分工；介紹馬莉安副校長 / 謝菀婷老師 / 庄諧老師。', note: '評判屬台下介紹，無須開咪除非遞咪。', defaultExtras: ['ex_marian', 'ex_tse', 'ex_zhuang'] },
+      { id: 'sc_03', num: '#03', cat: '班際英文歌', title: '4D「豬豬的歌聲騎士遠征團」— Love Yourself', speaking: ['mc_lemon', 'mc_yuki', 'mc_fish', 'mc_xuan', 'sym_x'], hasAll: true, warning: '含 ❌ 待確認；騎士團轉圈動作注意咪線／握咪。', note: '', defaultExtras: [] },
+      { id: 'sc_04', num: '#04', cat: '班際英文歌', title: '5C「FLAME」— We Pray', speaking: ['mc_fish', 'sym_x', 'mc_yuki', 'mc_lemon', 'mc_xuan'], hasAll: true, warning: '含 ❌ 待確認；5C 聯同游文洁老師上陣。', note: '', defaultExtras: ['ex_yau'] },
+      { id: 'sc_05', num: '#05', cat: '班際英文歌', title: "3D「stars」— We're All In This Together", speaking: ['mc_lemon', 'mc_yuki', 'sym_x', 'mc_fish', 'mc_xuan'], hasAll: true, warning: '劇本註「待改」、含 ❌；聯同三位老師上陣。', note: '', defaultExtras: ['ex_yau'] },
+      { id: 'sc_06', num: '#06', cat: '班際英文歌', title: '4A「擇星 babies」— Baby', speaking: ['mc_lemon', 'mc_yuki', 'mc_fish', 'sym_x', 'mc_xuan'], hasAll: true, warning: '含 ❌ 待確認；聯同三位老師上陣。', note: '', defaultExtras: ['ex_yau'] },
+      { id: 'sc_07', num: '#07', cat: '開場', title: '獨唱組過渡＋評判介紹', speaking: [], hasAll: false, unassignedWarning: true, warning: '全段 6 句皆未標記司儀分工（介紹 Miss Mendy、蕭敬斌老師、馮雅怡老師）。', note: '建議彩排前確認分工並暫將上半場 5 人 standby。', defaultExtras: ['ex_mendy', 'ex_siu', 'ex_fung'] },
+      { id: 'sc_08', num: '#08', cat: '獨唱-初中', title: '3D 陳君潼 — speechless', speaking: ['mc_yuki', 'mc_lemon', 'mc_xuan', 'mc_chester', 'mc_fish'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_09', num: '#09', cat: '獨唱-初中', title: '3D 蔡承恩 — 紅綠燈', speaking: ['mc_fish', 'mc_chester', 'mc_lemon', 'mc_xuan'], hasAll: true, warning: '劇本註「待改」，彩排前請確認最新講稿。', note: '', defaultExtras: [] },
+      { id: 'sc_10', num: '#10', cat: '獨唱-初中', title: '1A 趙翊（亦）晴 — 才二十三', speaking: ['mc_chester', 'mc_yuki', 'mc_fish', 'mc_lemon', 'mc_xuan'], hasAll: true, warning: '姓名寫「趙翊（亦）晴」待確認；含 All🤡 兩次，留意防爆音。', note: '', defaultExtras: [] },
+      { id: 'sc_11', num: '#11', cat: '獨唱-初中', title: '3D 胡樂恩 — 太聰明', speaking: ['mc_yuki', 'mc_lemon', 'mc_fish'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_12', num: '#12', cat: '獨唱-初中', title: '2D 蔣雅而 — Valentine', speaking: ['mc_fish', 'mc_xuan', 'mc_yuki', 'mc_lemon', 'mc_chester'], hasAll: true, note: '開頭 🍎☀️🍋 跳 Love option，防咪碰撞／呼吸噴音。', defaultExtras: [] },
+      { id: 'sc_13', num: '#13', cat: '獨唱-高中', title: '5C 李詠晞 — traitor', speaking: ['mc_xuan', 'mc_chester', 'mc_yuki', 'mc_lemon', 'mc_fish'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_14', num: '#14', cat: '獨唱-高中', title: '5A 馬梓睿 — 童話', speaking: ['mc_yuki', 'mc_xuan', 'mc_fish', 'mc_lemon', 'mc_chester'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_15', num: '#15', cat: '獨唱-高中', title: '5C 關芷晴 — 你快樂嗎', speaking: ['mc_chester', 'mc_yuki', 'mc_xuan', 'mc_fish'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_16', num: '#16', cat: '獨唱-高中', title: '5A 蔡婉明 — 身騎白馬', speaking: ['mc_lemon', 'mc_xuan', 'mc_chester', 'mc_yuki'], hasAll: true, note: '劇本中 Chester 一句誤用 🌞（已統一歸入 ☀️）。', defaultExtras: [] },
+      { id: 'sc_17', num: '#17', cat: '獨唱-高中', title: '5D 劉安娜 — 別找我麻煩（＋中場交接）', speaking: ['mc_fish', 'mc_chester', 'mc_yuki', 'mc_xuan', 'mc_lemon'], hasAll: true, note: '結尾由 Fish 宣佈上半場結束交返張杰婷老師。', defaultExtras: ['ex_cheung'] },
+      { id: 'sc_18', num: '#18', cat: '下半場', title: '中場休息／下半場開場（5領航員＋合唱評判介紹）', speaking: ['mc_fan', 'mc_xiaolin', 'mc_qiqi', 'mc_ding', 'mc_baoqi'], hasAll: true, warning: '馮雅兒 vs 馮雅怡 寫法不一；準備開下半場 5 支咪、關上半場。', note: '', defaultExtras: ['ex_mendy', 'ex_fung', 'ex_siu'] },
+      { id: 'sc_19', num: '#19', cat: '合唱', title: '「Echo」— anata wa tabako watashi wa shabon', speaking: ['mc_ding', 'mc_baoqi', 'mc_xiaolin'], hasAll: true, note: '劇本混用 🐥→🐣；Echo 為 Band 隊，留意樂器咪轉換。', defaultExtras: [] },
+      { id: 'sc_20', num: '#20', cat: '合唱', title: '「賦豪」—（未填歌名）', speaking: ['mc_baoqi', 'mc_fan', 'mc_xiaolin'], hasAll: false, warning: '缺歌名、開頭打交兩人未指明、缺 All 有請。', note: '', defaultExtras: [] },
+      { id: 'sc_21', num: '#21', cat: '合唱', title: '「Novel 3」— Say Yes Remix', speaking: ['mc_fan', 'mc_ding', 'mc_qiqi'], hasAll: true, warning: '倒數第二句「有請Novel 3」未標記司儀。', note: '', defaultExtras: [] },
+      { id: 'sc_22', num: '#22', cat: '合唱', title: '「雙楊城（雙羊城）」— 放棄的界限', speaking: ['mc_baoqi', 'mc_fan', 'mc_ding'], hasAll: false, warning: '隊名寫法「楊／羊」不一，缺 All 有請。', note: '', defaultExtras: [] },
+      { id: 'sc_23', num: '#23', cat: '合唱', title: '「Little Twin Stars」— Rewrite the Stars', speaking: ['mc_xiaolin', 'mc_baoqi', 'mc_fan'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_24', num: '#24', cat: '才藝', title: '才藝過渡段＋評判介紹', speaking: ['mc_qiqi', 'mc_xiaolin', 'mc_fan'], hasAll: false, note: '介紹黃敏慧、蘇子瑤、梁愛玲老師。', defaultExtras: ['ex_wong', 'ex_so', 'ex_leung_al'] },
+      { id: 'sc_25', num: '#25', cat: '才藝', title: '「不如一齊食個壽司郎先囉」', speaking: ['mc_ding', 'mc_xiaolin', 'mc_baoqi'], hasAll: false, note: '劇本混用 🐥→🐣；丁丁摸肚扮叫聲，注意動態 gain；無 All 有請。', defaultExtras: [] },
+      { id: 'sc_26', num: '#26', cat: '才藝', title: '「Spotlight」', speaking: ['mc_xiaolin', 'mc_fan', 'mc_ding'], hasAll: true, note: '劇本混用 🐥→🐣；齊聲有請。', defaultExtras: [] },
+      { id: 'sc_27', num: '#27', cat: '才藝', title: '「Dance 360」', speaking: ['mc_baoqi', 'mc_qiqi', 'mc_ding'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_28', num: '#28', cat: '才藝', title: '「Seraph」', speaking: ['mc_fan', 'mc_xiaolin', 'mc_qiqi'], hasAll: true, note: '', defaultExtras: [] },
+      { id: 'sc_29', num: '#29', cat: '特別環節', title: '投票環節（台上・跨組混合）', speaking: ['mc_baoqi', 'mc_yuki', 'mc_qiqi', 'mc_ding', 'mc_fish'], hasAll: false, warning: '跨上下半場！提前確認重開 🍎 Yuki、🐟 Fish 咪。', note: '', defaultExtras: [] },
+      { id: 'sc_30', num: '#30', cat: '特別環節', title: '特別嘉賓「Sparkle」', speaking: ['mc_qiqi', 'mc_baoqi', 'mc_ding'], hasAll: true, warning: '⚠️ 劇本註「出場時間不穩定，需隨機應變」！預留備用手持咪。', note: '', defaultExtras: ['ex_sparkle'] },
+      { id: 'sc_31', num: '#31', cat: '頒獎', title: '頒獎① 班際英文歌唱頒獎', speaking: ['sym_mouse', 'mc_fan', 'mc_yuki', 'mc_fish'], hasAll: false, warning: '含 🐭 待確認；講稿寫「獨唱組季軍」疑筆誤！＋馬莉安副校長點評頒獎咪。', note: '', defaultExtras: ['ex_marian'] },
+      { id: 'sc_32', num: '#32', cat: '頒獎', title: '頒獎② 獨唱組頒獎', speaking: ['mc_yuki', 'mc_fan', 'sym_mouse', 'mc_fish'], hasAll: false, warning: '含 🐭 待確認；＋Miss Mandy 點評頒獎咪。', note: '', defaultExtras: ['ex_mendy'] },
+      { id: 'sc_33', num: '#33', cat: '頒獎', title: '頒獎③ 合唱組頒獎', speaking: ['mc_yuki', 'mc_fan', 'sym_mouse'], hasAll: false, warning: '含 🐭 待確認；＋Miss Mandy 留步頒獎咪。', note: '', defaultExtras: ['ex_mendy'] },
+      { id: 'sc_34', num: '#34', cat: '頒獎', title: '頒獎④ 才藝組頒獎', speaking: ['mc_fish', 'mc_yuki', 'sym_mouse', 'mc_fan'], hasAll: false, warning: '含 🐭 待確認；「黃／王敏慧」姓氏不一；末句寫「多謝xx老師」。', note: '', defaultExtras: ['ex_wong'] },
+      { id: 'sc_35', num: '#35', cat: '頒獎', title: '頒獎⑤ 最受歡迎大獎', speaking: ['mc_fish', 'mc_fan', 'mc_yuki', 'sym_mouse'], hasAll: false, warning: '含 🐭 待確認；＋梁校長頒獎咪。', note: '', defaultExtras: ['ex_principal'] },
+      { id: 'sc_36', num: '#36', cat: '完場', title: '完場致謝（交返張潔婷老師）', speaking: ['mc_fish', 'mc_fan', 'sym_mouse'], hasAll: true, warning: '含 🐭 待確認；「張杰／潔婷」待核對；最後 all 揮手鞠躬。', note: '', defaultExtras: ['ex_cheung'] },
+    ];
+
+    /* ============================================================
+       2. App State & Local Persistence
+       ============================================================ */
+    function getOrCreateClientId() {
+      let id = localStorage.getItem(CLIENT_ID_KEY);
+      if (!id) {
+        id = 'c_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+        localStorage.setItem(CLIENT_ID_KEY, id);
+      }
+      return id;
+    }
+    const CLIENT_ID = getOrCreateClientId();
+
+    function createDefaultData() {
+      const mics = {};
+      MCS.forEach(m => { mics[m.id] = ''; });
+      const checklist = {};
+      CHECKLIST_ITEMS.forEach(c => { checklist[c.id] = false; });
+      const extras = {};
+      DEFAULT_EXTRAS.forEach(e => { extras[e.id] = { ...e }; });
+      return {
+        mics,
+        bindings: {
+          sym_x:     { target: '', ch: '' },
+          sym_mouse: { target: '', ch: '' },
+        },
+        extras,
+        sceneOverrides: {}, // { [sceneId]: { note: '', extras: { [extraId]: true/false } } }
+        checklist,
+        liveCursor: null,   // { index, by, at }
+        meta: { updatedAt: 0, updatedBy: '' },
+      };
+    }
+
+    let data = createDefaultData();
+    let syncCfg = {
+      dbUrl: '',
+      room: 'verdant-2026',
+      name: 'Mixer 控台',
+      auth: '',
+      readOnly: false,
+    };
+    let ui = {
+      tab: 'live',
+      activeIndex: 0,
+      search: '',
+      mcFilter: '',
+      warnOnly: false,
+      followCursor: false,
+      syncStatus: 'offline', // offline | connecting | live | polling | error
+      onlineCount: 0,
+      emptyCloudPrompt: false,
+      presence: {},
+    };
+
+    let sseSource = null;
+    let pollTimer = null;
+    let heartbeatTimer = null;
+    let sseFailCount = 0;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const def = createDefaultData();
+          data = {
+            ...def,
+            ...parsed,
+            mics: { ...def.mics, ...(parsed.mics || {}) },
+            bindings: {
+              sym_x: { ...def.bindings.sym_x, ...(parsed.bindings?.sym_x || {}) },
+              sym_mouse: { ...def.bindings.sym_mouse, ...(parsed.bindings?.sym_mouse || {}) },
+            },
+            extras: parsed.extras && Object.keys(parsed.extras).length ? parsed.extras : def.extras,
+            sceneOverrides: parsed.sceneOverrides || {},
+            checklist: { ...def.checklist, ...(parsed.checklist || {}) },
+          };
+        }
+      } catch (e) { console.warn('Local load error', e); }
+
+      try {
+        const rawCfg = localStorage.getItem(SYNC_CFG_KEY);
+        if (rawCfg) syncCfg = { ...syncCfg, ...JSON.parse(rawCfg) };
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* ignore */ }
+    }
+    function saveSyncCfg() {
+      try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg)); } catch (e) { /* ignore */ }
+    }
+
+    /* ============================================================
+       3. Utilities
+       ============================================================ */
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function toast(msg, type = 'ok') {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast' + (type === 'err' ? ' err' : type === 'info' ? ' info' : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; }, 2600);
+      setTimeout(() => el.remove(), 2900);
+    }
+    function parseDbUrl(input) {
+      let s = String(input || '').trim();
+      if (!s) return '';
+      const m = s.match(/databaseURL\s*[:=]\s*["'`](https?:\/\/[^"'`]+)["'`]/i);
+      if (m) s = m[1].trim();
+      else {
+        const u = s.match(/(https?:\/\/[a-zA-Z0-9.-]+\.(?:firebasedatabase\.app|firebaseio\.com)\/?)/i);
+        if (u) s = u[1];
+      }
+      return s.replace(/\/+$/, '');
+    }
+    function sanitizeRoom(r) {
+      const clean = String(r || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      return clean || 'verdant-2026';
+    }
+    function isReadOnly() { return !!syncCfg.readOnly; }
+    function mcById(id) { return MCS.find(m => m.id === id) || SYMBOLS[id] || null; }
+
+    function resolveChannel(id) {
+      if (id === 'sym_x' || id === 'sym_mouse') {
+        const b = data.bindings?.[id] || {};
+        if (b.target) return data.mics?.[b.target] || '';
+        return b.ch || '';
+      }
+      return data.mics?.[id] || '';
+    }
+
+    function resolveSceneActiveMap(scene) {
+      const map = new Set();
+      scene.speaking.forEach(id => {
+        if (id === 'sym_x' || id === 'sym_mouse') {
+          const t = data.bindings?.[id]?.target;
+          map.add(t || id);
+        } else {
+          map.add(id);
+        }
+      });
+      return map;
+    }
+
+    function formatMcShort(id) {
+      const m = mcById(id);
+      if (!m) return id;
+      const ch = resolveChannel(id);
+      return `${m.emoji}${m.short}${ch ? ` [${ch}]` : ''}`;
+    }
+
+    function sceneHasWarning(s) {
+      return !!(s.warning || s.unassignedWarning);
+    }
+
+    function sceneNoteValue(scene) {
+      const ov = data.sceneOverrides?.[scene.id];
+      if (ov && typeof ov.note === 'string') return ov.note;
+      return scene.note || '';
+    }
+
+    function isExtraEnabled(scene, extraId) {
+      const ov = data.sceneOverrides?.[scene.id]?.extras;
+      if (ov && typeof ov[extraId] === 'boolean') return ov[extraId];
+      return scene.defaultExtras.includes(extraId);
+    }
+
+    /* ============================================================
+       4. Firebase RTDB REST + EventSource Sync Engine
+       ============================================================ */
+    function buildUrl(subPath = '') {
+      const base = parseDbUrl(syncCfg.dbUrl);
+      const room = sanitizeRoom(syncCfg.room);
+      const cleanSub = subPath ? '/' + subPath.replace(/^\/+/, '') : '';
+      const q = syncCfg.auth ? `?auth=${encodeURIComponent(syncCfg.auth)}` : '';
+      return `${base}/rooms/${room}${cleanSub}.json${q}`;
+    }
+
+    async function cloudWrite(subPath, value, method = 'PUT', summary = '') {
+      if (!syncCfg.dbUrl || ui.syncStatus === 'offline') return;
+      if (isReadOnly()) return;
+      try {
+        const res = await fetch(buildUrl(subPath), {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(value),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Update lightweight meta atomically
+        fetch(buildUrl('meta'), {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ updatedAt: Date.now(), updatedBy: syncCfg.name || '匿名裝置', summary }),
+        }).catch(() => {});
+      } catch (err) {
+        console.warn('Cloud write failed:', err);
+        setSyncStatus('error');
+        toast('雲端寫入失敗，已暫存本機', 'err');
+      }
+    }
+
+    function applyRemoteAtPath(relPath, val) {
+      const parts = relPath.replace(/^\/+/, '').split('/').filter(Boolean);
+      if (parts.length === 0) {
+        if (val === null) {
+          ui.emptyCloudPrompt = true;
+          renderBanners();
+          return;
+        }
+        ui.emptyCloudPrompt = false;
+        mergeFullRemote(val);
+        return;
+      }
+      const root = parts[0];
+      if (root === 'presence') {
+        if (parts.length === 1) ui.presence = val || {};
+        else if (parts.length === 2) {
+          if (val === null) delete ui.presence[parts[1]];
+          else ui.presence[parts[1]] = val;
+        }
+        updateOnlineCount();
+        return;
+      }
+      if (root === 'meta') {
+        data.meta = val || {};
+        return;
+      }
+      if (root === 'liveCursor') {
+        data.liveCursor = val;
+        handleIncomingCursor(val);
+        return;
+      }
+      // Generic deep assign for mics / bindings / extras / sceneOverrides / checklist
+      if (!['mics', 'bindings', 'extras', 'sceneOverrides', 'checklist'].includes(root)) return;
+      let cursor = data;
+      for (let i = 0; i < parts.length - 1; i++) {
+        const k = parts[i];
+        if (!cursor[k] || typeof cursor[k] !== 'object') cursor[k] = {};
+        cursor = cursor[k];
+      }
+      const last = parts[parts.length - 1];
+      if (val === null) delete cursor[last];
+      else cursor[last] = val;
+      saveLocal();
+      renderAll();
+    }
+
+    function mergeFullRemote(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      const def = createDefaultData();
+      if (remote.mics) data.mics = { ...def.mics, ...remote.mics };
+      if (remote.bindings) {
+        data.bindings = {
+          sym_x: { ...def.bindings.sym_x, ...(remote.bindings.sym_x || {}) },
+          sym_mouse: { ...def.bindings.sym_mouse, ...(remote.bindings.sym_mouse || {}) },
+        };
+      }
+      if (remote.extras) data.extras = remote.extras;
+      if (remote.sceneOverrides) data.sceneOverrides = remote.sceneOverrides;
+      if (remote.checklist) data.checklist = { ...def.checklist, ...remote.checklist };
+      if (remote.meta) data.meta = remote.meta;
+      if (remote.liveCursor) {
+        data.liveCursor = remote.liveCursor;
+        handleIncomingCursor(remote.liveCursor);
+      }
+      if (remote.presence) {
+        ui.presence = remote.presence;
+        updateOnlineCount();
+      }
+      saveLocal();
+      renderAll();
+    }
+
+    function handleIncomingCursor(cursor) {
+      if (!cursor || typeof cursor.index !== 'number') return;
+      const sc = SCENES[cursor.index];
+      if (!sc) return;
+      const banner = document.getElementById('banner-cursor');
+      if (ui.followCursor && cursor.index !== ui.activeIndex) {
+        ui.activeIndex = cursor.index;
+        renderAll();
+        toast(`📡 已跟隨主控跳轉至 ${sc.num}`, 'info');
+        banner.classList.add('hidden');
+      } else if (cursor.index !== ui.activeIndex) {
+        document.getElementById('banner-cursor-text').textContent = `📡 ${cursor.by || '控台'} 現正位於 ${sc.num} ${sc.title}`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function updateOnlineCount() {
+      const now = Date.now();
+      let count = 0;
+      Object.values(ui.presence || {}).forEach(p => {
+        if (p && now - (p.lastSeen || 0) < 75000) count++;
+      });
+      ui.onlineCount = Math.max(count, (ui.syncStatus === 'live' || ui.syncStatus === 'polling') ? 1 : 0);
+      renderSyncPill();
+    }
+
+    function sendHeartbeat() {
+      if (!syncCfg.dbUrl || (ui.syncStatus !== 'live' && ui.syncStatus !== 'polling')) return;
+      fetch(buildUrl(`presence/${CLIENT_ID}`), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: syncCfg.name || '同學', role: isReadOnly() ? '唯讀' : '控台', lastSeen: Date.now() }),
+      }).catch(() => {});
+    }
+
+    function setSyncStatus(status) {
+      ui.syncStatus = status;
+      renderSyncPill();
+      renderBanners();
+    }
+
+    function stopSyncConnections() {
+      if (sseSource) { sseSource.close(); sseSource = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
+    }
+
+    function startPollingFallback() {
+      if (pollTimer) return;
+      setSyncStatus('polling');
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(buildUrl());
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const val = await res.json();
+          if (val === null) ui.emptyCloudPrompt = true;
+          else { ui.emptyCloudPrompt = false; mergeFullRemote(val); }
+        } catch (e) {
+          setSyncStatus('error');
+        }
+      }, 4000);
+    }
+
+    async function connectSync(showSuccessToast = true) {
+      const cleanUrl = parseDbUrl(syncCfg.dbUrl);
+      if (!cleanUrl) {
+        toast('請先輸入有效的 Firebase Realtime Database URL', 'err');
+        return false;
+      }
+      syncCfg.dbUrl = cleanUrl;
+      syncCfg.room = sanitizeRoom(syncCfg.room);
+      saveSyncCfg();
+
+      stopSyncConnections();
+      sseFailCount = 0;
+      setSyncStatus('connecting');
+
+      try {
+        const res = await fetch(buildUrl());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const initial = await res.json();
+        if (initial === null) {
+          ui.emptyCloudPrompt = true;
+          toast('連線成功！雲端房間目前為空，可一鍵上傳本機資料', 'info');
+        } else {
+          ui.emptyCloudPrompt = false;
+          mergeFullRemote(initial);
+          if (showSuccessToast) toast(`🟢 已連線並同步房間「${syncCfg.room}」`);
+        }
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('error');
+        toast(`連線失敗：${err.message}（請檢查 URL 或資料庫規則）`, 'err');
+        return false;
+      }
+
+      // Heartbeat every 30s
+      sendHeartbeat();
+      heartbeatTimer = setInterval(sendHeartbeat, 30000);
+
+      // Start EventSource SSE stream
+      try {
+        sseSource = new EventSource(buildUrl());
+        sseSource.onopen = () => {
+          sseFailCount = 0;
+          if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+          setSyncStatus('live');
+        };
+        sseSource.addEventListener('put', e => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (payload && typeof payload.path === 'string') {
+              const prevBy = data.meta?.updatedBy;
+              applyRemoteAtPath(payload.path, payload.data);
+              if (payload.path.startsWith('/mics/') && prevBy && prevBy !== syncCfg.name) {
+                toast(`🔄 收到即時更新：咪序號已變更`, 'info');
+              }
+            }
+          } catch (_) { /* ignore */ }
+        });
+        sseSource.addEventListener('patch', e => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (payload && typeof payload.path === 'string' && payload.data && typeof payload.data === 'object') {
+              Object.entries(payload.data).forEach(([k, v]) => {
+                const full = (payload.path === '/' ? '' : payload.path) + '/' + k;
+                applyRemoteAtPath(full, v);
+              });
+            }
+          } catch (_) { /* ignore */ }
+        });
+        sseSource.addEventListener('cancel', () => {
+          stopSyncConnections();
+          setSyncStatus('error');
+          toast('雲端取消串流（權限不足）', 'err');
+        });
+        sseSource.addEventListener('auth_revoked', () => {
+          stopSyncConnections();
+          setSyncStatus('error');
+          toast('Auth Token 已失效', 'err');
+        });
+        sseSource.onerror = () => {
+          sseFailCount++;
+          if (sseFailCount >= 2) {
+            if (sseSource) { sseSource.close(); sseSource = null; }
+            startPollingFallback();
+          }
+        };
+      } catch (e) {
+        startPollingFallback();
+      }
+
+      setSyncStatus('live');
+      renderBanners();
+      return true;
+    }
+
+    async function uploadAllToCloud() {
+      if (!syncCfg.dbUrl) { toast('請先設定並連線 Firebase 網址', 'err'); return; }
+      if (isReadOnly()) { toast('目前為唯讀檢視模式，無法上傳', 'err'); return; }
+      try {
+        const payload = {
+          ...data,
+          meta: { updatedAt: Date.now(), updatedBy: syncCfg.name || 'Mixer 控台', summary: '整包上傳' },
+          presence: { ...ui.presence, [CLIENT_ID]: { name: syncCfg.name, role: '控台', lastSeen: Date.now() } },
+        };
+        const res = await fetch(buildUrl(), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        ui.emptyCloudPrompt = false;
+        renderBanners();
+        toast('☁️ 已將本機所有資料上傳至雲端！');
+      } catch (err) {
+        toast(`上傳失敗：${err.message}`, 'err');
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!syncCfg.dbUrl) { toast('請先設定並連線 Firebase 網址', 'err'); return; }
+      try {
+        const res = await fetch(buildUrl());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const val = await res.json();
+        if (val === null) {
+          ui.emptyCloudPrompt = true;
+          renderBanners();
+          toast('雲端房間目前為空', 'info');
+        } else {
+          ui.emptyCloudPrompt = false;
+          mergeFullRemote(val);
+          toast('🔄 已重新拉取最新雲端資料');
+        }
+      } catch (err) {
+        toast(`拉取失敗：${err.message}`, 'err');
+      }
+    }
+
+    function disconnectSync() {
+      stopSyncConnections();
+      ui.emptyCloudPrompt = false;
+      setSyncStatus('offline');
+      toast('已中斷雲端連線，切回單機離線模式', 'info');
+    }
+
+    function copyInviteLink(readOnly) {
+      const url = parseDbUrl(syncCfg.dbUrl);
+      if (!url) { toast('請先填入 Firebase Database URL', 'err'); return; }
+      const room = sanitizeRoom(syncCfg.room);
+      const base = location.href.split('?')[0].split('#')[0];
+      const link = `${base}?db=${encodeURIComponent(url)}&room=${encodeURIComponent(room)}${readOnly ? '&ro=1' : ''}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => {
+          toast(readOnly ? '🔒 已複製「唯讀」同學邀請連結' : '🔗 已複製「可編輯」邀請連結');
+        }).catch(() => fallbackCopy(link));
+      } else fallbackCopy(link);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('已複製邀請連結'); } catch (_) { toast('複製失敗', 'err'); }
+      ta.remove();
+    }
+
+    function parseUrlInviteParams() {
+      const sp = new URLSearchParams(location.search);
+      const db = sp.get('db');
+      const room = sp.get('room');
+      const ro = sp.get('ro');
+      if (db) {
+        syncCfg.dbUrl = parseDbUrl(db);
+        if (room) syncCfg.room = sanitizeRoom(room);
+        if (ro === '1') syncCfg.readOnly = true;
+        saveSyncCfg();
+        return true;
+      }
+      return false;
+    }
+
+    /* ============================================================
+       5. Rendering Functions
+       ============================================================ */
+    function renderSyncPill() {
+      const pill = document.getElementById('btn-sync-pill');
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      pill.className = 'sync-pill';
+      if (ui.syncStatus === 'live') {
+        pill.classList.add('live');
+        dot.textContent = '🟢';
+        label.textContent = `即時同步中（${ui.onlineCount || 1} 人在線）`;
+      } else if (ui.syncStatus === 'polling') {
+        pill.classList.add('warn');
+        dot.textContent = '🟡';
+        label.textContent = `輪詢同步中（${ui.onlineCount || 1} 人）`;
+      } else if (ui.syncStatus === 'connecting') {
+        pill.classList.add('warn');
+        dot.textContent = '🟡';
+        label.textContent = '連線中…';
+      } else if (ui.syncStatus === 'error') {
+        pill.classList.add('err');
+        dot.textContent = '🔴';
+        label.textContent = '連線異常';
+      } else {
+        dot.textContent = '⚪';
+        label.textContent = '單機離線';
+      }
+      document.getElementById('ro-indicator').classList.toggle('hidden', !isReadOnly());
+    }
+
+    function renderBanners() {
+      document.getElementById('banner-empty-cloud').classList.toggle('hidden', !ui.emptyCloudPrompt);
+    }
+
+    function renderBadges() {
+      const unset = MCS.filter(m => !data.mics[m.id]).length;
+      document.getElementById('badge-unset').textContent = unset > 0 ? `${unset}未填` : 'OK';
+      const done = CHECKLIST_ITEMS.filter(c => data.checklist[c.id]).length;
+      document.getElementById('badge-check').textContent = `${done}/${CHECKLIST_ITEMS.length}`;
+    }
+
+    function renderTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === ui.tab);
+      });
+      ['live', 'matrix', 'mics', 'checklist'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', ui.tab !== t);
+      });
+    }
+
+    function renderMcFilterPills() {
+      const wrap = document.getElementById('mc-filter-pills');
+      const allBtn = `<button type="button" class="pill ${!ui.mcFilter ? 'active' : ''}" data-mc-filter="">全部司儀</button>`;
+      const items = MCS.map(m => {
+        const ch = data.mics[m.id];
+        return `<button type="button" class="pill ${ui.mcFilter === m.id ? 'active' : ''}" data-mc-filter="${m.id}">${m.emoji} ${esc(m.short)}${ch ? ` [${esc(ch)}]` : ''}</button>`;
+      }).join('');
+      wrap.innerHTML = `<span style="font-size:11.5px;color:var(--text-mute);font-weight:700;">司儀反查：</span>` + allBtn + items;
+    }
+
+    function getFilteredScenes() {
+      const q = ui.search.trim().toLowerCase();
+      return SCENES.map((s, idx) => ({ s, idx })).filter(({ s }) => {
+        if (ui.warnOnly && !sceneHasWarning(s)) return false;
+        if (ui.mcFilter) {
+          const active = resolveSceneActiveMap(s);
+          if (!active.has(ui.mcFilter)) return false;
+        }
+        if (q) {
+          const hay = [
+            s.num, s.cat, s.title, s.warning || '', sceneNoteValue(s),
+            ...s.speaking.map(id => mcById(id)?.name || ''),
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderSceneList() {
+      const list = document.getElementById('scene-list');
+      const rows = getFilteredScenes();
+      if (rows.length === 0) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-mute);font-size:13px;">找不到符合條件的場次</div>`;
+        return;
+      }
+      list.innerHTML = rows.map(({ s, idx }) => {
+        const active = idx === ui.activeIndex;
+        const hasWarn = sceneHasWarning(s);
+        return `
+          <button type="button" class="scene-item ${active ? 'active' : ''}" data-select-idx="${idx}">
+            <div class="scene-item-top">
+              <div style="display:flex;align-items:center;gap:5px;">
+                <span class="scene-num">${s.num}</span>
+                <span class="cat-tag">${esc(s.cat)}</span>
+              </div>
+              ${hasWarn ? `<span class="warn-dot">⚠</span>` : ''}
+            </div>
+            <div class="scene-title-sm">${esc(s.title)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCuePanel() {
+      const scene = SCENES[ui.activeIndex] || SCENES[0];
+      const activeMap = resolveSceneActiveMap(scene);
+      const roAttr = isReadOnly() ? 'disabled' : '';
+
+      const onBadges = [];
+      activeMap.forEach(id => {
+        const m = mcById(id);
+        if (!m) return;
+        const ch = resolveChannel(id);
+        const isSym = id === 'sym_x' || id === 'sym_mouse';
+        onBadges.push(`
+          <span class="mc-badge ${isSym ? 'sym' : 'on'}">
+            <span>${m.emoji} ${esc(m.short)}</span>
+            <span class="ch-chip ${ch ? '' : 'empty'}">${ch ? esc(ch) : '未填'}</span>
+          </span>
+        `);
+      });
+
+      const offBadges = MCS.filter(m => !activeMap.has(m.id)).map(m => {
+        const ch = data.mics[m.id];
+        return `<span class="mc-badge off">${m.emoji} ${esc(m.short)}${ch ? ` <span class="mono" style="font-size:10px;">[${esc(ch)}]</span>` : ''}</span>`;
+      }).join('');
+
+      const extrasArr = Object.values(data.extras || {});
+      const extrasHtml = extrasArr.map(ex => {
+        const checked = isExtraEnabled(scene, ex.id);
+        return `
+          <label class="extra-check ${checked ? 'checked' : ''}">
+            <input type="checkbox" data-scene-extra="${ex.id}" ${checked ? 'checked' : ''} ${roAttr} />
+            <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              ${esc(ex.name)} ${ex.ch ? `<span class="mono" style="color:var(--accent);font-weight:800;">[${esc(ex.ch)}]</span>` : ''}
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('cue-panel').innerHTML = `
+        <div class="cue-header">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="scene-num" style="font-size:13px;">${scene.num}</span>
+              <span class="cat-tag">${esc(scene.cat)}</span>
+              ${scene.hasAll ? `<span class="pill" style="border-color:var(--amber-border);color:#fcd34d;background:var(--amber-soft);">🟡 含 All 齊聲</span>` : ''}
+              ${scene.unassignedWarning ? `<span class="warn-dot">未標記分工</span>` : ''}
+            </div>
+            <h2 class="cue-title">${esc(scene.title)}</h2>
+            <div class="cue-sub">場次進度：第 <strong class="tabular">${ui.activeIndex + 1}</strong> / ${SCENES.length} 場</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="quick-jump" class="select" style="width:155px;padding:6px 8px;font-size:12px;">
+              ${SCENES.map((s, i) => `<option value="${i}" ${i === ui.activeIndex ? 'selected' : ''}>${s.num} ${esc(s.title.slice(0, 12))}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        ${scene.warning ? `<div class="alert-box">⚠️ <strong>場次警告：</strong>${esc(scene.warning)}</div>` : ''}
+
+        <div>
+          <div class="section-label" style="color:#6ee7b7;">🟢 開咪發言（Active Mics）</div>
+          <div class="mc-grid">${onBadges.length ? onBadges.join('') : `<span style="font-size:12.5px;color:var(--text-mute);">本場無明確標記開咪司儀（請留意上方警告）</span>`}</div>
+        </div>
+
+        <div>
+          <div class="section-label" style="color:var(--text-mute);">⚪ 靜音 / 未發言（Mute）</div>
+          <div class="mc-grid">${offBadges}</div>
+        </div>
+
+        <div>
+          <div class="section-label" style="color:#7dd3fc;">🎚️ 額外老師 / 評判 / 嘉賓咪（勾選即同步）</div>
+          <div class="extras-checks">${extrasHtml}</div>
+        </div>
+
+        <div>
+          <div class="section-label" style="color:#fcd34d;">📝 現場備註（即時同步給全體裝置）</div>
+          <textarea id="scene-note-input" class="textarea" rows="3" placeholder="輸入現場 gain、站位、遞咪提醒或臨時改動..." ${roAttr}>${esc(sceneNoteValue(scene))}</textarea>
+        </div>
+      `;
+    }
+
+    function renderTransitionBar() {
+      const curIdx = ui.activeIndex;
+      const cur = SCENES[curIdx];
+      const prev = curIdx > 0 ? SCENES[curIdx - 1] : null;
+      document.getElementById('trans-cur-label').textContent = `${cur.num} ${cur.title}`;
+      document.getElementById('trans-prev-label').textContent = prev ? `對比上一場：${prev.num}` : '比較基準：無（首場）';
+      document.getElementById('btn-prev').disabled = curIdx <= 0;
+      document.getElementById('btn-next').disabled = curIdx >= SCENES.length - 1;
+
+      const curSet = resolveSceneActiveMap(cur);
+      const prevSet = prev ? resolveSceneActiveMap(prev) : new Set();
+      const up = [], down = [], hold = [];
+      curSet.forEach(id => { if (prevSet.has(id)) hold.push(formatMcShort(id)); else up.push(formatMcShort(id)); });
+      prevSet.forEach(id => { if (!curSet.has(id)) down.push(formatMcShort(id)); });
+
+      document.getElementById('trans-chips').innerHTML = `
+        <span class="trans-chip up" title="${esc(up.join('、'))}"><strong>🔺 新開:</strong> ${esc(up.length ? up.join('、') : '無')}</span>
+        <span class="trans-chip down" title="${esc(down.join('、'))}"><strong>🔻 可關:</strong> ${esc(down.length ? down.join('、') : '無')}</span>
+        <span class="trans-chip hold" title="${esc(hold.join('、'))}"><strong>— 維持:</strong> ${esc(hold.length ? hold.join('、') : '無')}</span>
+      `;
+    }
+
+    function renderMatrix() {
+      const cols = [...MCS, SYMBOLS.sym_x, SYMBOLS.sym_mouse];
+      const thead = `
+        <thead>
+          <tr>
+            <th class="sticky-col">場次</th>
+            ${cols.map(c => {
+              const ch = resolveChannel(c.id);
+              return `<th><div>${c.emoji}</div><div>${esc(c.short)}</div><div class="mono" style="font-size:10px;color:${ch ? 'var(--accent)' : 'var(--amber)'};">${ch ? esc(ch) : '未填'}</div></th>`;
+            }).join('')}
+          </tr>
+        </thead>
+      `;
+      const tbody = `
+        <tbody>
+          ${SCENES.map((s, idx) => `
+            <tr class="${idx === ui.activeIndex ? 'is-active' : ''}">
+              <td class="sticky-col" style="cursor:pointer;" data-jump-idx="${idx}">
+                <strong class="mono" style="color:var(--accent);">${s.num}</strong>
+                ${sceneHasWarning(s) ? `<span style="color:#fca5a5;">⚠</span>` : ''}
+                <span style="font-weight:700;">${esc(s.title)}</span>
+              </td>
+              ${cols.map(c => {
+                const isDirect = s.speaking.includes(c.id);
+                const isSym = c.id === 'sym_x' || c.id === 'sym_mouse';
+                if (isDirect) {
+                  return `<td class="${isSym ? 'cell-sym' : 'cell-on'}" data-jump-idx="${idx}">${isSym ? '?' : '●'}</td>`;
+                }
+                return `<td class="cell-off" data-jump-idx="${idx}">—</td>`;
+              }).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+      document.getElementById('matrix-table').innerHTML = thead + tbody;
+      document.getElementById('print-meta').textContent = `列印時間：${new Date().toLocaleString('zh-Hant-HK')}｜房間：${syncCfg.room}`;
+    }
+
+    function renderMicSetup() {
+      const roAttr = isReadOnly() ? 'disabled' : '';
+      const opts = (selected) => `<option value="">獨立麥克風 / 未指定</option>` + MCS.map(m => `<option value="${m.id}" ${selected === m.id ? 'selected' : ''}>${m.emoji} ${esc(m.name)}</option>`).join('');
+      document.getElementById('bind-x-select').innerHTML = opts(data.bindings.sym_x.target);
+      document.getElementById('bind-x-select').disabled = isReadOnly();
+      document.getElementById('bind-x-ch').value = data.bindings.sym_x.ch || '';
+      document.getElementById('bind-x-ch').disabled = isReadOnly() || !!data.bindings.sym_x.target;
+
+      document.getElementById('bind-m-select').innerHTML = opts(data.bindings.sym_mouse.target);
+      document.getElementById('bind-m-select').disabled = isReadOnly();
+      document.getElementById('bind-m-ch').value = data.bindings.sym_mouse.ch || '';
+      document.getElementById('bind-m-ch').disabled = isReadOnly() || !!data.bindings.sym_mouse.target;
+
+      document.getElementById('mc-setup-grid').innerHTML = MCS.map(m => `
+        <div class="host-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">${m.emoji} ${esc(m.name)}</strong>
+            <span style="font-size:10.5px;color:var(--text-mute);">${m.half === 1 ? '上' : '下'}</span>
+          </div>
+          <input class="input mono" type="text" data-mc-ch="${m.id}" value="${esc(data.mics[m.id] || '')}" placeholder="如 CH01" ${roAttr} />
+        </div>
+      `).join('');
+
+      const extrasArr = Object.values(data.extras || {});
+      document.getElementById('extras-table').innerHTML = `
+        <thead>
+          <tr>
+            <th style="width:110px;">CH / 序號</th>
+            <th>名稱 / 對象</th>
+            <th style="width:140px;">崗位</th>
+            <th>備註</th>
+            <th style="width:70px;">操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${extrasArr.map(ex => `
+            <tr>
+              <td><input class="input mono" style="padding:5px 7px;font-size:11.5px;" data-ex-id="${ex.id}" data-ex-field="ch" value="${esc(ex.ch || '')}" placeholder="CH" ${roAttr} /></td>
+              <td><input class="input" style="padding:5px 7px;font-size:11.5px;" data-ex-id="${ex.id}" data-ex-field="name" value="${esc(ex.name || '')}" ${roAttr} /></td>
+              <td><input class="input" style="padding:5px 7px;font-size:11.5px;" data-ex-id="${ex.id}" data-ex-field="role" value="${esc(ex.role || '')}" ${roAttr} /></td>
+              <td><input class="input" style="padding:5px 7px;font-size:11.5px;" data-ex-id="${ex.id}" data-ex-field="note" value="${esc(ex.note || '')}" ${roAttr} /></td>
+              <td><button class="btn btn-danger btn-sm" type="button" data-del-extra="${ex.id}" ${roAttr}>刪</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      `;
+
+      // Disable batch/clear/add/reset if readOnly
+      ['btn-batch-ch', 'btn-clear-ch', 'btn-add-extra', 'btn-reset-all'].forEach(id => {
+        document.getElementById(id).disabled = isReadOnly();
+      });
+
+      // Workload Bars
+      const counts = MCS.map(m => {
+        let c = 0;
+        SCENES.forEach(s => { if (resolveSceneActiveMap(s).has(m.id)) c++; });
+        return { m, c, pct: Math.round((c / SCENES.length) * 100) };
+      });
+      document.getElementById('stats-bars').innerHTML = counts.map(({ m, c, pct }) => `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+            <span><strong>${m.emoji} ${esc(m.name)}</strong> <span style="color:var(--text-mute);">(${m.half === 1 ? '上半場' : '下半場'})</span></span>
+            <span class="tabular"><strong style="color:var(--accent);">${c}</strong> / ${SCENES.length} 場 (${pct}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;${m.half === 2 ? 'background:linear-gradient(90deg,#38bdf8,#818cf8);' : ''}"></div></div>
+        </div>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      const done = CHECKLIST_ITEMS.filter(c => data.checklist[c.id]).length;
+      const pct = Math.round((done / CHECKLIST_ITEMS.length) * 100);
+      document.getElementById('check-progress-text').textContent = `已完成 ${done} / ${CHECKLIST_ITEMS.length} (${pct}%)`;
+      document.getElementById('check-progress-bar').style.width = `${pct}%`;
+      const roAttr = isReadOnly() ? 'disabled' : '';
+      document.getElementById('checklist-items').innerHTML = CHECKLIST_ITEMS.map(c => {
+        const checked = !!data.checklist[c.id];
+        return `
+          <label class="check-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-check-id="${c.id}" ${checked ? 'checked' : ''} ${roAttr} style="margin-top:3px;width:16px;height:16px;accent-color:var(--accent);" />
+            <span class="check-text" style="font-size:13px;">${esc(c.text)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderSyncPill();
+      renderBanners();
+      renderBadges();
+      renderTabs();
+      renderMcFilterPills();
+      renderSceneList();
+      renderCuePanel();
+      renderTransitionBar();
+      renderMatrix();
+      renderMicSetup();
+      renderChecklist();
+    }
+
+    /* ============================================================
+       6. Export / Import Helpers
+       ============================================================ */
+    function exportCSV() {
+      const headers = ['場次', '類別', '標題', ...MCS.map(m => `${m.emoji}${m.short}${data.mics[m.id] ? `[${data.mics[m.id]}]` : ''}`), '❌', '🐭', '警告', '現場備註'];
+      const rows = SCENES.map(s => {
+        const active = resolveSceneActiveMap(s);
+        return [
+          s.num, s.cat, s.title,
+          ...MCS.map(m => active.has(m.id) ? '開咪' : ''),
+          s.speaking.includes('sym_x') ? '待確認' : '',
+          s.speaking.includes('sym_mouse') ? '待確認' : '',
+          s.warning || '',
+          sceneNoteValue(s),
+        ];
+      });
+      const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), '青蔓啟航_音響麥克風總表.csv');
+      toast('📥 已匯出 CSV');
+    }
+    function exportJSON() {
+      downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), '青蔓啟航_Mixer備份.json');
+      toast('💾 已匯出 JSON 備份');
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* ============================================================
+       7. Event Binding
+       ============================================================ */
+    function bindEvents() {
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.tab = btn.dataset.tab;
+          renderTabs();
+        });
+      });
+
+      // Sync modal open/close
+      const modal = document.getElementById('sync-modal');
+      const openModal = () => {
+        document.getElementById('sync-db-url').value = syncCfg.dbUrl || '';
+        document.getElementById('sync-room').value = syncCfg.room || 'verdant-2026';
+        document.getElementById('sync-name').value = syncCfg.name || '';
+        document.getElementById('sync-auth').value = syncCfg.auth || '';
+        document.getElementById('sync-mode').value = syncCfg.readOnly ? 'ro' : 'edit';
+        modal.classList.remove('hidden');
+      };
+      document.getElementById('btn-sync-pill').addEventListener('click', openModal);
+      document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+
+      const readModalIntoCfg = () => {
+        syncCfg.dbUrl = parseDbUrl(document.getElementById('sync-db-url').value);
+        syncCfg.room = sanitizeRoom(document.getElementById('sync-room').value);
+        syncCfg.name = document.getElementById('sync-name').value.trim() || 'Mixer 控台';
+        syncCfg.auth = document.getElementById('sync-auth').value.trim();
+        syncCfg.readOnly = document.getElementById('sync-mode').value === 'ro';
+        saveSyncCfg();
+        renderAll();
+      };
+      document.getElementById('btn-sync-connect').addEventListener('click', async () => {
+        readModalIntoCfg();
+        const ok = await connectSync(true);
+        if (ok) modal.classList.add('hidden');
+      });
+      document.getElementById('btn-sync-upload').addEventListener('click', () => { readModalIntoCfg(); uploadAllToCloud(); });
+      document.getElementById('btn-sync-pull').addEventListener('click', () => { readModalIntoCfg(); pullFromCloud(); });
+      document.getElementById('btn-sync-disconnect').addEventListener('click', () => { disconnectSync(); modal.classList.add('hidden'); });
+      document.getElementById('btn-copy-edit-link').addEventListener('click', () => { readModalIntoCfg(); copyInviteLink(false); });
+      document.getElementById('btn-copy-ro-link').addEventListener('click', () => { readModalIntoCfg(); copyInviteLink(true); });
+
+      document.getElementById('btn-banner-upload').addEventListener('click', uploadAllToCloud);
+      document.getElementById('btn-banner-dismiss-cloud').addEventListener('click', () => {
+        ui.emptyCloudPrompt = false; renderBanners();
+      });
+
+      // Live Cursor Follow & Push
+      document.getElementById('btn-follow-cursor').addEventListener('click', e => {
+        ui.followCursor = !ui.followCursor;
+        e.currentTarget.textContent = `📡 跟隨主控：${ui.followCursor ? '開' : '關'}`;
+        e.currentTarget.classList.toggle('active', ui.followCursor);
+        if (ui.followCursor && data.liveCursor) handleIncomingCursor(data.liveCursor);
+      });
+      document.getElementById('btn-push-cursor').addEventListener('click', () => {
+        if (isReadOnly()) { toast('唯讀模式無法推播場次', 'err'); return; }
+        const cur = { index: ui.activeIndex, by: syncCfg.name || 'Mixer 控台', at: Date.now() };
+        data.liveCursor = cur;
+        saveLocal();
+        cloudWrite('liveCursor', cur, 'PUT', `推播 ${SCENES[ui.activeIndex].num}`);
+        toast(`📡 已推播 ${SCENES[ui.activeIndex].num} 給連線裝置`);
+      });
+      document.getElementById('btn-jump-cursor').addEventListener('click', () => {
+        if (data.liveCursor && typeof data.liveCursor.index === 'number') {
+          ui.activeIndex = data.liveCursor.index;
+          document.getElementById('banner-cursor').classList.add('hidden');
+          renderAll();
+        }
+      });
+
+      // Search & Filters
+      document.getElementById('search-input').addEventListener('input', e => {
+        ui.search = e.target.value; renderSceneList();
+      });
+      document.getElementById('btn-filter-warn').addEventListener('click', e => {
+        ui.warnOnly = !ui.warnOnly;
+        e.currentTarget.classList.toggle('warn-active', ui.warnOnly);
+        renderSceneList();
+      });
+
+      // Prev / Next
+      const stepScene = d => {
+        const next = Math.max(0, Math.min(SCENES.length - 1, ui.activeIndex + d));
+        if (next === ui.activeIndex) return;
+        ui.activeIndex = next;
+        renderSceneList(); renderCuePanel(); renderTransitionBar(); renderMatrix();
+      };
+      document.getElementById('btn-prev').addEventListener('click', () => stepScene(-1));
+      document.getElementById('btn-next').addEventListener('click', () => stepScene(1));
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', e => {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight') stepScene(1);
+        else if (e.key === 'ArrowLeft') stepScene(-1);
+        else if (e.key === '/') {
+          e.preventDefault();
+          ui.tab = 'live'; renderTabs();
+          document.getElementById('search-input').focus();
+        }
+      });
+
+      // Delegated clicks
+      document.body.addEventListener('click', e => {
+        const mcPill = e.target.closest('[data-mc-filter]');
+        if (mcPill) {
+          ui.mcFilter = mcPill.dataset.mcFilter;
+          renderMcFilterPills(); renderSceneList();
+          return;
+        }
+        const selItem = e.target.closest('[data-select-idx]');
+        if (selItem) {
+          ui.activeIndex = Number(selItem.dataset.selectIdx);
+          renderSceneList(); renderCuePanel(); renderTransitionBar(); renderMatrix();
+          return;
+        }
+        const jumpCell = e.target.closest('[data-jump-idx]');
+        if (jumpCell) {
+          ui.activeIndex = Number(jumpCell.dataset.jumpIdx);
+          ui.tab = 'live';
+          renderAll();
+          return;
+        }
+        const delEx = e.target.closest('[data-del-extra]');
+        if (delEx && !isReadOnly()) {
+          const id = delEx.dataset.delExtra;
+          delete data.extras[id];
+          saveLocal();
+          cloudWrite(`extras/${id}`, null, 'DELETE', '刪除額外咪');
+          renderAll();
+        }
+      });
+
+      // Delegated change & input
+      document.body.addEventListener('change', e => {
+        if (e.target.id === 'quick-jump') {
+          ui.activeIndex = Number(e.target.value);
+          renderSceneList(); renderCuePanel(); renderTransitionBar(); renderMatrix();
+          return;
+        }
+        if (e.target.dataset.sceneExtra && !isReadOnly()) {
+          const sc = SCENES[ui.activeIndex];
+          const exId = e.target.dataset.sceneExtra;
+          if (!data.sceneOverrides[sc.id]) data.sceneOverrides[sc.id] = {};
+          if (!data.sceneOverrides[sc.id].extras) data.sceneOverrides[sc.id].extras = {};
+          data.sceneOverrides[sc.id].extras[exId] = e.target.checked;
+          saveLocal();
+          cloudWrite(`sceneOverrides/${sc.id}/extras/${exId}`, e.target.checked, 'PUT', `${sc.num} 額外咪`);
+          renderCuePanel();
+          return;
+        }
+        if (e.target.dataset.checkId && !isReadOnly()) {
+          const id = e.target.dataset.checkId;
+          data.checklist[id] = e.target.checked;
+          saveLocal();
+          cloudWrite(`checklist/${id}`, e.target.checked, 'PUT', `勾選 ${id}`);
+          renderChecklist(); renderBadges();
+          return;
+        }
+        if (e.target.id === 'bind-x-select' && !isReadOnly()) {
+          data.bindings.sym_x.target = e.target.value;
+          saveLocal();
+          cloudWrite('bindings/sym_x/target', e.target.value, 'PUT', '改綁 ❌');
+          renderAll();
+          return;
+        }
+        if (e.target.id === 'bind-m-select' && !isReadOnly()) {
+          data.bindings.sym_mouse.target = e.target.value;
+          saveLocal();
+          cloudWrite('bindings/sym_mouse/target', e.target.value, 'PUT', '改綁 🐭');
+          renderAll();
+        }
+      });
+
+      let noteTimer = null;
+      document.body.addEventListener('input', e => {
+        if (e.target.id === 'scene-note-input' && !isReadOnly()) {
+          const sc = SCENES[ui.activeIndex];
+          if (!data.sceneOverrides[sc.id]) data.sceneOverrides[sc.id] = {};
+          data.sceneOverrides[sc.id].note = e.target.value;
+          saveLocal();
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(() => {
+            cloudWrite(`sceneOverrides/${sc.id}/note`, e.target.value, 'PUT', `${sc.num} 備註`);
+          }, 400);
+          return;
+        }
+        if (e.target.dataset.mcCh && !isReadOnly()) {
+          const id = e.target.dataset.mcCh;
+          data.mics[id] = e.target.value.trim();
+          saveLocal();
+          cloudWrite(`mics/${id}`, data.mics[id], 'PUT', `設定 ${id}`);
+          renderBadges(); renderMcFilterPills(); renderCuePanel(); renderTransitionBar(); renderMatrix();
+          return;
+        }
+        if (e.target.id === 'bind-x-ch' && !isReadOnly()) {
+          data.bindings.sym_x.ch = e.target.value.trim();
+          saveLocal();
+          cloudWrite('bindings/sym_x/ch', data.bindings.sym_x.ch, 'PUT', '設定 ❌ CH');
+          renderCuePanel(); renderTransitionBar(); renderMatrix();
+          return;
+        }
+        if (e.target.id === 'bind-m-ch' && !isReadOnly()) {
+          data.bindings.sym_mouse.ch = e.target.value.trim();
+          saveLocal();
+          cloudWrite('bindings/sym_mouse/ch', data.bindings.sym_mouse.ch, 'PUT', '設定 🐭 CH');
+          renderCuePanel(); renderTransitionBar(); renderMatrix();
+          return;
+        }
+        if (e.target.dataset.exId && !isReadOnly()) {
+          const id = e.target.dataset.exId;
+          const f = e.target.dataset.exField;
+          if (data.extras[id]) {
+            data.extras[id][f] = e.target.value;
+            saveLocal();
+            cloudWrite(`extras/${id}/${f}`, e.target.value, 'PUT', '更新額外咪');
+            renderCuePanel();
+          }
+        }
+      });
+
+      // Setup actions
+      document.getElementById('btn-batch-ch').addEventListener('click', () => {
+        if (isReadOnly()) return;
+        MCS.forEach((m, i) => { data.mics[m.id] = `CH${String(i + 1).padStart(2, '0')}`; });
+        saveLocal();
+        cloudWrite('mics', data.mics, 'PUT', '批次填入 CH01–CH10');
+        renderAll();
+        toast('⚡ 已批次填入 CH01–CH10');
+      });
+      document.getElementById('btn-clear-ch').addEventListener('click', () => {
+        if (isReadOnly() || !confirm('確定要清空 10 位司儀的 CH 序號？')) return;
+        MCS.forEach(m => { data.mics[m.id] = ''; });
+        saveLocal();
+        cloudWrite('mics', data.mics, 'PUT', '清空序號');
+        renderAll();
+        toast('已清空所有司儀序號', 'info');
+      });
+      document.getElementById('btn-add-extra').addEventListener('click', () => {
+        if (isReadOnly()) return;
+        const id = 'ex_' + Date.now().toString(36);
+        const item = { id, ch: '', name: '新額外咪槽位', role: '嘉賓', note: '' };
+        data.extras[id] = item;
+        saveLocal();
+        cloudWrite(`extras/${id}`, item, 'PUT', '新增額外咪');
+        renderAll();
+      });
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        if (isReadOnly() || !confirm('確定重置回原始預設資料？（會覆蓋現有序號、備註與勾選）')) return;
+        data = createDefaultData();
+        saveLocal();
+        cloudWrite('', { ...data, meta: { updatedAt: Date.now(), updatedBy: syncCfg.name } }, 'PUT', '重置預設');
+        renderAll();
+        toast('已重置為原始預設資料', 'info');
+      });
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+      document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+      document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+      document.getElementById('input-import-json').addEventListener('change', e => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            mergeFullRemote(parsed);
+            toast('📂 已成功匯入 JSON 備份');
+          } catch { toast('JSON 格式無效', 'err'); }
+        };
+        r.readAsText(f);
+        e.target.value = '';
+      });
+    }
+
+    /* ============================================================
+       8. Init
+       ============================================================ */
+    loadLocal();
+    const hasInvite = parseUrlInviteParams();
+    bindEvents();
+    renderAll();
+    if (hasInvite || syncCfg.dbUrl) {
+      connectSync(false);
+    }
+  })();
+  </script>
+</body>
+</html>
