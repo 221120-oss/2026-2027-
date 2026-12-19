@@ -10,7 +10,7 @@
       try {
         var t = window.localStorage.getItem('verdant_mixer_v6_ui_theme');
         var m = window.localStorage.getItem('verdant_mixer_v6_ui_motion');
-        if (t === 'glass' || t === 'classic') document.documentElement.setAttribute('data-theme', t);
+        if (t === 'light' || t === 'glass' || t === 'classic') document.documentElement.setAttribute('data-theme', t);
         if (m === 'reduced' || m === 'smooth') document.documentElement.setAttribute('data-motion', m);
       } catch (e) {}
     })();
@@ -541,7 +541,7 @@
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 38;
       height: calc(var(--bnav-h) + var(--safe-b)); padding-bottom: var(--safe-b);
       background: #0b121c; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
     }
     html[data-theme="glass"] .bottom-nav {
       left: 10px; right: 10px; bottom: max(4px, calc(var(--safe-b) * 0.4));
@@ -633,8 +633,8 @@
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #22c55e, #38bdf8); transition: width 0.35s var(--ease-fluid); }
 
     /* ===== Theme Preview Cards ===== */
-    .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 440px) { .theme-grid { grid-template-columns: 1fr; } }
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 520px) { .theme-grid { grid-template-columns: 1fr; } }
     .theme-card {
       text-align: left; border-radius: 16px; padding: 11px;
       border: 2px solid var(--border); background: var(--bg);
@@ -725,17 +725,150 @@
     /* ===== Print-safe Reset ===== */
     @media print {
       @page { size: A4 landscape; margin: 7mm; }
-      html, html[data-theme="glass"], body, html[data-theme="glass"] body {
+      html, html[data-theme="glass"], html[data-theme="light"], body, html[data-theme="glass"] body, html[data-theme="light"] body {
         background: #fff !important; color: #000 !important;
       }
       .topbar, .bottom-nav, .trans-bar, .banner, .overlay, .toast-wrap, .no-print { display: none !important; }
       main { padding: 0 !important; max-width: none !important; }
-      #tab-live, #tab-mics, #tab-audit, #tab-checklist { display: none !important; }
+      #tab-live, #tab-mics, #tab-audit, #tab-checklist, #tab-admin { display: none !important; }
       #tab-matrix { display: block !important; }
       .matrix-wrap { max-height: none !important; overflow: visible !important; border: none !important; box-shadow: none !important; }
       table.matrix th, table.matrix td { border: 1px solid #94a3b8 !important; color: #000 !important; background: #fff !important; font-size: 8.5px !important; padding: 3px !important; }
       table.matrix th.scol, table.matrix td.scol { position: static !important; }
     }
+
+    /* ===== Semantic Ink Tokens + 明亮白底主題 + 管理分頁 ===== */
+    :root {
+      --on-ink: #86efac;
+      --cyan-ink: #7dd3fc;
+      --cyan-ink-soft: #bae6fd;
+      --amber-ink: #fcd34d;
+      --red-ink: #fca5a5;
+      --gold-ink: #fef08a;
+      --mute-ink: #cbd5e1;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-2: #f1f5f9;
+      --card-3: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --dim: #475569;
+      --mute: #64748b;
+
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --green-border: #4ade80;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --red-border: #f87171;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-border: #fbbf24;
+      --gold: #eab308;
+      --gold-soft: #fef9c3;
+      --gold-border: #ca8a04;
+      --cyan: #0284c7;
+      --cyan-soft: #e0f2fe;
+      --cyan-border: #38bdf8;
+
+      --on-ink: #15803d;
+      --cyan-ink: #0369a1;
+      --cyan-ink-soft: #075985;
+      --amber-ink: #b45309;
+      --red-ink: #b91c1c;
+      --gold-ink: #854d0e;
+      --mute-ink: #334155;
+      --glass-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.95); border-bottom-color: #cbd5e1; box-shadow: 0 1px 6px rgba(15, 23, 42, 0.06); }
+    html[data-theme="light"] .chip-btn.name-chip,
+    html[data-theme="light"] .btn-cyan,
+    html[data-theme="light"] .tb-btn.active,
+    html[data-theme="light"] .cat-tag,
+    html[data-theme="light"] .strip-tr.up,
+    html[data-theme="light"] .tag-up,
+    html[data-theme="light"] .diff-up,
+    html[data-theme="light"] .sb-saving,
+    html[data-theme="light"] .sb-remote,
+    html[data-theme="light"] .ptab.active,
+    html[data-theme="light"] .toast.info { color: #0369a1; }
+    html[data-theme="light"] .chip-btn.master-me { color: #854d0e; }
+    html[data-theme="light"] .chip-btn.master-other,
+    html[data-theme="light"] .banner-amber { color: #92400e; }
+    html[data-theme="light"] .banner-cyan { color: #075985; }
+    html[data-theme="light"] .banner-red { color: #991b1b; }
+    html[data-theme="light"] .chip-btn.sync-live,
+    html[data-theme="light"] .tb-btn.primary,
+    html[data-theme="light"] .pill.active,
+    html[data-theme="light"] .on-count-chip,
+    html[data-theme="light"] .ch-strip.is-on .strip-ch,
+    html[data-theme="light"] .zone-on .zone-head,
+    html[data-theme="light"] table.matrix td.c-on,
+    html[data-theme="light"] .sb-saved,
+    html[data-theme="light"] .role-pill.active { color: #15803d; }
+    html[data-theme="light"] .chip-btn.sync-warn,
+    html[data-theme="light"] .btn-amber,
+    html[data-theme="light"] .pill.warn,
+    html[data-theme="light"] .warn-tag,
+    html[data-theme="light"] .strip-tr.down,
+    html[data-theme="light"] .ch-big.empty,
+    html[data-theme="light"] .diff-dn,
+    html[data-theme="light"] .sb-editing { color: #b45309; }
+    html[data-theme="light"] .chip-btn.sync-err,
+    html[data-theme="light"] .btn-red,
+    html[data-theme="light"] .sb-error,
+    html[data-theme="light"] .err-msg,
+    html[data-theme="light"] .toast.err { color: #b91c1c; }
+    html[data-theme="light"] .dtab.active,
+    html[data-theme="light"] .btn-green,
+    html[data-theme="light"] .lamp-on,
+    html[data-theme="light"] .ch-big.on,
+    html[data-theme="light"] .mini-act-btn.done,
+    html[data-theme="light"] .nav-big.next { color: #ffffff; }
+    html[data-theme="light"] .tag-down,
+    html[data-theme="light"] .bnav-badge { background: #b45309; color: #ffffff; }
+    html[data-theme="light"] .btn:hover:not(:disabled) { background: var(--card-3); border-color: #94a3b8; }
+    html[data-theme="light"] .tb-btn.locked { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+    html[data-theme="light"] .ch-strip.is-mute,
+    html[data-theme="light"] .big-mic-card.mute,
+    html[data-theme="light"] table.matrix td.c-mute { background: #f8fafc; border-color: #cbd5e1; }
+    html[data-theme="light"] .ch-strip.is-on,
+    html[data-theme="light"] .zone-on { background: linear-gradient(180deg, #dcfce7, #ffffff); }
+    html[data-theme="light"] .zone-mute { border-color: #cbd5e1; background: linear-gradient(180deg, #f1f5f9, #ffffff); }
+    html[data-theme="light"] .zone-mute .zone-head { color: #334155; }
+    html[data-theme="light"] .lamp-mute,
+    html[data-theme="light"] .ch-big.mute,
+    html[data-theme="light"] .tag-hold { background: #e2e8f0; color: #334155; border-color: #94a3b8; }
+    html[data-theme="light"] .tag-mute { background: #475569; color: #ffffff; }
+    html[data-theme="light"] .big-mic-card.just-muted { background: #fffbeb; border-color: #d97706; }
+    html[data-theme="light"] .mini-act-btn { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+    html[data-theme="light"] .check-row.done { background: #f0fdf4; border-color: #4ade80; }
+    html[data-theme="light"] .trans-bar { background: rgba(255, 255, 255, 0.96); border-top-color: #cbd5e1; }
+    html[data-theme="light"] .bottom-nav { background: #ffffff; border-top-color: #cbd5e1; }
+    html[data-theme="light"] .overlay { background: rgba(15, 23, 42, 0.45); }
+    html[data-theme="light"] .overlay.force-top { background: rgba(15, 23, 42, 0.62); }
+    html[data-theme="light"] .diag-log { background: #f8fafc; color: #b91c1c; }
+    html[data-theme="light"] .toast { background: #ffffff; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14); }
+    html[data-theme="light"] .sw-bar { background: rgba(15, 23, 42, 0.12); }
+
+    #m-admin-fail, html[data-theme="light"] #m-admin-fail { background: var(--red); color: #ffffff; }
+
+    .sw-light { background: linear-gradient(135deg, #f8fafc, #e2e8f0); border-color: #cbd5e1; }
+    .sw-light .sw-bar { background: #cbd5e1; }
+    .sw-light .sw-bar.on { background: #16a34a; }
+
+    .admin-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+    .admin-kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .admin-kpi .k-label { font-size: 11.5px; color: var(--dim); font-weight: 700; }
+    .admin-kpi .k-val { font-size: 22px; font-weight: 900; line-height: 1.2; }
+    .admin-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    @media (max-width: 560px) { .admin-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .admin-badge-err { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--red-soft); border: 1px solid var(--red-border); color: var(--red-ink); }
+    .admin-badge-ok { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--green-soft); border: 1px solid var(--green-border); color: var(--on-ink); }
   </style>
 </head>
 <body>
@@ -756,11 +889,13 @@
       <button class="dtab" data-tab="mics" type="button">🎤 咪號 <span id="d-unset" class="tabular"></span></button>
       <button class="dtab" data-tab="audit" type="button">📋 紀錄</button>
       <button class="dtab" data-tab="checklist" type="button">✅ 清單 <span id="d-check" class="tabular"></span></button>
+      <button class="dtab" data-tab="admin" type="button">🛡️ 管理 <span id="d-admin-fail" class="tabular" style="color:var(--red-ink);"></span></button>
     </nav>
 
     <div class="topbar-right">
       <button id="btn-name-chip" class="chip-btn name-chip" type="button" title="點擊更改姓名與崗位">👤 未登入</button>
       <button id="btn-master-chip" class="chip-btn" type="button" title="指定或切換主控（需通行碼）">👑 主控</button>
+      <button id="btn-quick-theme" class="chip-btn icon-only" type="button" title="一鍵切換白底 / 深色">☀️</button>
       <button id="btn-open-settings" class="chip-btn icon-only" type="button" title="介面風格設置">🎨</button>
       <span id="ro-chip" class="lock-badge hidden" title="唯讀檢視模式">🔒</span>
       <button id="btn-sync-pill" class="chip-btn" type="button">⚪ 單機</button>
@@ -819,7 +954,7 @@
     <section id="tab-matrix" class="hidden">
       <div class="card no-print" style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div style="font-size:12px;color:var(--dim);display:flex;gap:12px;flex-wrap:wrap;">
-          <span><strong style="color:#86efac;">● ON</strong> 開咪</span>
+          <span><strong style="color:var(--on-ink);">● ON</strong> 開咪</span>
           <span><strong style="color:var(--mute);">—</strong> MUTE</span>
           <span>點擊任意格跳至該場</span>
         </div>
@@ -848,7 +983,7 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button id="btn-add-host" class="btn btn-cyan btn-sm" type="button">＋ 新增軌道</button>
-            <button id="btn-batch-ch" class="btn btn-green btn-sm" type="button">⚡ 一鍵 CH01–CH11</button>
+            <button id="btn-batch-ch" class="btn btn-green btn-sm" type="button">⚡ 一鍵 CH01–CH10</button>
             <button id="btn-clear-ch" class="btn btn-amber btn-sm" type="button">清空序號</button>
             <button id="btn-export-csv" class="btn btn-cyan btn-sm" type="button">匯出 CSV</button>
             <button id="btn-export-json" class="btn btn-sm" type="button">匯出 JSON</button>
@@ -857,24 +992,24 @@
           </div>
         </div>
 
-        <div class="card" style="border-color:var(--cyan-border);font-size:12.5px;color:#bae6fd;">
-          💡 已整合 2026 劇本完整 <strong>36 場</strong> 與 <strong>11 條麥克風軌道</strong>（含「司徒」獨立軌道 <span class="mono">mc_situ</span>、飯飯、曉霖）。任何人員名稱與 CH 序號都可在此或控台畫面即時修改，並自動同步至雲端；匯入 JSON 時亦會讓你選擇「保留現有 CH # 與備註」或「完全覆蓋」。
+        <div class="card" style="border-color:var(--cyan-border);font-size:12.5px;color:var(--cyan-ink-soft);">
+          💡 已整合 2026 劇本完整 <strong>36 場</strong> 與 <strong>10 條麥克風軌道</strong>（司徒／❌ 已併入琪祺 <span class="mono">mc_kei</span>、鍾俊朗＝Chester <span class="mono">mc_chester</span>、飯飯、曉霖）。任何人員名稱與 CH 序號都可在此或控台畫面即時修改，並自動同步至雲端；匯入 JSON 時亦會讓你選擇「保留現有 CH # 與備註」或「完全覆蓋」。
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <div style="font-size:14px;font-weight:900;" id="mc-grid-title">🎙️ 11 位司儀 / 麥克風軌道（名稱與 CH # 可即時修改）</div>
+            <div style="font-size:14px;font-weight:900;" id="mc-grid-title">🎙️ 10 位司儀 / 麥克風軌道（名稱與 CH # 可即時修改）</div>
             <span style="font-size:11.5px;color:var(--dim);">按 Enter 自動跳下一格 CH #</span>
           </div>
           <div class="setup-grid" id="mc-setup-grid"></div>
         </div>
 
         <details class="note-details">
-          <summary>▸ 舊代號備用改綁（已對應：❌ → 司徒、🐭 → 曉霖）</summary>
+          <summary>▸ 舊代號備用改綁（已對應：❌ → 琪祺（司徒）、🐭 → 曉霖）</summary>
           <div class="grid-2" style="margin-top:10px;">
             <div style="background:var(--bg);border:1px solid var(--amber-border);border-radius:12px;padding:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <strong style="font-size:13px;color:#fcd34d;">❌ 舊代號（sym_x）</strong>
+                <strong style="font-size:13px;color:var(--amber-ink);">❌ 舊代號（sym_x）</strong>
                 <span data-badge="bindings/sym_x/ch"></span>
               </div>
               <div style="display:flex;gap:6px;">
@@ -884,7 +1019,7 @@
             </div>
             <div style="background:var(--bg);border:1px solid var(--amber-border);border-radius:12px;padding:10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <strong style="font-size:13px;color:#fcd34d;">🐭 舊代號（sym_mouse）</strong>
+                <strong style="font-size:13px;color:var(--amber-ink);">🐭 舊代號（sym_mouse）</strong>
                 <span data-badge="bindings/sym_mouse/ch"></span>
               </div>
               <div style="display:flex;gap:6px;">
@@ -921,6 +1056,46 @@
         <div id="ck-list" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
     </section>
+
+    <!-- ===== 分頁 6：管理（在線監控、曾登入統計、錯誤次數追蹤） ===== -->
+    <section id="tab-admin" class="hidden">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div id="admin-kpi-grid" class="admin-kpi-grid"></div>
+
+        <div class="card" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <input id="admin-search" class="input" type="search" placeholder="搜尋姓名、裝置碼 DEV-XXXX、約略 IP 或錯誤原因..." style="flex:1;min-width:200px;" />
+          <select id="admin-sort" class="select" style="width:auto;">
+            <option value="recent">排序：最近活躍</option>
+            <option value="fails">排序：錯誤次數最多</option>
+            <option value="logins">排序：登入次數最多</option>
+          </select>
+          <button id="btn-admin-fail-only" class="pill" type="button">⚠️ 只看有錯誤紀錄</button>
+          <button id="btn-export-admin" class="btn btn-cyan btn-sm" type="button">匯出管理報告 CSV</button>
+          <button id="btn-admin-clear" class="btn btn-red btn-sm" type="button">清除紀錄（需通行碼）</button>
+        </div>
+
+        <div id="admin-clear-box" class="card hidden" style="border-color:var(--red-border);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span style="font-size:12.5px;color:var(--red-ink);font-weight:800;">請輸入主控通行碼以清除全部登入與錯誤紀錄：</span>
+          <input id="admin-clear-pin" class="input mono" type="password" placeholder="通行碼" style="width:140px;" autocomplete="off" />
+          <button id="btn-admin-clear-confirm" class="btn btn-red btn-sm" type="button">確認清除</button>
+          <button id="btn-admin-clear-cancel" class="btn btn-sm" type="button">取消</button>
+          <span id="admin-clear-err" class="err-msg hidden"></span>
+        </div>
+
+        <div class="admin-tabs">
+          <button id="atab-online" class="ptab active" type="button">🟢 目前在線 (0)</button>
+          <button id="atab-users" class="ptab" type="button">👥 曾登入統計 (0)</button>
+          <button id="atab-fails" class="ptab" type="button">⚠️ 錯誤明細 (0)</button>
+          <button id="atab-history" class="ptab" type="button">🕒 登入流水 (0)</button>
+        </div>
+
+        <div id="admin-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+        <div style="font-size:11.5px;color:var(--mute);">
+          安全原則：系統只記錄錯誤類型、時間、姓名與裝置碼，<strong>絕不會儲存輸入的密碼原文</strong>；約略 IP 僅在使用者勾選同意後以遮罩形式顯示。
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 固定底部轉場列 -->
@@ -939,6 +1114,7 @@
     <button class="bnav-btn" data-tab="mics" type="button"><span class="ico">🎤</span><span>咪號</span><span id="m-unset" class="bnav-badge hidden">0</span></button>
     <button class="bnav-btn" data-tab="audit" type="button"><span class="ico">📋</span><span>紀錄</span></button>
     <button class="bnav-btn" data-tab="checklist" type="button"><span class="ico">✅</span><span>清單</span></button>
+    <button class="bnav-btn" data-tab="admin" type="button"><span class="ico">🛡️</span><span>管理</span><span id="m-admin-fail" class="bnav-badge hidden">0</span></button>
   </nav>
 
   <!-- 介面風格設置 Modal（本機偏好，不同步雲端） -->
@@ -967,6 +1143,14 @@
           </div>
           <strong style="font-size:13.5px;">琉璃極簡</strong>
           <span style="font-size:11.5px;color:var(--dim);">磨砂玻璃質感、大圓角懸浮工具列與柔順過度曲線</span>
+        </button>
+        <button type="button" class="theme-card" data-pick-theme="light">
+          <div class="theme-swatch sw-light">
+            <div class="sw-bar on"></div>
+            <div class="sw-bar"></div>
+          </div>
+          <strong style="font-size:13.5px;">明亮白底</strong>
+          <span style="font-size:11.5px;color:var(--dim);">高對比白底深字，適合日間或明亮場地查看</span>
         </button>
       </div>
       <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -1048,15 +1232,14 @@
   <div id="modal-sync" class="overlay hidden">
     <div class="sheet">
       <div class="sheet-head">
-        <h2>☁️ 連線與在線名單</h2>
+        <h2>☁️ 連線設置</h2>
         <button id="btn-close-sync" class="btn btn-sm" type="button">✕</button>
       </div>
 
-      <div class="presence-tabs">
-        <button id="ptab-online" class="ptab active" type="button">🟢 目前在線 (0)</button>
-        <button id="ptab-history" class="ptab" type="button">🕒 全部曾登入紀錄 (0)</button>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--bg);">
+        <span id="sync-admin-summary" style="font-size:12.5px;color:var(--dim);font-weight:700;">目前在線 0 人 · 曾登入 0 裝置 · 錯誤 0 次</span>
+        <button id="btn-go-admin" class="btn btn-cyan btn-sm" type="button">🛡️ 開啟完整管理介面</button>
       </div>
-      <div id="presence-list" style="display:flex;flex-direction:column;gap:7px;max-height:220px;overflow-y:auto;"></div>
 
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--border);padding:8px 10px;border-radius:10px;">
         <span id="my-net-label" style="font-size:12px;color:var(--dim);">我的約略網路：尚未查詢</span>
@@ -1359,7 +1542,7 @@
       return [];
     }
 
-    /* ===== 3. Constants & 2026 Talent Show Data (11 tracks, 36 scenes) ===== */
+    /* ===== 3. Constants & 2026 Talent Show Data (10 tracks, 36 scenes) ===== */
     const LS_DATA_KEY = 'verdant_mixer_v6_data';
     const LS_CFG_KEY = 'verdant_mixer_v6_cfg';
     const LS_PROFILE_KEY = 'verdant_mixer_v6_profile';
@@ -1367,6 +1550,8 @@
     const SS_TABTAG_KEY = 'verdant_mixer_v6_tabtag';
     const LS_THEME_KEY = 'verdant_mixer_v6_ui_theme';
     const LS_MOTION_KEY = 'verdant_mixer_v6_ui_motion';
+    const LS_LOGIN_KEY = 'verdant_mixer_v6_login_events';
+    const LS_LOGIN_UNSYNCED_KEY = 'verdant_mixer_v6_login_unsynced';
     const MASTER_PIN = '180810';
 
     const ANON_WORDS = [
@@ -1405,13 +1590,8 @@
             "id": "mc_chester",
             "emoji": "🔵",
             "name": "Chester",
-            "half": 1
-      },
-      {
-            "id": "mc_situ",
-            "emoji": "⭐",
-            "name": "司徒",
-            "half": 1
+            "half": 1,
+            "alias": "鍾俊朗"
       },
       {
             "id": "mc_ding",
@@ -1441,7 +1621,8 @@
             "id": "mc_kei",
             "emoji": "🩵",
             "name": "琪祺",
-            "half": 2
+            "half": 2,
+            "alias": "司徒／棋棋"
       }
 ];
     const DEFAULT_SCENES = [
@@ -1463,7 +1644,7 @@
                   "mc_kei"
             ],
             "warn": "介紹完下半場 5 人退場",
-            "extraNote": "開場 10 位司儀（Fish、Yuki、萱萱、檸檬、Chester、丁丁、飯飯、曉霖、寶琦、琪祺）同台自我介紹；結束後下半場 5 人退場，準備將下半場全數 MUTE。司徒（mc_situ）本場未上場維持 MUTE。"
+            "extraNote": "開場 10 位司儀（Fish、Yuki、萱萱、檸檬、Chester／鍾俊朗、丁丁、飯飯、曉霖、寶琦、琪祺）同台自我介紹；結束後下半場 5 人退場，準備將下半場全數 MUTE（原司徒 mc_situ 已併入琪祺 mc_kei）。"
       },
       {
             "id": "s02",
@@ -1478,7 +1659,7 @@
                   "mc_chester"
             ],
             "warn": "劇本有 7 行未標講者（暫預設上半場 5 人 ON）",
-            "extraNote": "劇本僅標記 Yuki 1 行，其餘 7 行空白「：」未標講者，暫預設上半場 5 人全開。評判介紹（不佔主控咪）：馬莉安副校長、謝菀婷老師（台詞仍為 XXX）、庄諧老師（台詞仍為 xx）。"
+            "extraNote": "劇本僅標記 Yuki 1 行，其餘 7 行空白「：」未標講者，暫預設上半場 5 人全開（Chester／鍾俊朗在列，無司徒／琪祺；講者仍待最終確認）。評判介紹（不佔主控咪）：馬莉安副校長、謝菀婷老師（台詞仍為 XXX）、庄諧老師（台詞仍為 xx）。"
       },
       {
             "id": "s03",
@@ -1490,10 +1671,10 @@
                   "mc_yuki",
                   "mc_xuan",
                   "mc_lemon",
-                  "mc_situ"
+                  "mc_kei"
             ],
-            "warn": "司徒（原 ❌）登場，Chester 本場無台詞",
-            "extraNote": "劇本台詞：檸檬、Yuki、Fish、萱萱、司徒（原 ❌）；句尾含 All：有請。動作提示：司徒有轉圈出場及拿面具動作，留意手持/耳咪碰撞雜音。"
+            "warn": "琪祺（司徒／原 ❌）跨半場登場，Chester（鍾俊朗）本場無台詞",
+            "extraNote": "劇本台詞：檸檬、Yuki、Fish、萱萱、琪祺（司徒／原 ❌）；句尾含 All：有請。動作提示：琪祺（司徒）有轉圈出場及拿面具動作，留意手持/耳咪碰撞雜音。"
       },
       {
             "id": "s04",
@@ -1505,10 +1686,10 @@
                   "mc_yuki",
                   "mc_xuan",
                   "mc_lemon",
-                  "mc_situ"
+                  "mc_kei"
             ],
             "warn": "",
-            "extraNote": "劇本台詞：Fish、司徒（原 ❌）、Yuki、檸檬、萱萱；句尾含 All：有請。老師同台提示：5C 班聯同游文洁老師一齊上陣（確認是否需要額外老師咪）。"
+            "extraNote": "劇本台詞：Fish、琪祺（司徒／原 ❌）、Yuki、檸檬、萱萱；句尾含 All：有請。老師同台提示：5C 班聯同游文洁老師一齊上陣（確認是否需要額外老師咪）。"
       },
       {
             "id": "s05",
@@ -1520,10 +1701,10 @@
                   "mc_yuki",
                   "mc_xuan",
                   "mc_lemon",
-                  "mc_situ"
+                  "mc_kei"
             ],
             "warn": "劇本標記 (待改)",
-            "extraNote": "劇本原註 (待改)。台詞：檸檬、Yuki、司徒（原 ❌）、Fish、萱萱；句尾含 All：有請。老師同台提示：3D 同學聯同三位老師一齊上陣。動作提示：司徒戴黑超。"
+            "extraNote": "劇本原註 (待改)。台詞：檸檬、Yuki、琪祺（司徒／原 ❌）、Fish、萱萱；句尾含 All：有請。老師同台提示：3D 同學聯同三位老師一齊上陣。動作提示：琪祺（司徒）戴黑超。"
       },
       {
             "id": "s06",
@@ -1535,10 +1716,10 @@
                   "mc_yuki",
                   "mc_xuan",
                   "mc_lemon",
-                  "mc_situ"
+                  "mc_kei"
             ],
             "warn": "",
-            "extraNote": "劇本台詞：檸檬、Yuki、Fish、司徒（原 ❌）、萱萱；句尾含 All：有請。老師同台提示：4A 同學聯同三位老師一齊上陣。劇本中「摘星 babies」與「擇星 babies」字樣不一。"
+            "extraNote": "劇本台詞：檸檬、Yuki、Fish、琪祺（司徒／原 ❌）、萱萱；句尾含 All：有請。老師同台提示：4A 同學聯同三位老師一齊上陣。劇本中「摘星 babies」與「擇星 babies」字樣不一。"
       },
       {
             "id": "s07",
@@ -1553,7 +1734,7 @@
                   "mc_chester"
             ],
             "warn": "劇本 6 行皆未標講者（暫預設上半場 5 人 ON）",
-            "extraNote": "劇本 6 行全為空白「：」，暫預設上半場 5 人全開；司徒上場剛開，若不再上場記得關 MUTE！獨唱組評判介紹：miss Mendy、蕭敬斌老師、馮雅怡老師（中場寫「馮雅兒老師」，待確認）。"
+            "extraNote": "劇本 6 行全為空白「：」，暫預設上半場 5 人全開（Chester／鍾俊朗回歸，無司徒／琪祺；琪祺上場剛開，若不再上場記得關 MUTE！講者仍待最終確認）。獨唱組評判介紹：miss Mendy、蕭敬斌老師、馮雅怡老師（中場寫「馮雅兒老師」，待確認）。"
       },
       {
             "id": "s08",
@@ -1683,7 +1864,7 @@
                   "mc_chester"
             ],
             "warn": "",
-            "extraNote": "劇本台詞：檸檬、萱萱、Chester（☀️ 及 🌞）、Yuki；Fish 本場無獨立台詞（句尾含 All：有請）。"
+            "extraNote": "劇本台詞：檸檬、萱萱、Chester（鍾俊朗；☀️ 及 🌞）、Yuki；Fish 本場無獨立台詞（句尾含 All：有請）。"
       },
       {
             "id": "s17",
@@ -1960,11 +2141,11 @@
 ];
 
     const DEFAULT_CHECKLIST = [
-      { id: 'ck_01', text: '已確認 ❌（sym_x）為「司徒」，已設為第 11 條獨立軌道（mc_situ）' },
+      { id: 'ck_01', text: '已確認 ❌（sym_x）為「司徒」，已併入「琪祺（mc_kei）」軌道（全場共 10 軌）' },
       { id: 'ck_02', text: '已確認 🐭（sym_mouse）為「曉霖（黃曉琳）」（mc_lin）' },
       { id: 'ck_03', text: '補標 #02 班際開場及評判介紹的 7 行未標講者與 X X X / xx' },
       { id: 'ck_04', text: '補標 #07 獨唱組開場及評判介紹的 6 行未標講者' },
-      { id: 'ck_05', text: '完成全部 11 條軌道實體 CH 序號對照（司徒可視現場獨立或共用）' },
+      { id: 'ck_05', text: '完成全部 10 條軌道實體 CH 序號對照' },
       { id: 'ck_06', text: '核對 #05（3D）與 #09（紅綠燈）標記「(待改)」的最終稿' },
       { id: 'ck_07', text: '修正 #31 班際英文歌唱頒獎口誤（「獨唱組季軍」應改班際組）' },
       { id: 'ck_08', text: '核對老師姓名寫法：王/黃敏慧、馮雅怡/馮雅兒、張杰婷/張潔婷、Mendy/Mandy' },
@@ -2042,7 +2223,7 @@
         hosts: DEFAULT_HOSTS.map(h => ({ ...h })),
         scenes: DEFAULT_SCENES.map(s => ({ ...s, active: s.active.slice() })),
         mics,
-        bindings: { sym_x: { target: 'mc_situ', ch: '' }, sym_mouse: { target: 'mc_lin', ch: '' } },
+        bindings: { sym_x: { target: 'mc_kei', ch: '' }, sym_mouse: { target: 'mc_lin', ch: '' } },
         notes: {},
         checklist,
       };
@@ -2066,11 +2247,13 @@
           if (!isSafeKey(hid) || seen.has(hid)) hid = `mc_${i}_${genHex4()}`;
           seen.add(hid);
           const defH = DEFAULT_HOSTS.find(dh => dh.id === hid) || DEFAULT_HOSTS[i];
+          const aliasVal = String(h.alias || (defH && defH.alias) || '');
           return {
             id: hid,
             emoji: String(h.emoji || (defH && defH.emoji) || '🎤'),
             name: String(h.name || (defH && defH.name) || `軌道 ${i + 1}`),
             half: Number(h.half) === 2 ? 2 : 1,
+            ...(aliasVal ? { alias: aliasVal } : {}),
           };
         });
       }
@@ -2142,6 +2325,9 @@
     let currentScene = { idx: 0, by: '', ts: 0 };
     let presenceMap = {};
     let auditLogMap = {};
+    let loginEventsMap = {};
+    let unsyncedLoginKeys = [];
+    let lastDarkTheme = 'classic';
     let pendingImportRaw = null;
 
     let ui = {
@@ -2167,7 +2353,11 @@
       masterPendingPush: false,
       diagOpen: false,
       faderChecks: {},
-      theme: safeLSGet(LS_THEME_KEY) === 'glass' ? 'glass' : 'classic',
+      theme: (['light', 'glass', 'classic'].includes(safeLSGet(LS_THEME_KEY)) ? safeLSGet(LS_THEME_KEY) : 'classic'),
+      adminTab: 'online',
+      adminSearch: '',
+      adminSort: 'recent',
+      adminFailOnly: false,
       motion: safeLSGet(LS_MOTION_KEY) === 'reduced' ? 'reduced' : 'smooth',
     };
 
@@ -2197,6 +2387,7 @@
     function hasMaster() { return !!(masterControl && masterControl.clientId); }
 
     function applyThemePrefs() {
+      if (ui.theme === 'glass' || ui.theme === 'classic') lastDarkTheme = ui.theme;
       document.documentElement.setAttribute('data-theme', ui.theme);
       document.documentElement.setAttribute('data-motion', ui.motion);
       document.querySelectorAll('[data-pick-theme]').forEach(b => {
@@ -2205,6 +2396,11 @@
       document.querySelectorAll('[data-pick-motion]').forEach(b => {
         b.classList.toggle('btn-green', b.dataset.pickMotion === ui.motion);
       });
+      const qt = document.getElementById('btn-quick-theme');
+      if (qt) {
+        qt.textContent = ui.theme === 'light' ? '🌙' : '☀️';
+        qt.title = ui.theme === 'light' ? '切回深色介面' : '切換至明亮白底介面';
+      }
     }
 
     function validateAndParseDbUrl(raw) {
@@ -2243,6 +2439,26 @@
     function saveProfile() { safeLSSet(LS_PROFILE_KEY, JSON.stringify(profile)); }
 
     function loadLocal() {
+      try {
+        const le = safeLSGet(LS_LOGIN_KEY);
+        if (le) {
+          const parsedLe = JSON.parse(le);
+          if (parsedLe && typeof parsedLe === 'object' && !Array.isArray(parsedLe)) {
+            const safeLe = {};
+            Object.keys(parsedLe).filter(isSafeKey).forEach(k => {
+              if (parsedLe[k] && typeof parsedLe[k] === 'object') safeLe[k] = parsedLe[k];
+            });
+            loginEventsMap = safeLe;
+          }
+        }
+        const lu = safeLSGet(LS_LOGIN_UNSYNCED_KEY);
+        if (lu) {
+          const parsedLu = JSON.parse(lu);
+          if (Array.isArray(parsedLu)) {
+            unsyncedLoginKeys = parsedLu.filter(k => isSafeKey(k) && loginEventsMap[k]);
+          }
+        }
+      } catch (e) { logDiag('loadLocal loginEvents: ' + e.message); }
       try { const r = safeLSGet(LS_DATA_KEY); if (r) data = sanitizeData(JSON.parse(r)); } catch (e) { logDiag('loadLocal data: ' + e.message); }
       try {
         const c = safeLSGet(LS_CFG_KEY);
@@ -2379,7 +2595,7 @@
         return `
           <div class="audit-row">
             <div class="audit-top">
-              <div><strong style="color:#bae6fd;">${escapeHtml(r.name)}</strong> <span style="color:var(--dim);">· ${escapeHtml(r.role)}</span></div>
+              <div><strong style="color:var(--cyan-ink-soft);">${escapeHtml(r.name)}</strong> <span style="color:var(--dim);">· ${escapeHtml(r.role)}</span></div>
               <span class="mono" style="font-size:11.5px;color:var(--green);">${escapeHtml(t)}</span>
             </div>
             <div style="font-weight:800;">${escapeHtml(r.action)}</div>
@@ -2632,6 +2848,14 @@
         });
         auditLogMap = { ...auditLogMap, ...safeAudit };
       }
+      if (raw.loginEvents && typeof raw.loginEvents === 'object' && !Array.isArray(raw.loginEvents)) {
+        const safeLe = {};
+        Object.keys(raw.loginEvents).filter(isSafeKey).forEach(k => {
+          if (raw.loginEvents[k] && typeof raw.loginEvents[k] === 'object') safeLe[k] = raw.loginEvents[k];
+        });
+        loginEventsMap = { ...loginEventsMap, ...safeLe };
+        saveLoginEventsLocal();
+      }
 
       saveLocal();
       const ae = document.activeElement;
@@ -2653,6 +2877,22 @@
         if (parts.length === 1) presenceMap = (val && typeof val === 'object' && !Array.isArray(val)) ? val : {};
         else if (parts.length === 2) { if (val === null) delete presenceMap[parts[1]]; else presenceMap[parts[1]] = val; }
         renderSyncUI(); renderHeader(); return;
+      }
+      if (root === 'loginEvents') {
+        if (parts.length === 1) {
+          if (val === null) loginEventsMap = {};
+          else if (val && typeof val === 'object' && !Array.isArray(val)) {
+            const cleanLe = {};
+            Object.keys(val).filter(isSafeKey).forEach(k => { if (val[k] && typeof val[k] === 'object') cleanLe[k] = val[k]; });
+            loginEventsMap = cleanLe;
+          }
+        } else if (parts.length === 2) {
+          if (val === null) delete loginEventsMap[parts[1]];
+          else if (val && typeof val === 'object') loginEventsMap[parts[1]] = val;
+        }
+        saveLoginEventsLocal(); renderTabs(); renderSyncUI();
+        if (ui.tab === 'admin') renderAdmin();
+        return;
       }
       if (root === 'auditLog') {
         if (parts.length === 1 && val && typeof val === 'object' && !Array.isArray(val)) {
@@ -2793,6 +3033,7 @@
         if (init === null) { ui.emptyCloud = true; if (showToast) toast('雲端房間為空，可上傳全站資料', 'info'); }
         else { ui.emptyCloud = false; mergeRoom(init); if (showToast) toast(`🟢 已連線：${cfg.room}`); }
         ui.syncStatus = 'live';
+        flushUnsyncedLoginEvents();
         sendPresence('進入控制台');
         hbT = setInterval(() => {
           if (mySeq !== connectSeq) return;
@@ -2959,47 +3200,313 @@
       else { sp.textContent = isDesk ? '⚪ 單機離線' : '⚪ 離線'; }
     }
 
-    function renderSyncUI() {
-      const { all, online } = getPresenceLists();
-      document.getElementById('ptab-online').textContent = `🟢 目前在線 (${online.length})`;
-      document.getElementById('ptab-history').textContent = `🕒 全部曾登入紀錄 (${all.length})`;
-      document.getElementById('ptab-online').classList.toggle('active', ui.presenceTab === 'online');
-      document.getElementById('ptab-history').classList.toggle('active', ui.presenceTab === 'history');
 
-      const list = ui.presenceTab === 'online' ? online : all;
-      const el = document.getElementById('presence-list');
-      if (!list.length) {
-        el.innerHTML = `<div class="p-card" style="color:var(--dim);text-align:center;">${ui.syncStatus === 'offline' ? '單機離線模式：連線後顯示所有在線裝置' : '暫無紀錄'}</div>`;
+    /* ===== 9b. Admin Login / Error Event Tracking (永不儲存密碼原文) ===== */
+    function isFailEvent(t) {
+      return t === 'login_fail' || t === 'master_pin_fail' || t === 'admin_pin_fail';
+    }
+
+    function eventLabel(t) {
+      if (t === 'login_ok') return '✅ 登入成功';
+      if (t === 'login_rename') return '✏️ 更改名稱';
+      if (t === 'login_fail') return '⚠️ 實名驗證失敗';
+      if (t === 'master_pin_ok') return '🔑 主控碼通過';
+      if (t === 'master_pin_fail') return '🔒 主控碼錯誤';
+      if (t === 'admin_pin_fail') return '🔒 管理碼錯誤';
+      return t || '事件';
+    }
+
+    function saveLoginEventsLocal() {
+      const keys = Object.keys(loginEventsMap).sort();
+      while (keys.length > 250) { delete loginEventsMap[keys.shift()]; }
+      safeLSSet(LS_LOGIN_KEY, JSON.stringify(loginEventsMap));
+      const validSet = new Set(Object.keys(loginEventsMap));
+      unsyncedLoginKeys = unsyncedLoginKeys.filter(k => validSet.has(k));
+      safeLSSet(LS_LOGIN_UNSYNCED_KEY, JSON.stringify(unsyncedLoginKeys));
+    }
+
+    function pushLoginEvent(key) {
+      const entry = loginEventsMap[key];
+      if (!entry || !cfg.dbUrl || cfg.ro || permDenied || (ui.syncStatus !== 'live' && ui.syncStatus !== 'poll')) return false;
+      fetch(rtdbUrl(`loginEvents/${key}`), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(entry),
+      }).catch(() => {});
+      return true;
+    }
+
+    function recordLoginEvent(type, extra) {
+      const ts = Date.now() + clockOffset;
+      const key = `${ts}_${genHex4()}`;
+      const info = extra || {};
+      const devStr = (typeof DEVICE_STR !== 'undefined' && DEVICE_STR)
+        ? DEVICE_STR
+        : ((presenceMap[CLIENT_ID] && presenceMap[CLIENT_ID].device) || navigator.platform || '瀏覽器');
+      const entry = {
+        id: key,
+        ts,
+        type,
+        name: profile.loggedIn ? profile.name : (info.attemptedName || '未登入裝置'),
+        attemptedName: String(info.attemptedName || '').slice(0, 40),
+        role: profile.role || '未指定',
+        deviceCode,
+        clientId: CLIENT_ID,
+        device: String(devStr).slice(0, 60),
+        maskedIp: profile.ipConsent ? netInfo.maskedIp : '未授權顯示',
+        detail: String(info.detail || '').slice(0, 80),
+      };
+      loginEventsMap[key] = entry;
+      if (!pushLoginEvent(key)) unsyncedLoginKeys.push(key);
+      saveLoginEventsLocal();
+      renderTabs();
+      if (ui.tab === 'admin') renderAdmin();
+      renderSyncUI();
+    }
+
+    function flushUnsyncedLoginEvents() {
+      if (!unsyncedLoginKeys.length || !cfg.dbUrl || cfg.ro || permDenied) return;
+      const pending = Array.from(new Set(unsyncedLoginKeys));
+      unsyncedLoginKeys = [];
+      pending.forEach(k => { if (!pushLoginEvent(k)) unsyncedLoginKeys.push(k); });
+      safeLSSet(LS_LOGIN_UNSYNCED_KEY, JSON.stringify(unsyncedLoginKeys));
+    }
+
+    function countDeviceFails(devCode) {
+      return Object.values(loginEventsMap).filter(e => e && e.deviceCode === devCode && isFailEvent(e.type)).length;
+    }
+
+    function getAdminStats() {
+      const { all, online } = getPresenceLists();
+      const serverNow = Date.now() + clockOffset;
+      const byDev = new Map();
+      const ensure = key => {
+        if (!byDev.has(key)) {
+          byDev.set(key, {
+            deviceCode: key,
+            clientId: '',
+            names: new Set(),
+            lastName: '未登入裝置',
+            role: '未指定',
+            device: '',
+            maskedIp: '未授權顯示',
+            region: '',
+            isp: '',
+            online: false,
+            loginOk: 0,
+            loginFail: 0,
+            pinFail: 0,
+            totalFail: 0,
+            lastTs: 0,
+            viewingScene: '',
+            mode: '',
+          });
+        }
+        return byDev.get(key);
+      };
+
+      all.forEach(d => {
+        const key = d.deviceCode || d.clientId || 'UNKNOWN';
+        const u = ensure(key);
+        const ts = Number(d.updatedAt) || Number(d.loginAt) || 0;
+        if (d.name) { u.names.add(d.name); }
+        if (ts >= u.lastTs) {
+          u.lastTs = ts;
+          u.lastName = d.name || u.lastName;
+          u.role = d.role || u.role;
+          u.device = d.device || u.device;
+          u.maskedIp = d.maskedIp || u.maskedIp;
+          u.region = d.region || u.region;
+          u.isp = d.isp || u.isp;
+          u.clientId = d.clientId || u.clientId;
+          u.viewingScene = d.viewingScene || u.viewingScene;
+          u.mode = d.mode || u.mode;
+        }
+        if (serverNow - (Number(d.updatedAt) || 0) < 28000) u.online = true;
+      });
+
+      const events = Object.values(loginEventsMap)
+        .filter(e => e && typeof e === 'object' && e.type)
+        .sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
+
+      let totalLoginOk = 0;
+      let totalFail = 0;
+      events.forEach(e => {
+        const key = e.deviceCode || e.clientId || 'UNKNOWN';
+        const u = ensure(key);
+        const ts = Number(e.ts) || 0;
+        if (e.name && e.name !== '未登入裝置') u.names.add(e.name);
+        if (e.attemptedName) u.names.add(e.attemptedName);
+        if (ts >= u.lastTs) {
+          u.lastTs = ts;
+          if (e.name && e.name !== '未登入裝置') u.lastName = e.name;
+          if (e.role) u.role = e.role;
+          if (e.device) u.device = e.device;
+          if (e.maskedIp) u.maskedIp = e.maskedIp;
+          if (e.clientId) u.clientId = e.clientId;
+        }
+        if (e.type === 'login_ok') { u.loginOk++; totalLoginOk++; }
+        else if (e.type === 'login_fail') { u.loginFail++; u.totalFail++; totalFail++; }
+        else if (e.type === 'master_pin_fail' || e.type === 'admin_pin_fail') { u.pinFail++; u.totalFail++; totalFail++; }
+      });
+
+      const fails = events.filter(e => isFailEvent(e.type));
+      return { all, online, users: Array.from(byDev.values()), events, fails, totalLoginOk, totalFail };
+    }
+
+    function csvCellSafe(v) {
+      let s = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    function exportAdminCsv() {
+      const st = getAdminStats();
+      const rows = [['裝置碼', '最後姓名', '曾用名稱', '崗位', '目前在線', '登入成功次數', '實名驗證失敗次數', '通行碼錯誤次數', '錯誤總次數', '約略IP', '最後活躍時間']];
+      st.users.forEach(u => {
+        const dt = u.lastTs ? new Date(u.lastTs).toLocaleString('zh-Hant', { hour12: false }) : '';
+        rows.push([
+          u.deviceCode, u.lastName, Array.from(u.names).join(' / '), u.role,
+          u.online ? '是' : '否', u.loginOk, u.loginFail, u.pinFail, u.totalFail, u.maskedIp, dt,
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(csvCellSafe).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `verdant_admin_report_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('✅ 已匯出管理報告 CSV');
+    }
+
+    function renderAdmin() {
+      const kpiEl = document.getElementById('admin-kpi-grid');
+      const listEl = document.getElementById('admin-list');
+      if (!kpiEl || !listEl) return;
+
+      const st = getAdminStats();
+      kpiEl.innerHTML = `
+        <div class="admin-kpi"><span class="k-label">🟢 目前在線</span><span class="k-val tabular" style="color:var(--on-ink);">${st.online.length}</span></div>
+        <div class="admin-kpi"><span class="k-label">👥 曾登入裝置</span><span class="k-val tabular" style="color:var(--cyan-ink);">${st.users.length}</span></div>
+        <div class="admin-kpi"><span class="k-label">✅ 成功登入總次</span><span class="k-val tabular">${st.totalLoginOk}</span></div>
+        <div class="admin-kpi"><span class="k-label">⚠️ 失敗／密碼錯誤</span><span class="k-val tabular" style="color:${st.totalFail ? 'var(--red-ink)' : 'var(--dim)'};">${st.totalFail}</span></div>
+      `;
+
+      document.getElementById('atab-online').textContent = `🟢 目前在線 (${st.online.length})`;
+      document.getElementById('atab-users').textContent = `👥 曾登入統計 (${st.users.length})`;
+      document.getElementById('atab-fails').textContent = `⚠️ 錯誤明細 (${st.fails.length})`;
+      document.getElementById('atab-history').textContent = `🕒 登入流水 (${st.events.length})`;
+      ['online', 'users', 'fails', 'history'].forEach(k => {
+        document.getElementById('atab-' + k).classList.toggle('active', ui.adminTab === k);
+      });
+      document.getElementById('btn-admin-fail-only').classList.toggle('warn', !!ui.adminFailOnly);
+
+      const q = String(ui.adminSearch || '').trim().toLowerCase();
+      const fmtTs = ts => ts ? new Date(Number(ts)).toLocaleString('zh-Hant', { hour12: false }) : '--';
+
+      if (ui.adminTab === 'online') {
+        const items = st.online.filter(d => !q || `${d.name} ${d.role} ${d.deviceCode} ${d.maskedIp} ${d.device}`.toLowerCase().includes(q));
+        if (!items.length) {
+          listEl.innerHTML = `<div class="p-card" style="color:var(--dim);text-align:center;">${ui.syncStatus === 'offline' ? '單機離線模式：連線後顯示所有在線裝置' : '目前沒有符合條件的在線裝置'}</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(d => {
+          const isM = hasMaster() && masterControl.clientId === d.clientId;
+          const fails = countDeviceFails(d.deviceCode);
+          return `
+            <div class="p-card online">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div>
+                  🟢 <strong>${escapeHtml(d.name)}</strong>
+                  <span style="color:var(--dim);">· ${escapeHtml(d.role || '成員')}</span>
+                  ${isM ? '<span class="master-badge">👑 主控</span>' : ''}
+                  ${fails ? `<span class="admin-badge-err">錯誤 ${fails} 次</span>` : ''}
+                </div>
+                ${(isM || cfg.ro) ? '' : `<button type="button" class="btn btn-amber btn-sm" data-set-master="${escapeHtml(d.clientId)}">設為主控</button>`}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11.5px;">
+                <span>${d.mode === 'readonly' ? '🔒 唯讀' : '✏️ 可編輯'}</span>
+                <span class="mono">${escapeHtml(d.deviceCode || '')}</span>
+                <span>${escapeHtml(d.device || '')}</span>
+                <span>場次 <strong style="color:var(--green);">${escapeHtml(d.viewingScene || '#01')}</strong></span>
+                <span class="mono">${escapeHtml(d.maskedIp || '未授權顯示')}${d.region ? ' · ' + escapeHtml(d.region) : ''}</span>
+                <span>${escapeHtml(relTime(d.updatedAt))}</span>
+              </div>
+            </div>`;
+        }).join('');
         return;
       }
-      const serverNow = Date.now() + clockOffset;
-      el.innerHTML = list.map(d => {
-        const isOn = serverNow - (Number(d.updatedAt) || 0) < 28000;
-        const isM = hasMaster() && masterControl.clientId === d.clientId;
-        const lt = d.loginAt ? new Date(Number(d.loginAt)).toLocaleTimeString('zh-Hant', { hour12: false }) : '--:--';
-        return `
-          <div class="p-card ${isOn ? 'online' : ''}">
+
+      if (ui.adminTab === 'users') {
+        let items = st.users.slice();
+        if (ui.adminFailOnly) items = items.filter(u => u.totalFail > 0);
+        if (q) items = items.filter(u => `${u.lastName} ${Array.from(u.names).join(' ')} ${u.role} ${u.deviceCode} ${u.maskedIp} ${u.device}`.toLowerCase().includes(q));
+        if (ui.adminSort === 'fails') items.sort((a, b) => b.totalFail - a.totalFail || b.lastTs - a.lastTs);
+        else if (ui.adminSort === 'logins') items.sort((a, b) => b.loginOk - a.loginOk || b.lastTs - a.lastTs);
+        else items.sort((a, b) => b.lastTs - a.lastTs);
+
+        if (!items.length) {
+          listEl.innerHTML = `<div class="p-card" style="color:var(--dim);text-align:center;">暫無符合條件的裝置統計</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map(u => `
+          <div class="p-card ${u.online ? 'online' : ''}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
               <div>
-                ${isOn ? '🟢' : '⚪'} <strong>${escapeHtml(d.name)}</strong>
-                <span style="color:var(--dim);">· ${escapeHtml(d.role || '成員')}</span>
-                ${isM ? '<span class="master-badge">👑 主控</span>' : ''}
+                ${u.online ? '🟢' : '⚪'} <strong>${escapeHtml(u.lastName)}</strong>
+                <span style="color:var(--dim);">· ${escapeHtml(u.role)}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--dim);">${escapeHtml(u.deviceCode)}</span>
               </div>
-              ${(isM || cfg.ro) ? '' : `<button type="button" class="btn btn-amber btn-sm" data-set-master="${escapeHtml(d.clientId)}">設為主控</button>`}
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <span class="admin-badge-ok">登入 ${u.loginOk} 次</span>
+                ${u.totalFail ? `<span class="admin-badge-err">錯誤 ${u.totalFail}（驗證 ${u.loginFail} / 密碼 ${u.pinFail}）</span>` : ''}
+              </div>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11.5px;">
-              <span>${d.mode === 'readonly' ? '🔒 唯讀' : '✏️ 可編輯'}</span>
-              <span class="mono">${escapeHtml(d.deviceCode || '')}</span>
-              <span>${escapeHtml(d.device || '')}</span>
-              <span>場次 <strong style="color:var(--green);">${escapeHtml(d.viewingScene || '#01')}</strong></span>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:11.5px;">
+              <span>曾用名：${escapeHtml(Array.from(u.names).join('、') || '—')}</span>
+              <span class="mono">${escapeHtml(u.maskedIp)}</span>
+              <span>${escapeHtml(u.device || '')}</span>
+              <span>最後活躍：${escapeHtml(fmtTs(u.lastTs))}</span>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11px;">
-              <span class="mono">${escapeHtml(d.maskedIp || '未授權顯示')}${d.region ? ' · ' + escapeHtml(d.region) : ''}${d.isp ? ' · ' + escapeHtml(d.isp) : ''}</span>
-              <span>登入 ${escapeHtml(lt)}</span>
-              <span>${isOn ? escapeHtml(relTime(d.updatedAt)) : '離線'}</span>
+          </div>`).join('');
+        return;
+      }
+
+      const src = ui.adminTab === 'fails' ? st.fails : st.events;
+      let evs = ui.adminFailOnly ? src.filter(e => isFailEvent(e.type)) : src;
+      if (q) evs = evs.filter(e => `${e.name} ${e.attemptedName} ${e.role} ${e.deviceCode} ${e.maskedIp} ${e.detail} ${eventLabel(e.type)}`.toLowerCase().includes(q));
+      if (!evs.length) {
+        listEl.innerHTML = `<div class="p-card" style="color:var(--dim);text-align:center;">${ui.adminTab === 'fails' ? '目前無錯誤紀錄 🎉' : '暫無登入流水'}</div>`;
+        return;
+      }
+      listEl.innerHTML = evs.map(e => `
+        <div class="p-card" style="${isFailEvent(e.type) ? 'border-color:var(--red-border);' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <div>
+              <strong>${escapeHtml(eventLabel(e.type))}</strong>
+              <span style="margin-left:6px;">${escapeHtml(e.name || e.attemptedName || '未登入裝置')}</span>
+              <span class="mono" style="font-size:11.5px;color:var(--dim);">· ${escapeHtml(e.deviceCode || '')}</span>
             </div>
-          </div>`;
-      }).join('');
+            <span style="font-size:11.5px;color:var(--dim);">${escapeHtml(fmtTs(e.ts))}</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;color:var(--dim);font-size:11.5px;">
+            <span>原因：${escapeHtml(e.detail || '—')}</span>
+            <span class="mono">${escapeHtml(e.maskedIp || '未授權顯示')}</span>
+            <span>${escapeHtml(e.device || '')}</span>
+          </div>
+        </div>`).join('');
+    }
+
+    function renderSyncUI() {
+      const el = document.getElementById('sync-admin-summary');
+      if (el) {
+        const st = getAdminStats();
+        el.textContent = `目前在線 ${st.online.length} 人 · 曾登入 ${st.users.length} 裝置 · 錯誤 ${st.totalFail} 次`;
+      }
       renderMyNetLabel();
     }
 
@@ -3013,7 +3520,12 @@
 
     function renderTabs() {
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === ui.tab));
-      ['live', 'matrix', 'mics', 'audit', 'checklist'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', ui.tab !== t));
+      ['live', 'matrix', 'mics', 'audit', 'checklist', 'admin'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', ui.tab !== t));
+      const failTotal = Object.values(loginEventsMap).filter(e => e && isFailEvent(e.type)).length;
+      const daf = document.getElementById('d-admin-fail');
+      if (daf) daf.textContent = failTotal ? `(${failTotal})` : '';
+      const maf = document.getElementById('m-admin-fail');
+      if (maf) { maf.textContent = String(failTotal); maf.classList.toggle('hidden', failTotal === 0); }
       const unset = data.hosts.filter(h => h && !data.mics[h.id]).length;
       const mb = document.getElementById('m-unset');
       mb.textContent = String(unset); mb.classList.toggle('hidden', unset === 0);
@@ -3035,7 +3547,7 @@
         }
         if (ui.mcFilter && !act.includes(ui.mcFilter)) return false;
         if (q) {
-          const hostNames = act.map(id => { const h = getHost(id); return h ? h.name : ''; }).join(' ');
+          const hostNames = act.map(id => { const h = getHost(id); return h ? `${h.name} ${h.alias || ''}` : ''; }).join(' ');
           const hay = `${s.num || ''} ${s.cat || ''} ${s.title || ''} ${s.warn || ''} ${s.extraNote || ''} ${hostNames} ${data.notes[s.id] || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -3144,7 +3656,7 @@
               ${!cfg.ro ? `<button type="button" class="mini-act-btn" data-toggle-host="${escapeHtml(id)}">設為ON</button>` : ''}
             </div>
           </div>`;
-      }).join('') : `<div style="font-size:13px;color:#86efac;font-weight:800;padding:10px;">✅ 本場 ${data.hosts.length} 條軌道全體 ON AIR。</div>`;
+      }).join('') : `<div style="font-size:13px;color:var(--on-ink);font-weight:800;padding:10px;">✅ 本場 ${data.hosts.length} 條軌道全體 ON AIR。</div>`;
 
       document.getElementById('cue-panel').innerHTML = `
         <div class="cue-header-card">
@@ -3155,11 +3667,11 @@
           </div>
           <h1 class="cue-title">${escapeHtml(sc.title)}</h1>
           <div class="stat-summary-pill tabular">
-            <span style="color:#86efac;">🟢 ${onIds.length} 支 ON</span>
+            <span style="color:var(--on-ink);">🟢 ${onIds.length} 支 ON</span>
             <span style="color:var(--mute);">｜</span>
-            <span style="color:#cbd5e1;">🔇 ${orderedMute.length} 支 MUTE</span>
+            <span style="color:var(--mute-ink);">🔇 ${orderedMute.length} 支 MUTE</span>
             <span style="color:var(--mute);">｜</span>
-            <span style="color:#fcd34d;">▼ 需關 ${justMuted.length}</span>
+            <span style="color:var(--amber-ink);">▼ 需關 ${justMuted.length}</span>
           </div>
         </div>
 
@@ -3255,7 +3767,7 @@
         <div class="mc-edit-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
             <span style="font-size:11.5px;color:var(--dim);font-weight:800;">#${i + 1} · <span class="mono">${escapeHtml(h.id)}</span></span>
-            ${(!cfg.ro && data.hosts.length > 1) ? `<button type="button" class="mini-act-btn" style="min-height:24px;padding:1px 6px;font-size:10.5px;color:#fca5a5;" data-del-host="${escapeHtml(h.id)}" title="刪除此軌道">刪除</button>` : ''}
+            ${(!cfg.ro && data.hosts.length > 1) ? `<button type="button" class="mini-act-btn" style="min-height:24px;padding:1px 6px;font-size:10.5px;color:var(--red-ink);" data-del-host="${escapeHtml(h.id)}" title="刪除此軌道">刪除</button>` : ''}
           </div>
           <div class="mc-meta-row">
             <select class="select" style="width:66px;padding:6px 4px;" data-hemoji="${i}" ${cfg.ro ? 'disabled' : ''}>
@@ -3267,7 +3779,7 @@
             </select>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-            <span style="font-size:11px;color:var(--dim);">顯示名稱</span>
+            <span style="font-size:11px;color:var(--dim);">顯示名稱${h.alias ? `（別名：${escapeHtml(h.alias)}）` : ''}</span>
             <span data-badge="hosts/${i}/name"></span>
           </div>
           <input class="input" type="text" data-hname="${i}" data-sync-path="hosts/${i}/name" value="${escapeHtml(h.name)}" ${cfg.ro ? 'disabled' : ''} placeholder="即時修改姓名" />
@@ -3299,7 +3811,7 @@
       applyThemePrefs();
       renderHeader(); renderSyncUI(); renderBanners(); renderTabs();
       renderToolbarAndSidebar(); renderCuePanel(); renderTransBar();
-      renderSheet(); renderMatrix(); renderMics(); renderAudit(); renderChecklist();
+      renderSheet(); renderMatrix(); renderMics(); renderAudit(); renderChecklist(); if (ui.tab === 'admin') renderAdmin();
     }
 
     /* ===== 11. Onboarding, Master & Import Modals ===== */
@@ -3324,7 +3836,7 @@
 
     function renderMasterModal() {
       document.getElementById('master-cur-status').innerHTML = hasMaster()
-        ? `目前主控：<strong style="color:#fef08a;">👑 ${escapeHtml(masterControl.name)}</strong>${isMeMaster() ? '（本機）' : ''}`
+        ? `目前主控：<strong style="color:var(--gold-ink);">👑 ${escapeHtml(masterControl.name)}</strong>${isMeMaster() ? '（本機）' : ''}`
         : '目前主控：尚未指定';
       document.getElementById('master-ro-warn').classList.toggle('hidden', !cfg.ro);
       const { online } = getPresenceLists();
@@ -3371,8 +3883,17 @@
           const validIds = new Set(data.hosts.map(h => h.id));
           data.scenes = incoming.scenes.map(s => ({ ...s, active: s.active.filter(id => validIds.has(id)) }));
         }
+        const validMergeIds = new Set(data.hosts.map(h => h.id));
+        Object.keys(data.mics).forEach(k => { if (!validMergeIds.has(k)) delete data.mics[k]; });
         data.hosts.forEach(h => {
           if (typeof data.mics[h.id] !== 'string') data.mics[h.id] = incoming.mics[h.id] || '';
+        });
+        ['sym_x', 'sym_mouse'].forEach(k => {
+          if (incoming.bindings && incoming.bindings[k]) {
+            if (!data.bindings[k]) data.bindings[k] = { target: '', ch: '' };
+            const curT = data.bindings[k].target;
+            if (!curT || !validMergeIds.has(curT)) data.bindings[k].target = incoming.bindings[k].target;
+          }
         });
         clampIdx();
         saveLocal(); cloudPut('data', data);
@@ -3398,10 +3919,13 @@
       document.getElementById('btn-close-settings').addEventListener('click', () => mst.classList.add('hidden'));
       mst.addEventListener('click', e => { if (e.target === mst) mst.classList.add('hidden'); });
       document.querySelectorAll('[data-pick-theme]').forEach(b => b.addEventListener('click', () => {
-        ui.theme = b.dataset.pickTheme === 'glass' ? 'glass' : 'classic';
+        const _nextT = ['light', 'glass', 'classic'].includes(b.dataset.pickTheme) ? b.dataset.pickTheme : 'classic';
+        if (_nextT !== 'light') lastDarkTheme = _nextT;
+        ui.theme = _nextT;
         safeLSSet(LS_THEME_KEY, ui.theme);
         applyThemePrefs();
-        toast(ui.theme === 'glass' ? '✨ 已切換至琉璃極簡風格' : '已切換至經典控台風格', 'info');
+        const _tMsg = ui.theme === 'light' ? '☀️ 已切換至明亮白底介面' : (ui.theme === 'glass' ? '✨ 已切換至琉璃極簡風格' : '已切換至經典控台風格');
+        toast(_tMsg, 'info');
       }));
       document.querySelectorAll('[data-pick-motion]').forEach(b => b.addEventListener('click', () => {
         ui.motion = b.dataset.pickMotion === 'reduced' ? 'reduced' : 'smooth';
@@ -3424,7 +3948,7 @@
       document.getElementById('btn-ob-save').addEventListener('click', () => {
         const v = validateRealName(document.getElementById('ob-name').value);
         const err = document.getElementById('ob-name-err');
-        if (!v.ok) { err.textContent = v.msg; err.classList.remove('hidden'); document.getElementById('ob-name').focus(); return; }
+        if (!v.ok) { recordLoginEvent('login_fail', { attemptedName: document.getElementById('ob-name').value.trim(), detail: v.msg }); err.textContent = v.msg; err.classList.remove('hidden'); document.getElementById('ob-name').focus(); return; }
         const oldName = profile.name;
         const customRole = document.getElementById('ob-role-custom').value.trim();
         const role = customRole || ui.obRole || '成員';
@@ -3437,9 +3961,11 @@
         fetchMaskedNetInfo();
         renderAll();
         if (firstLogin) {
+          recordLoginEvent('login_ok', { detail: `進入控制台（${role}）` });
           addAudit(`進入控制台（${role}）`);
           if (cfg.dbUrl) connectCloud(false);
         } else if (oldName !== v.value) {
+          recordLoginEvent('login_rename', { detail: `${oldName} → ${v.value}` });
           addAudit(`更改名稱：${oldName} → ${v.value}`);
         } else {
           sendPresence('更新身分設定');
@@ -3456,6 +3982,7 @@
         else if (ui.tab === 'mics') renderMics();
         else if (ui.tab === 'audit') renderAudit();
         else if (ui.tab === 'checklist') renderChecklist();
+        else if (ui.tab === 'admin') renderAdmin();
       }));
 
       // Live toolbar
@@ -3512,8 +4039,50 @@
       document.getElementById('btn-err-open').addEventListener('click', openSync);
       document.getElementById('btn-close-sync').addEventListener('click', () => ms.classList.add('hidden'));
       ms.addEventListener('click', e => { if (e.target === ms) ms.classList.add('hidden'); });
-      document.getElementById('ptab-online').addEventListener('click', () => { ui.presenceTab = 'online'; renderSyncUI(); });
-      document.getElementById('ptab-history').addEventListener('click', () => { ui.presenceTab = 'history'; renderSyncUI(); });
+      document.getElementById('btn-quick-theme').addEventListener('click', () => {
+        if (ui.theme === 'light') { ui.theme = lastDarkTheme || 'classic'; }
+        else { lastDarkTheme = ui.theme; ui.theme = 'light'; }
+        safeLSSet(LS_THEME_KEY, ui.theme); applyThemePrefs();
+        toast(ui.theme === 'light' ? '☀️ 已切換至明亮白底介面' : '🌙 已切回深色介面', 'info');
+      });
+      document.getElementById('btn-go-admin').addEventListener('click', () => {
+        ms.classList.add('hidden'); ui.tab = 'admin'; renderTabs(); renderAdmin();
+      });
+      document.getElementById('admin-search').addEventListener('input', e => { ui.adminSearch = e.target.value; renderAdmin(); });
+      document.getElementById('admin-sort').addEventListener('change', e => { ui.adminSort = e.target.value; renderAdmin(); });
+      document.getElementById('btn-admin-fail-only').addEventListener('click', () => { ui.adminFailOnly = !ui.adminFailOnly; renderAdmin(); });
+      ['online', 'users', 'fails', 'history'].forEach(k => {
+        document.getElementById('atab-' + k).addEventListener('click', () => { ui.adminTab = k; renderAdmin(); });
+      });
+      document.getElementById('btn-export-admin').addEventListener('click', exportAdminCsv);
+      document.getElementById('btn-admin-clear').addEventListener('click', () => {
+        document.getElementById('admin-clear-pin').value = '';
+        document.getElementById('admin-clear-err').classList.add('hidden');
+        document.getElementById('admin-clear-box').classList.remove('hidden');
+        document.getElementById('admin-clear-pin').focus();
+      });
+      document.getElementById('btn-admin-clear-cancel').addEventListener('click', () => {
+        document.getElementById('admin-clear-box').classList.add('hidden');
+      });
+      document.getElementById('btn-admin-clear-confirm').addEventListener('click', () => {
+        const pinInp = document.getElementById('admin-clear-pin');
+        const pinErr = document.getElementById('admin-clear-err');
+        if (pinInp.value.trim() !== MASTER_PIN) {
+          recordLoginEvent('admin_pin_fail', { detail: '管理紀錄清除通行碼錯誤' });
+          pinErr.textContent = `通行碼錯誤（此裝置累計錯誤 ${countDeviceFails(deviceCode)} 次）`;
+          pinErr.classList.remove('hidden'); pinInp.value = ''; pinInp.focus(); return;
+        }
+        loginEventsMap = {}; unsyncedLoginKeys = []; saveLoginEventsLocal();
+        if (cfg.dbUrl && !cfg.ro && !permDenied) cloudPut('loginEvents', null);
+        addAudit('清除管理登入與錯誤紀錄');
+        document.getElementById('admin-clear-box').classList.add('hidden');
+        renderTabs(); renderSyncUI(); renderAdmin();
+        toast('已清除登入與錯誤紀錄', 'info');
+      });
+      document.getElementById('admin-list').addEventListener('click', e => {
+        const b = e.target.closest('[data-set-master]');
+        if (b) openMasterModal(b.dataset.setMaster, false);
+      });
       document.getElementById('btn-refresh-ip').addEventListener('click', () => {
         if (!profile.ipConsent) { openOnboarding(true); toast('請先勾選同意顯示約略網路資訊', 'info'); return; }
         fetchMaskedNetInfo(); toast('正在查詢約略網路…', 'info');
@@ -3577,7 +4146,12 @@
       });
       const verifyPin = () => {
         const inp = document.getElementById('master-pin-input'); const err = document.getElementById('master-pin-err');
-        if (inp.value.trim() !== MASTER_PIN) { err.textContent = '通行碼錯誤，請再試一次'; err.classList.remove('hidden'); inp.value = ''; inp.focus(); return false; }
+        if (inp.value.trim() !== MASTER_PIN) {
+          recordLoginEvent('master_pin_fail', { detail: '主控通行碼錯誤' });
+          err.textContent = `通行碼錯誤（此裝置累計錯誤 ${countDeviceFails(deviceCode)} 次）`;
+          err.classList.remove('hidden'); inp.value = ''; inp.focus(); return false;
+        }
+        recordLoginEvent('master_pin_ok', { detail: '通過主控通行碼驗證' });
         err.classList.add('hidden'); return true;
       };
       document.getElementById('btn-master-confirm').addEventListener('click', () => {
@@ -3847,7 +4421,7 @@
 
       document.getElementById('btn-reset').addEventListener('click', () => {
         if (cfg.ro) return;
-        openConfirm('重置預設', '確定要將所有資料還原為 2026 劇本預設狀態（11 軌、36 場、CH 序號清空）嗎？', () => {
+        openConfirm('重置預設', '確定要將所有資料還原為 2026 劇本預設狀態（10 軌、36 場、CH 序號清空）嗎？', () => {
           data = makeDefaultData(); pendingQueue.clear(); clampIdx(); saveLocal(); cloudPut('data', data);
           addAudit('清空/重置資料：重置全站預設'); renderAll();
         });
@@ -3886,8 +4460,8 @@
             pendingImportRaw = root;
             document.getElementById('imp-summary').innerHTML =
               `偵測到檔案 <strong>${escapeHtml(f.name)}</strong>：<br/>` +
-              `• 軌道數：<strong style="color:#86efac;">${hCount || '（沿用現有）'}</strong><br/>` +
-              `• 場次數：<strong style="color:#7dd3fc;">${sCount || '（沿用現有）'}</strong><br/><br/>` +
+              `• 軌道數：<strong style="color:var(--on-ink);">${hCount || '（沿用現有）'}</strong><br/>` +
+              `• 場次數：<strong style="color:var(--cyan-ink);">${sCount || '（沿用現有）'}</strong><br/><br/>` +
               `建議選擇「<strong>合併匯入</strong>」以保留本機已填寫的 CH # 與備註。`;
             document.getElementById('modal-import-mode').classList.remove('hidden');
           } catch (err) { logDiag('import: ' + err.message); toast('匯入失敗：' + err.message, 'err'); }
