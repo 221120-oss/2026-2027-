@@ -2957,6 +2957,163 @@
       .fm-nav-btn { height: 34px; font-size: 13.5px; }
     }
 
+    /* ===== Group Banner (每組全場提示橫幅) ===== */
+    .grp-banner {
+      margin: 8px 0 0;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--cyan-border);
+      background: var(--cyan-soft);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: 1.45;
+      box-shadow: var(--glass-shadow);
+    }
+    .grp-banner.hidden { display: none !important; }
+    .grp-banner.tone-info {
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+    .grp-banner.tone-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .grp-banner.tone-danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+    .grp-banner.tone-ok {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+    html[data-theme="glass"] .grp-banner {
+      border-radius: 16px;
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+    }
+    .grp-banner-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .grp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid currentColor;
+    }
+    .grp-banner.tone-info .grp-pill { color: var(--cyan-ink); }
+    .grp-banner.tone-warn .grp-pill { color: var(--amber-ink); }
+    .grp-banner.tone-danger .grp-pill { color: var(--red-ink); }
+    .grp-banner.tone-ok .grp-pill { color: var(--on-ink); }
+    .grp-new-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .grp-progress {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .grp-msg {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .grp-warn-inline {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+    }
+    .grp-edit-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .grp-edit-btn:active { transform: scale(0.96); }
+
+    /* Focus Mode 專注模式內的全場組別 Banner */
+    .grp-banner.grp-banner-fm {
+      margin: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      flex-shrink: 0;
+      box-shadow: none;
+    }
+    html[data-theme="glass"] .grp-banner.grp-banner-fm {
+      border-radius: 0;
+    }
+
+    /* 手機橫屏專注模式：壓縮為單行可橫滑，確保 5×2 卡片一屏顯示 */
+    @media (orientation: landscape) and (min-width: 560px) and (max-height: 560px) {
+      .grp-banner.grp-banner-fm {
+        padding: 3px 10px;
+        font-size: 11.5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .grp-banner.grp-banner-fm::-webkit-scrollbar { display: none; }
+      .grp-banner.grp-banner-fm .grp-banner-main {
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .grp-banner.grp-banner-fm .grp-pill,
+      .grp-banner.grp-banner-fm .grp-new-badge,
+      .grp-banner.grp-banner-fm .grp-warn-inline {
+        padding: 1px 6px;
+        font-size: 10.5px;
+      }
+      .grp-banner.grp-banner-fm .grp-progress { font-size: 10.5px; }
+    }
+
+    @media print {
+      .grp-edit-btn { display: none !important; }
+    }
+
     @media print {
 
       .fm-overlay,
@@ -3035,6 +3192,8 @@
         <button id="btn-push-help" class="help-q" type="button" title="說明推播此場與跟隨主控">？</button>
         <button id="btn-toggle-filter" class="tb-btn" type="button">🔍 篩選</button>
       </div>
+
+      <div id="group-banner" class="grp-banner hidden" role="status" aria-live="polite"></div>
 
       <div id="filter-drawer" class="filter-box hidden">
         <input id="search-input" class="input" type="search" placeholder="搜尋場次、歌名、班別、司儀..." />
@@ -3545,6 +3704,7 @@
       <button type="button" id="fm-btn-settings" class="fm-icon-btn" aria-label="頻道綁定設定">⚙️ 設定</button>
     </div>
 
+    <div id="fm-group-banner" class="grp-banner grp-banner-fm hidden" role="status" aria-live="polite"></div>
     <div id="fm-meta-bar" class="fm-meta-bar tabular"></div>
     <div id="fm-grid" class="fm-grid"></div>
 
@@ -5761,6 +5921,7 @@
         const sc = getCurrentScene();
         if (!sc) {
           document.getElementById('cue-panel').innerHTML = '<div class="card">尚無場次資料。</div>';
+          renderGroupBanners();
           return;
         }
         const prevSc = ui.idx > 0 ? data.scenes[ui.idx - 1] : null;
@@ -5873,6 +6034,7 @@
           </div>
         </details>
       `;
+        renderGroupBanners();
       }
 
       function renderTransBar() {
@@ -5984,6 +6146,7 @@
         renderToolbarAndSidebar(); renderCuePanel(); renderTransBar();
         renderSheet(); renderMatrix(); renderMics(); renderAudit(); renderChecklist(); if (ui.tab === 'admin') renderAdmin();
         syncFocusMode();
+        renderGroupBanners();
       }
 
       /* ===== 11. Onboarding, Master & Import Modals ===== */
@@ -6183,6 +6346,7 @@
           grid.innerHTML = '<div class="fm-empty">尚未載入場次資料。</div>';
           btnPrev.disabled = true;
           btnNext.disabled = true;
+          renderGroupBanners();
           return;
         }
 
@@ -6241,6 +6405,7 @@
         renderFmSelect();
         btnPrev.disabled = ui.idx <= 0;
         btnNext.disabled = ui.idx >= data.scenes.length - 1;
+        renderGroupBanners();
       }
 
       function syncFocusMode() {
@@ -6334,6 +6499,157 @@
           saveFmSettings();
           updateFmDupBadges();
           renderFmCards();
+        });
+      }
+
+      /* ===== 11c. Group Banner (每組全場提示橫幅，僅本機自訂覆寫) ===== */
+      const LS_GROUP_BANNER_KEY = 'verdant_mixer_v6_group_banners';
+      const UNSAFE_CAT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+      const DEFAULT_GROUP_BANNERS = {
+        '開場': { tone: 'warn', text: '10 人同台介紹；介紹完下半場 5 人退場，留意 #02 劇本未標講者行' },
+        '班際英文歌': { tone: 'info', text: '班際組演出段：留意 #03 琪祺跨半場登場與 #05 (待改) 標記' },
+        '獨唱開場': { tone: 'warn', text: '獨唱組開場＋評判介紹：劇本 6 行未標講者，暫預設上半場 5 人 ON' },
+        '初中獨唱': { tone: 'info', text: '初中獨唱組：留意 #09 (待改) 標記與 #12 跳舞動作時段' },
+        '高中獨唱': { tone: 'info', text: '高中獨唱組：準備在 #17 結尾交還張杰婷老師並迎接中場換班' },
+        '中場交棒': { tone: 'danger', text: '中場大換班：上半場 5 人全關，下半場 5 人登場＋合唱組評判介紹' },
+        '合唱': { tone: 'info', text: '合唱組演出段：留意 #20 開場「打交」動作防撞咪爆音、#21 未標報幕行' },
+        '才藝過渡': { tone: 'info', text: '才藝組過渡段＋評判介紹' },
+        '才藝': { tone: 'info', text: '才藝組演出段（共 4 場），跟隨報幕節奏切換 ON/MUTE' },
+        '投票': { tone: 'danger', text: '高風險跨半場切換：Yuki／Fish 重開，請重點核對推桿與靜音' },
+        '嘉賓': { tone: 'warn', text: '特別嘉賓 Sparkle：出場時間不穩定，請保持待機隨機應變' },
+        '頒獎': { tone: 'warn', text: '頒獎環節：密切留意老師咪交接（馬莉安副校長／Mandy／王敏慧／梁校長）' },
+        '完場': { tone: 'ok', text: '完場謝幕：結尾老師咪交還張潔婷老師，確認 all 是否 10 人同台' },
+      };
+
+      let customGroupBanners = {};
+
+      function isValidCatKey(k) {
+        return typeof k === 'string' && k.trim().length > 0 && !UNSAFE_CAT_KEYS.has(k);
+      }
+
+      function loadGroupBanners() {
+        const next = {};
+        try {
+          const raw = safeLSGet(LS_GROUP_BANNER_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.keys(parsed).forEach(k => {
+              if (!isValidCatKey(k)) return;
+              const v = parsed[k];
+              if (typeof v === 'string') next[k] = v;
+            });
+          }
+        } catch (e) {}
+        customGroupBanners = next;
+      }
+
+      function saveGroupBanners() {
+        safeLSSet(LS_GROUP_BANNER_KEY, JSON.stringify(customGroupBanners));
+      }
+
+      function getGroupSpanInfo(idx) {
+        const sc = data.scenes[idx];
+        if (!sc) return null;
+        const cat = String(sc.cat || '節目').trim() || '節目';
+        let startIdx = idx;
+        let endIdx = idx;
+        while (startIdx > 0 && String(data.scenes[startIdx - 1].cat || '節目').trim() === cat) startIdx--;
+        while (endIdx < data.scenes.length - 1 && String(data.scenes[endIdx + 1].cat || '節目').trim() === cat) endIdx++;
+        const totalInGroup = endIdx - startIdx + 1;
+        const posInGroup = idx - startIdx + 1;
+        return {
+          cat,
+          startIdx,
+          endIdx,
+          posInGroup,
+          totalInGroup,
+          isGroupStart: idx === startIdx,
+          firstNum: data.scenes[startIdx].num || `#${String(startIdx + 1).padStart(2, '0')}`,
+          lastNum: data.scenes[endIdx].num || `#${String(endIdx + 1).padStart(2, '0')}`,
+        };
+      }
+
+      function getGroupBannerConfig(cat) {
+        const def = Object.prototype.hasOwnProperty.call(DEFAULT_GROUP_BANNERS, cat)
+          ? DEFAULT_GROUP_BANNERS[cat]
+          : { tone: 'info', text: '' };
+        const hasCustom = Object.prototype.hasOwnProperty.call(customGroupBanners, cat);
+        return {
+          tone: def.tone || 'info',
+          text: hasCustom ? customGroupBanners[cat] : (def.text || ''),
+          hasCustom,
+        };
+      }
+
+      function renderGroupBannerInto(elId, isCompact) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const sc = getCurrentScene();
+        if (!sc) {
+          el.classList.add('hidden');
+          el.innerHTML = '';
+          return;
+        }
+        const info = getGroupSpanInfo(ui.idx);
+        const cfgGrp = getGroupBannerConfig(info.cat);
+        const rangeStr = info.totalInGroup > 1 ? `${info.firstNum}–${info.lastNum}` : info.firstNum;
+        const hasWarn = Boolean(sc.warn && String(sc.warn).trim());
+        const tone = ['info', 'warn', 'danger', 'ok'].includes(cfgGrp.tone) ? cfgGrp.tone : 'info';
+        const toneLabel = tone === 'danger' ? '⚠ 高風險組別' : (tone === 'warn' ? '⚑ 提示' : (tone === 'ok' ? '✓ 收尾' : '組別'));
+
+        el.className = `grp-banner ${isCompact ? 'grp-banner-fm ' : ''}tone-${tone}`;
+        const msgHtml = cfgGrp.text
+          ? `<span class="grp-msg">${escapeHtml(cfgGrp.text)}</span>`
+          : `<span class="grp-msg" style="color:var(--dim);font-weight:700;">（本組尚未設定提示）</span>`;
+        const warnHtml = (isCompact && hasWarn)
+          ? `<span class="grp-warn-inline">本場：${escapeHtml(sc.warn)}</span>`
+          : '';
+        const newBadge = info.isGroupStart ? '<span class="grp-new-badge">🆕 新組別</span>' : '';
+        const editBtn = isCompact
+          ? ''
+          : `<button type="button" class="grp-edit-btn" data-edit-grp="${escapeHtml(info.cat)}">✏️ 改提示</button>`;
+
+        el.innerHTML = `
+          <div class="grp-banner-main">
+            <span class="grp-pill">${toneLabel} · ${escapeHtml(info.cat)}</span>${newBadge}
+            <span class="grp-progress">${info.posInGroup}/${info.totalInGroup}（${escapeHtml(rangeStr)}）</span>
+            ${msgHtml}${warnHtml}
+          </div>
+          ${editBtn}
+        `;
+      }
+
+      function renderGroupBanners() {
+        renderGroupBannerInto('group-banner', false);
+        renderGroupBannerInto('fm-group-banner', true);
+      }
+
+      function bindGroupBannerEvents() {
+        loadGroupBanners();
+        const bannerEl = document.getElementById('group-banner');
+        if (!bannerEl) return;
+        bannerEl.addEventListener('click', e => {
+          const btn = e.target.closest('[data-edit-grp]');
+          if (!btn) return;
+          const cat = btn.getAttribute('data-edit-grp');
+          if (!isValidCatKey(cat)) return;
+          const cur = getGroupBannerConfig(cat);
+          const input = window.prompt(
+            `編輯「${cat}」組別全場提示（僅存於本機；留空按確定則還原預設提示）：`,
+            cur.text
+          );
+          if (input === null) return;
+          const trimmed = input.trim();
+          if (!trimmed) {
+            delete customGroupBanners[cat];
+            toast(`已還原「${cat}」預設提示`, 'info');
+          } else {
+            customGroupBanners[cat] = trimmed;
+            toast(`已更新「${cat}」全場提示`, 'info');
+          }
+          saveGroupBanners();
+          renderGroupBanners();
         });
       }
 
@@ -6919,6 +7235,7 @@
       window.addEventListener('resize', renderHeader);
       bindEvents();
       bindFocusEvents();
+      bindGroupBannerEvents();
       renderAll();
 
       if (!profile.loggedIn) {
